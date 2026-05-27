@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.extension;
 
 import io.swagger.models.auth.SecuritySchemeDefinition;
 import org.apache.commons.lang3.Validate;
 import org.asciidoctor.ast.Document;
-
 import java.util.Optional;
 
 /**
@@ -27,10 +25,10 @@ import java.util.Optional;
  */
 public abstract class SecurityDocumentExtension extends AbstractExtension {
 
-
     public abstract void apply(Context context);
 
     public enum Position {
+
         DOCUMENT_BEFORE,
         DOCUMENT_BEGIN,
         DOCUMENT_END,
@@ -42,11 +40,14 @@ public abstract class SecurityDocumentExtension extends AbstractExtension {
     }
 
     public static class Context extends ContentContext {
+
         private Position position;
+
         /**
          * null if position == DOCUMENT_*
          */
         private String securitySchemeName;
+
         /**
          * null if position == DOCUMENT_*
          */
@@ -79,16 +80,15 @@ public abstract class SecurityDocumentExtension extends AbstractExtension {
         }
 
         public Position getPosition() {
-            return position;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<String> getSecuritySchemeName() {
-            return Optional.ofNullable(securitySchemeName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<SecuritySchemeDefinition> getSecurityScheme() {
-            return Optional.ofNullable(securityScheme);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

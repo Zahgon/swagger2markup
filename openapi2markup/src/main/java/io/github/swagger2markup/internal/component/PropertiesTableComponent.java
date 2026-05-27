@@ -20,12 +20,10 @@ import io.github.swagger2markup.adoc.ast.impl.TableImpl;
 import io.github.swagger2markup.extension.MarkupComponent;
 import io.swagger.v3.oas.models.media.Schema;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static io.github.swagger2markup.adoc.converter.internal.Delimiters.LINE_SEPARATOR;
 import static io.github.swagger2markup.config.OpenAPILabels.*;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.*;
@@ -40,48 +38,25 @@ public class PropertiesTableComponent extends MarkupComponent<StructuralNode, Pr
     }
 
     public static Parameters parameters(@SuppressWarnings("rawtypes") Map<String, Schema> properties, List<String> schemaRequired) {
-        return new Parameters(properties, schemaRequired);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode parent, @SuppressWarnings("rawtypes") Map<String, Schema> properties, List<String> schemaRequired) {
-        return apply(parent, parameters(properties, schemaRequired));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode parent, Parameters params) {
-        @SuppressWarnings("rawtypes") Map<String, Schema> properties = params.properties;
-        List<String> schemaRequired = params.schemaRequired;
-
-        if (null == properties || properties.isEmpty()) return parent;
-
-        List<String> finalSchemaRequired = (null == schemaRequired) ? new ArrayList<>() : schemaRequired;
-
-        TableImpl propertiesTable = new TableImpl(parent, new HashMap<>(), new ArrayList<>());
-        propertiesTable.setOption("header");
-        propertiesTable.setAttribute("caption", "", true);
-        propertiesTable.setAttribute("cols", ".^4a,.^16a,.^4a", true);
-        propertiesTable.setTitle(labels.getLabel(TABLE_TITLE_PROPERTIES));
-        propertiesTable.setHeaderRow(
-                labels.getLabel(TABLE_HEADER_NAME),
-                labels.getLabel(TABLE_HEADER_DESCRIPTION),
-                labels.getLabel(TABLE_HEADER_SCHEMA));
-
-        properties.forEach((name, schema) -> propertiesTable.addRow(
-                    generateInnerDoc(propertiesTable, name + LINE_SEPARATOR + requiredIndicator(finalSchemaRequired.contains(name),
-                            labels.getLabel(LABEL_REQUIRED), labels.getLabel(LABEL_OPTIONAL))),
-                schemaComponent.apply(propertiesTable, schema),
-                generateInnerDoc(propertiesTable, getSchemaTypeAsString(schema))
-            ));
-        parent.append(propertiesTable);
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
     public static class Parameters {
+
         private final Map<String, Schema> properties;
+
         private final List<String> schemaRequired;
 
         public Parameters(Map<String, Schema> properties, List<String> schemaRequired) {
-
             this.properties = properties;
             this.schemaRequired = schemaRequired;
         }

@@ -13,26 +13,21 @@ public class IconNode extends NodeAttributes {
     }
 
     public String getAlt() {
-        return alt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void processPositionalAttributes() {
-        String attr1 = pop("1", "size");
-        if (StringUtils.isNotBlank(attr1)) {
-            attrs.add(attr1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void processAttributes() {
-        attributes.forEach((k, v) -> {
-            attrs.add(k + "=" + v);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     String processAsciiDocContent() {
-        return "icon:" + alt + '[' + String.join(",", attrs) + ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

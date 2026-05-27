@@ -20,12 +20,10 @@ import io.github.swagger2markup.adoc.ast.impl.TableImpl;
 import io.github.swagger2markup.extension.MarkupComponent;
 import io.swagger.v3.oas.models.headers.Header;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
 import static io.github.swagger2markup.config.OpenAPILabels.*;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.generateInnerDoc;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.getSchemaTypeAsString;
@@ -40,32 +38,16 @@ public class HeadersComponent extends MarkupComponent<StructuralNode, HeadersCom
     }
 
     public static HeadersComponent.Parameters parameters(Map<String, Header> headers) {
-        return new HeadersComponent.Parameters(headers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode node, Map<String, Header> headers) {
-     return apply(node, parameters(headers));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode node, HeadersComponent.Parameters parameters) {
-        Map<String, Header> headers = parameters.headers;
-        if (null == headers || headers.isEmpty()) return node;
-
-        TableImpl responseHeadersTable = new TableImpl(node, new HashMap<>(), new ArrayList<>());
-        responseHeadersTable.setOption("header");
-        responseHeadersTable.setAttribute("caption", "", true);
-        responseHeadersTable.setAttribute("cols", ".^2a,.^14a,.^4a", true);
-        responseHeadersTable.setTitle(labels.getLabel(TABLE_TITLE_HEADERS));
-        responseHeadersTable.setHeaderRow(labels.getLabel(TABLE_HEADER_NAME), labels.getLabel(TABLE_HEADER_DESCRIPTION), labels.getLabel(TABLE_HEADER_SCHEMA));
-        headers.forEach((name, header) ->
-                responseHeadersTable.addRow(
-                        generateInnerDoc(responseHeadersTable, name),
-                        generateInnerDoc(responseHeadersTable, Optional.ofNullable(header.getDescription()).orElse("")),
-                        generateInnerDoc(responseHeadersTable, getSchemaTypeAsString(header.getSchema()))
-                ));
-        node.append(responseHeadersTable);
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {

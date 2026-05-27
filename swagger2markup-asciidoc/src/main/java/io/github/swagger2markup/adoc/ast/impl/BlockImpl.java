@@ -2,7 +2,6 @@ package io.github.swagger2markup.adoc.ast.impl;
 
 import org.asciidoctor.ast.Block;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.*;
 
 public class BlockImpl extends StructuralNodeImpl implements Block {
@@ -25,13 +24,11 @@ public class BlockImpl extends StructuralNodeImpl implements Block {
         this(parent, context, attributes, new ArrayList<>(), content, new ArrayList<>(), "", new ArrayList<>());
     }
 
-    public BlockImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles,
-                     Object content, List<StructuralNode> blocks, String contentModel, List<String> subs) {
+    public BlockImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles, Object content, List<StructuralNode> blocks, String contentModel, List<String> subs) {
         this(parent, context, attributes, roles, content, blocks, calculateLevel(parent), contentModel, subs);
     }
 
-    public BlockImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles,
-                        Object content, List<StructuralNode> blocks, Integer level, String contentModel, List<String> subs) {
+    public BlockImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles, Object content, List<StructuralNode> blocks, Integer level, String contentModel, List<String> subs) {
         super(parent, context, attributes, roles, content, blocks, level, contentModel, subs);
         this.lines = new ArrayList<>();
     }
@@ -44,12 +41,12 @@ public class BlockImpl extends StructuralNodeImpl implements Block {
 
     @Override
     public List<String> getLines() {
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLines(List<String> lines) {
-        this.lines = lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -60,11 +57,11 @@ public class BlockImpl extends StructuralNodeImpl implements Block {
 
     @Override
     public String getSource() {
-        return String.join("\n", lines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSource(String source) {
-        setLines(Arrays.asList(source.split("\n")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

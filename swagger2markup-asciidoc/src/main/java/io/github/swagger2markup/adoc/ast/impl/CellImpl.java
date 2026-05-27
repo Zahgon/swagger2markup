@@ -4,7 +4,6 @@ import org.asciidoctor.ast.Cell;
 import org.asciidoctor.ast.Column;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.Table;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,9 +12,13 @@ import java.util.Map;
 public class CellImpl extends ContentNodeImpl implements Cell {
 
     private final int colspan;
+
     private final int rowspan;
+
     private String text;
+
     private String style;
+
     private Document innerDocument;
 
     public CellImpl(Column parent, String text) {
@@ -36,77 +39,76 @@ public class CellImpl extends ContentNodeImpl implements Cell {
 
     @Override
     public Column getColumn() {
-        return (Column) getParent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getColspan() {
-        return colspan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getRowspan() {
-        return rowspan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSource() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSource(String source) {
-        this.text = source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getContent() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStyle() {
-        return style;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setStyle(String style) {
-        this.style = style;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Table.HorizontalAlignment getHorizontalAlignment() {
-        return Table.HorizontalAlignment.valueOf(((String) getAttribute("halign", "left")).toUpperCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setHorizontalAlignment(Table.HorizontalAlignment halign) {
-        setAttribute("halign", halign.name().toLowerCase(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Table.VerticalAlignment getVerticalAlignment() {
-        return Table.VerticalAlignment.valueOf(((String) getAttribute("valign", "top")).toUpperCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setVerticalAlignment(Table.VerticalAlignment valign) {
-        setAttribute("valign", valign.name().toLowerCase(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document getInnerDocument() {
-        return innerDocument;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setInnerDocument(Document document) {
-        this.innerDocument = document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

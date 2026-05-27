@@ -2,7 +2,6 @@ package io.github.swagger2markup.adoc.ast.impl;
 
 import org.asciidoctor.ast.ContentNode;
 import org.asciidoctor.ast.Document;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -12,9 +11,13 @@ import java.util.Map;
 public abstract class ContentNodeImpl implements ContentNode {
 
     private String id;
+
     private final String context;
+
     private final Map<String, Object> attributes;
+
     private final List<String> roles;
+
     private final ContentNode parent;
 
     public ContentNodeImpl(ContentNode parent, String context) {
@@ -36,12 +39,12 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setId(String id) {
-        this.id = id.toLowerCase().replaceAll("\\s+", "_");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -52,7 +55,7 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public String getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -63,7 +66,7 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public ContentNode getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -74,27 +77,27 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public Document getDocument() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNodeName() {
-        return getContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInline() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBlock() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getAttributes() {
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -117,17 +120,17 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public Object getAttribute(Object name, Object defaultValue, boolean inherit) {
-        return getAttribute(name, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getAttribute(Object name, Object defaultValue) {
-        return attributes.getOrDefault(name, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getAttribute(Object name) {
-        return attributes.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -144,18 +147,12 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public boolean isAttribute(Object name, Object expected, boolean inherit) {
-        return isAttribute(name, expected);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAttribute(Object name, Object expected) {
-        try {
-            if (attributes.containsKey(name)) {
-                return attributes.get(name).equals(expected);
-            } else return false;
-        } catch (Exception e) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -172,12 +169,12 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public boolean hasAttribute(Object name) {
-        return attributes.containsKey(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasAttribute(Object name, boolean inherited) {
-        return hasAttribute(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -188,56 +185,42 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public boolean setAttribute(Object name, Object value, boolean overwrite) {
-        return setAttribute((String)name, value, overwrite);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean setAttribute(String name, Object value, boolean overwrite) {
-        try {
-            if (overwrite) {
-                attributes.put(name, value);
-            } else {
-                attributes.putIfAbsent(name, value);
-            }
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object removeAttribute(String name){
-        return attributes.remove(name);
+    public Object removeAttribute(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public boolean removeAttribute(String name, Object value){
-        return attributes.remove(name, value);
+    public boolean removeAttribute(String name, Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOption(Object name) {
-        try {
-            Object o = attributes.get(name + "-option");
-            return null != o && o.toString().equals("");
-        }catch (Exception ignored){
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public boolean setOption(String name){
-        return setAttribute(name + "-option", "", true);
+    public boolean setOption(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object removeOption(String name){
-        return removeAttribute(name + "-option");
+    public Object removeOption(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRole() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRole() {
-        return String.join(",", roles);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -248,62 +231,61 @@ public abstract class ContentNodeImpl implements ContentNode {
 
     @Override
     public List<String> getRoles() {
-        return roles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasRole(String role) {
-        return roles.contains(role);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addRole(String role) {
-        roles.add(role);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeRole(String role) {
-        roles.remove(role);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReftext() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getReftext() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String iconUri(String name) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String mediaUri(String target) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String imageUri(String targetImage) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String imageUri(String targetImage, String assetDirKey) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String readAsset(String path, Map<Object, Object> opts) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String normalizeWebPath(String path, String start, boolean preserveUriTarget) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

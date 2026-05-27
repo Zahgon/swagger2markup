@@ -3,19 +3,27 @@ package io.github.swagger2markup.adoc.ast.impl;
 import org.asciidoctor.ast.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.List;
 import java.util.*;
 
 public class TableImpl extends StructuralNodeImpl implements Table {
+
     public static final String OPTION_UNBREAKABLE = "unbreakable";
+
     public static final String OPTION_BREAKABLE = "breakable";
+
     private Logger logger = LoggerFactory.getLogger(getClass());
+
     public static final String CONTEXT = "table";
+
     private static final String FRAME_ATTR = "frame";
+
     private static final String GRID_ATTR = "grid";
+
     private RowList headerRows;
+
     private RowList bodyRows;
+
     private RowList footerRows;
 
     private List<Column> columns = new ArrayList<>();
@@ -32,8 +40,7 @@ public class TableImpl extends StructuralNodeImpl implements Table {
         this(parent, attributes, roles, null, new ArrayList<>(), level, "", new ArrayList<>());
     }
 
-    public TableImpl(StructuralNode parent, Map<String, Object> attributes, List<String> roles,
-                     Object content, List<StructuralNode> blocks, Integer level, String contentModel, List<String> subs) {
+    public TableImpl(StructuralNode parent, Map<String, Object> attributes, List<String> roles, Object content, List<StructuralNode> blocks, Integer level, String contentModel, List<String> subs) {
         super(parent, CONTEXT, attributes, roles, content, blocks, level, contentModel, subs);
         this.headerRows = new RowList(new ArrayList<>());
         this.bodyRows = new RowList(new ArrayList<>());
@@ -42,133 +49,95 @@ public class TableImpl extends StructuralNodeImpl implements Table {
 
     @Override
     public boolean hasHeaderOption() {
-        return isOption("header");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFrame() {
-        return (String) getAttribute(FRAME_ATTR, "all");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFrame(String frame) {
-        setAttribute(FRAME_ATTR, frame, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getGrid() {
-        return (String) getAttribute(GRID_ATTR, "all");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setGrid(String grid) {
-        setAttribute(GRID_ATTR, grid, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Column> getColumns() {
-        return columns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Row> getHeader() {
-        return headerRows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeaderRow(Row row) {
-        headerRows.clear();
-        headerRows.add(row);
-        scanRowForColumns(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeaderRow(List<Cell> cells) {
-        setHeaderRow(new RowImpl(cells));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeaderRow(String... documentContents) {
-        headerRows.clear();
-        headerRows.add(generateRow(documentContents));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RowImpl generateRow(Document... innerDocs) {
-        List<Cell> cells = new ArrayList<>();
-        for (int i = 0; i < innerDocs.length; i++) {
-
-            Column column = null;
-            try {
-                column = columns.get(i);
-            } catch (Exception ignored) {
-            }
-
-            if (null == column) {
-                ColumnImpl newColumn = new ColumnImpl(this);
-                newColumn.setColumnNumber(i + 1);
-                column = newColumn;
-                addColumnAt(column, i);
-            }
-            cells.add(new CellImpl(column, innerDocs[i]));
-
-        }
-        return new RowImpl(cells);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RowImpl generateRow(String... documentContents) {
-        Document[] documents = Arrays.stream(documentContents).map(documentContent -> {
-            Document innerDoc = new DocumentImpl();
-            Block paragraph = new ParagraphBlockImpl(innerDoc);
-            paragraph.setSource(documentContent);
-            innerDoc.append(paragraph);
-            return innerDoc;
-        }).toArray(Document[]::new);
-        return generateRow(documents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Row> getBody() {
-        return bodyRows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBodyRows(List<Row> rows) {
-        bodyRows.clear();
-        bodyRows.addAll(rows);
-        bodyRows.forEach(this::scanRowForColumns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addRow(Row row) {
-        bodyRows.add(row);
-        scanRowForColumns(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addRow(List<Cell> cells) {
-        bodyRows.add(new RowImpl(cells));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RowImpl addRow(Document... documentContents) {
-        RowImpl row = generateRow(documentContents);
-        bodyRows.add(row);
-        return row;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RowImpl addRow(String... documentContents) {
-        RowImpl row = generateRow(documentContents);
-        bodyRows.add(row);
-        return row;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Row> getFooter() {
-        return footerRows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFooterRow(Row row) {
-        footerRows.clear();
-        footerRows.add(row);
-        scanRowForColumns(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFooterRow(String... documentContents) {
-        footerRows.clear();
-        footerRows.add(generateRow(documentContents));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void scanRowForColumns(Row row) {
@@ -191,7 +160,7 @@ public class TableImpl extends StructuralNodeImpl implements Table {
     }
 
     public void setFooterRow(List<Cell> cells) {
-        setFooterRow(new RowImpl(cells));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class RowList extends AbstractList<Row> {
@@ -204,103 +173,71 @@ public class TableImpl extends StructuralNodeImpl implements Table {
 
         @Override
         public int size() {
-            return rubyArray.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return rubyArray.isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean contains(Object o) {
-            return rubyArray.contains(o);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean add(Row row) {
-            boolean changed = false;
-            try {
-                changed = rubyArray.add(row);
-                setAttribute("rowcount", size(), true);
-            } catch (Exception e) {
-                logger.debug("Couldn't add row", e);
-            }
-            return changed;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean remove(Object o) {
-            if (!(o instanceof RowImpl)) {
-                return false;
-            }
-            try {
-                boolean changed = rubyArray.remove(o);
-                setAttribute("rowcount", size(), true);
-                return changed;
-            } catch (Exception e) {
-                logger.debug("Couldn't add row", e);
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean retainAll(Collection<?> c) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void clear() {
-            rubyArray.clear();
-            setAttribute("rowcount", size(), true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Row get(int index) {
-            return rubyArray.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Row set(int index, Row element) {
-            Row oldRow = get(index);
-            rubyArray.set(index, element);
-            return oldRow;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void add(int index, Row element) {
-            rubyArray.add(index, element);
-            setAttribute("rowcount", size(), true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Row remove(int index) {
-            Row removed = rubyArray.remove(index);
-            setAttribute("rowcount", size(), true);
-            return removed;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int indexOf(Object o) {
-            if (!(o instanceof RowImpl)) {
-                return -1;
-            }
-            return rubyArray.indexOf(o);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int lastIndexOf(Object o) {
-            if (!(o instanceof RowImpl)) {
-                return -1;
-            }
-            return rubyArray.lastIndexOf(o);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     protected static Integer calculateLevel(StructuralNode parent) {
-        int level = 1;
-        if (parent instanceof Table)
-            level = parent.getLevel() + 1;
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,7 +15,6 @@
  */
 package io.github.swagger2markup.internal.component;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.GroupBy;
 import io.github.swagger2markup.internal.adapter.ParameterAdapter;
@@ -31,10 +30,8 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import static io.github.swagger2markup.SwaggerLabels.*;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.markupDescription;
@@ -43,68 +40,22 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 public class BodyParameterComponent extends MarkupComponent<BodyParameterComponent.Parameters> {
 
     private final DocumentResolver definitionDocumentResolver;
+
     private final PropertiesTableComponent propertiesTableComponent;
 
-    public BodyParameterComponent(Swagger2MarkupConverter.SwaggerContext context,
-                                  DocumentResolver definitionDocumentResolver) {
+    public BodyParameterComponent(Swagger2MarkupConverter.SwaggerContext context, DocumentResolver definitionDocumentResolver) {
         super(context);
         this.definitionDocumentResolver = Validate.notNull(definitionDocumentResolver, "DocumentResolver must not be null");
         this.propertiesTableComponent = new PropertiesTableComponent(context, definitionDocumentResolver);
     }
 
-    public static BodyParameterComponent.Parameters parameters(SwaggerPathOperation operation,
-                                                               List<ObjectType> inlineDefinitions) {
-        return new BodyParameterComponent.Parameters(operation, inlineDefinitions);
+    public static BodyParameterComponent.Parameters parameters(SwaggerPathOperation operation, List<ObjectType> inlineDefinitions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        SwaggerPathOperation operation = params.operation;
-        List<ObjectType> inlineDefinitions = params.inlineDefinitions;
-        if (config.isFlatBodyEnabled()) {
-            List<Parameter> parameters = operation.getOperation().getParameters();
-            if (CollectionUtils.isNotEmpty(parameters)) {
-                for (Parameter parameter : parameters) {
-                    if (StringUtils.equals(parameter.getIn(), "body")) {
-                        ParameterAdapter parameterAdapter = new ParameterAdapter(context,
-                                operation, parameter, definitionDocumentResolver);
-
-                        Type type = parameterAdapter.getType();
-                        inlineDefinitions.addAll(parameterAdapter.getInlineDefinitions());
-
-                        buildSectionTitle(markupDocBuilder, labels.getLabel(BODY_PARAMETER));
-                        String description = parameter.getDescription();
-                        if (isNotBlank(description)) {
-                            MarkupLanguage markupLanguage = MarkupLanguage.valueOf(config.getSchemaMarkupLanguage().name());
-                            markupDocBuilder.paragraph(markupDescription(markupLanguage, markupDocBuilder, description));
-                        }
-
-                        MarkupDocBuilder typeInfos = copyMarkupDocBuilder(markupDocBuilder);
-                        typeInfos.italicText(labels.getLabel(NAME_COLUMN)).textLine(COLON + parameter.getName());
-                        typeInfos.italicText(labels.getLabel(FLAGS_COLUMN)).textLine(COLON + (BooleanUtils.isTrue(parameter.getRequired()) ? labels.getLabel(FLAGS_REQUIRED).toLowerCase() : labels.getLabel(FLAGS_OPTIONAL).toLowerCase()));
-
-                        if (!(type instanceof ObjectType)) {
-                            typeInfos.italicText(labels.getLabel(TYPE_COLUMN)).textLine(COLON + type.displaySchema(markupDocBuilder));
-                        }
-
-                        markupDocBuilder.paragraph(typeInfos.toString(), true);
-
-                        if (type instanceof ObjectType) {
-                            List<ObjectType> localDefinitions = new ArrayList<>();
-
-                            propertiesTableComponent.apply(markupDocBuilder, PropertiesTableComponent.parameters(
-                                    ((ObjectType) type).getProperties(),
-                                    operation.getId(),
-                                    localDefinitions
-                            ));
-
-                            inlineDefinitions.addAll(localDefinitions);
-                        }
-                    }
-                }
-            }
-        }
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void buildSectionTitle(MarkupDocBuilder markupDocBuilder, String title) {
@@ -116,11 +67,12 @@ public class BodyParameterComponent extends MarkupComponent<BodyParameterCompone
     }
 
     public static class Parameters {
+
         private final List<ObjectType> inlineDefinitions;
+
         private SwaggerPathOperation operation;
 
-        public Parameters(SwaggerPathOperation operation,
-                          List<ObjectType> inlineDefinitions) {
+        public Parameters(SwaggerPathOperation operation, List<ObjectType> inlineDefinitions) {
             Validate.notNull(operation, "Operation must not be null");
             this.operation = operation;
             this.inlineDefinitions = inlineDefinitions;

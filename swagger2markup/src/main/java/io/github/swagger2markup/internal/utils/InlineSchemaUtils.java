@@ -15,14 +15,12 @@
  */
 package io.github.swagger2markup.internal.utils;
 
-
 import io.github.swagger2markup.internal.type.*;
-
 import java.util.List;
-
 import static org.apache.commons.collections4.MapUtils.isNotEmpty;
 
 public class InlineSchemaUtils {
+
     /**
      * Returns a RefType to a new inlined type named with {@code name} and {@code uniqueName}.<br>
      * The returned RefType point to the new inlined type which is added to the {@code inlineDefinitions} collection.<br>
@@ -36,22 +34,7 @@ public class InlineSchemaUtils {
      * @return the type referencing the newly created inline ObjectType. Can be a RefType, an ArrayType or a MapType
      */
     public static Type createInlineType(Type type, String name, String uniqueName, List<ObjectType> inlineDefinitions) {
-        if (type instanceof ObjectType) {
-            return createInlineObjectType(type, name, uniqueName, inlineDefinitions);
-        } else if (type instanceof ArrayType) {
-            ArrayType arrayType = (ArrayType) type;
-            arrayType.setOfType(createInlineType(arrayType.getOfType(), name, uniqueName, inlineDefinitions));
-
-            return arrayType;
-        } else if (type instanceof MapType) {
-            MapType mapType = (MapType) type;
-            if (mapType.getValueType() instanceof ObjectType)
-                mapType.setValueType(createInlineType(mapType.getValueType(), name, uniqueName, inlineDefinitions));
-
-            return mapType;
-        } else {
-            return type;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Type createInlineObjectType(Type type, String name, String uniqueName, List<ObjectType> inlineDefinitions) {

@@ -1,9 +1,7 @@
 package io.github.swagger2markup.internal.resolver;
 
 import io.github.swagger2markup.Swagger2MarkupConverter;
-
 import java.io.File;
-
 import static org.apache.commons.lang3.StringUtils.defaultString;
 
 /**
@@ -17,11 +15,6 @@ public class DefinitionDocumentResolverFromOperation extends DefinitionDocumentR
     }
 
     public String apply(String definitionName) {
-        String defaultResolver = super.apply(definitionName);
-
-        if (defaultResolver != null && config.isSeparatedOperationsEnabled())
-            return defaultString(config.getInterDocumentCrossReferencesPrefix()) + new File("..", defaultResolver).getPath();
-        else
-            return defaultResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

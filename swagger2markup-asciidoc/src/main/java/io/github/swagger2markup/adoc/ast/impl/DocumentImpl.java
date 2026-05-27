@@ -3,7 +3,6 @@ package io.github.swagger2markup.adoc.ast.impl;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.StructuralNode;
 import org.asciidoctor.ast.Title;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,21 +22,17 @@ public class DocumentImpl extends StructuralNodeImpl implements Document {
         this(parent, context, new HashMap<>(), new ArrayList<>(), content, new ArrayList<>(), "", new ArrayList<>());
     }
 
-    public DocumentImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles,
-                        Object content, List<StructuralNode> blocks, String contentModel,
-                        List<String> subs) {
+    public DocumentImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles, Object content, List<StructuralNode> blocks, String contentModel, List<String> subs) {
         this(parent, context, attributes, roles, content, blocks, null != parent ? parent.getLevel() + 1 : 0, contentModel, subs);
     }
 
-    public DocumentImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles,
-                        Object content, List<StructuralNode> blocks, Integer level, String contentModel,
-                        List<String> subs) {
+    public DocumentImpl(StructuralNode parent, String context, Map<String, Object> attributes, List<String> roles, Object content, List<StructuralNode> blocks, Integer level, String contentModel, List<String> subs) {
         super(parent, context, attributes, roles, content, blocks, level, contentModel, subs);
     }
 
     @Override
     public boolean isBasebackend(String backend) {
-        return isAttribute("basebackend", backend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -48,17 +43,17 @@ public class DocumentImpl extends StructuralNodeImpl implements Document {
 
     @Override
     public Map<Object, Object> getOptions() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Title getStructuredDoctitle() {
-        return (Title) getOptions().get("doctitle");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDoctitle() {
-        return getTitle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -69,21 +64,21 @@ public class DocumentImpl extends StructuralNodeImpl implements Document {
 
     @Override
     public int getAndIncrementCounter(String name) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getAndIncrementCounter(String name, int initialValue) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSourcemap() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSourcemap(boolean state) {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

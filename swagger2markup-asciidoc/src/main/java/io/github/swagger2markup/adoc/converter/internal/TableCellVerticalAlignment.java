@@ -3,6 +3,7 @@ package io.github.swagger2markup.adoc.converter.internal;
 import org.apache.commons.lang3.StringUtils;
 
 public enum TableCellVerticalAlignment {
+
     TOP(".<"), MIDDLE(".^"), BOTTOM(".>");
 
     String delimiter;
@@ -12,24 +13,14 @@ public enum TableCellVerticalAlignment {
     }
 
     public static TableCellVerticalAlignment fromString(String text) {
-        if(StringUtils.isNotBlank(text)) {
-            for (TableCellVerticalAlignment a : TableCellVerticalAlignment.values()) {
-                if (a.delimiter.equalsIgnoreCase(text)) {
-                    return a;
-                }
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TableCellVerticalAlignment fromName(String text) {
-        if(StringUtils.isNotBlank(text)) {
-            return valueOf(text.toUpperCase());
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDelimiter() {
-        return delimiter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

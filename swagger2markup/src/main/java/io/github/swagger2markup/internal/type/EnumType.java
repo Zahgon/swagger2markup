@@ -13,13 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
-
 import java.util.List;
-
 import static org.apache.commons.lang3.StringUtils.join;
 
 /**
@@ -36,14 +33,14 @@ public class EnumType extends Type {
 
     @Override
     public String displaySchema(MarkupDocBuilder docBuilder) {
-        return String.format("enum (%s)", join(values, ", "));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(List<String> values) {
-        this.values = values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

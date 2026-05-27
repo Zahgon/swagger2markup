@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
@@ -24,6 +23,7 @@ import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 public class RefType extends Type {
 
     private String document;
+
     private Type refType;
 
     public RefType(String document, Type refType) {
@@ -38,22 +38,22 @@ public class RefType extends Type {
 
     @Override
     public String displaySchema(MarkupDocBuilder docBuilder) {
-        return docBuilder.copy(false).crossReference(getDocument(), refType.getUniqueName(), refType.getName()).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDocument() {
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDocument(String document) {
-        this.document = document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getRefType() {
-        return refType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRefType(Type refType) {
-        this.refType = refType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

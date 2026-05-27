@@ -21,42 +21,31 @@ import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.github.swagger2markup.spi.MarkupComponent;
 import io.swagger.models.Info;
 import org.apache.commons.lang3.Validate;
-
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 public class VersionInfoComponent extends MarkupComponent<VersionInfoComponent.Parameters> {
 
-
     public VersionInfoComponent(Swagger2MarkupConverter.SwaggerContext context) {
         super(context);
     }
 
-    public static VersionInfoComponent.Parameters parameters(Info info,
-                                                             int titleLevel) {
-        return new VersionInfoComponent.Parameters(info, titleLevel);
+    public static VersionInfoComponent.Parameters parameters(Info info, int titleLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        String version = params.info.getVersion();
-        if (isNotBlank(version)) {
-            markupDocBuilder.sectionTitleLevel(params.titleLevel, labels.getLabel(SwaggerLabels.CURRENT_VERSION));
-            MarkupDocBuilder paragraphBuilder = copyMarkupDocBuilder(markupDocBuilder);
-            paragraphBuilder.italicText(labels.getLabel(SwaggerLabels.VERSION)).textLine(COLON + version);
-            markupDocBuilder.paragraph(paragraphBuilder.toString(), true);
-        }
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
 
         private final int titleLevel;
+
         private final Info info;
 
-        public Parameters(
-                Info info,
-                int titleLevel) {
+        public Parameters(Info info, int titleLevel) {
             this.info = Validate.notNull(info, "Info must not be null");
             this.titleLevel = titleLevel;
         }

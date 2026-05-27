@@ -13,13 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.builder;
 
 import io.github.swagger2markup.spi.*;
-
 import java.util.List;
-
 import static java.util.ServiceLoader.load;
 import static org.apache.commons.collections4.IteratorUtils.toList;
 
@@ -33,41 +30,31 @@ public class Swagger2MarkupExtensionRegistryBuilder {
         List<DefinitionsDocumentExtension> definitionsDocumentExtensions = toList(load(DefinitionsDocumentExtension.class).iterator());
         List<PathsDocumentExtension> pathsDocumentExtensions = toList(load(PathsDocumentExtension.class).iterator());
         List<SecurityDocumentExtension> securityDocumentExtensions = toList(load(SecurityDocumentExtension.class).iterator());
-        context = new Context(
-                swaggerModelExtensions,
-                overviewDocumentExtensions,
-                definitionsDocumentExtensions,
-                pathsDocumentExtensions,
-                securityDocumentExtensions);
+        context = new Context(swaggerModelExtensions, overviewDocumentExtensions, definitionsDocumentExtensions, pathsDocumentExtensions, securityDocumentExtensions);
     }
 
     public Swagger2MarkupExtensionRegistry build() {
-        return new DefaultSwagger2MarkupExtensionRegistry(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Swagger2MarkupExtensionRegistryBuilder withSwaggerModelExtension(SwaggerModelExtension extension) {
-        context.swaggerModelExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Swagger2MarkupExtensionRegistryBuilder withOverviewDocumentExtension(OverviewDocumentExtension extension) {
-        context.overviewDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Swagger2MarkupExtensionRegistryBuilder withDefinitionsDocumentExtension(DefinitionsDocumentExtension extension) {
-        context.definitionsDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Swagger2MarkupExtensionRegistryBuilder withPathsDocumentExtension(PathsDocumentExtension extension) {
-        context.pathsDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Swagger2MarkupExtensionRegistryBuilder withSecurityDocumentExtension(SecurityDocumentExtension extension) {
-        context.securityDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class DefaultSwagger2MarkupExtensionRegistry implements Swagger2MarkupExtensionRegistry {
@@ -80,43 +67,43 @@ public class Swagger2MarkupExtensionRegistryBuilder {
 
         @Override
         public List<SwaggerModelExtension> getSwaggerModelExtensions() {
-            return context.swaggerModelExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<OverviewDocumentExtension> getOverviewDocumentExtensions() {
-            return context.overviewDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<DefinitionsDocumentExtension> getDefinitionsDocumentExtensions() {
-            return context.definitionsDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<SecurityDocumentExtension> getSecurityDocumentExtensions() {
-            return context.securityDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<PathsDocumentExtension> getPathsDocumentExtensions() {
-            return context.pathsDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class Context {
+
         final List<SwaggerModelExtension> swaggerModelExtensions;
+
         final List<OverviewDocumentExtension> overviewDocumentExtensions;
+
         final List<DefinitionsDocumentExtension> definitionsDocumentExtensions;
+
         final List<PathsDocumentExtension> pathsDocumentExtensions;
+
         final List<SecurityDocumentExtension> securityDocumentExtensions;
 
-        Context(List<SwaggerModelExtension> swaggerModelExtensions,
-                List<OverviewDocumentExtension> overviewDocumentExtensions,
-                List<DefinitionsDocumentExtension> definitionsDocumentExtensions,
-                List<PathsDocumentExtension> pathsDocumentExtensions,
-                List<SecurityDocumentExtension> securityDocumentExtensions) {
+        Context(List<SwaggerModelExtension> swaggerModelExtensions, List<OverviewDocumentExtension> overviewDocumentExtensions, List<DefinitionsDocumentExtension> definitionsDocumentExtensions, List<PathsDocumentExtension> pathsDocumentExtensions, List<SecurityDocumentExtension> securityDocumentExtensions) {
             this.swaggerModelExtensions = swaggerModelExtensions;
             this.overviewDocumentExtensions = overviewDocumentExtensions;
             this.definitionsDocumentExtensions = definitionsDocumentExtensions;

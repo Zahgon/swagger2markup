@@ -4,7 +4,9 @@ package io.github.swagger2markup.model;
  * Parameter wrapper for Schema parameter model
  */
 public class Parameter {
+
     private String name;
+
     private String in;
 
     public Parameter(String name, String in) {
@@ -13,10 +15,10 @@ public class Parameter {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getIn() {
-        return in;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

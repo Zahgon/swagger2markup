@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
-
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 /**
@@ -26,6 +24,7 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 public class ArrayType extends Type {
 
     private String collectionFormat;
+
     private Type ofType;
 
     public ArrayType(String name, Type ofType) {
@@ -40,26 +39,22 @@ public class ArrayType extends Type {
 
     @Override
     public String displaySchema(MarkupDocBuilder docBuilder) {
-        String ofTypeDisplay = ofType.displaySchema(docBuilder);
-        if (isNotBlank(this.collectionFormat))
-            return String.format("< %s > array(%s)", ofTypeDisplay, collectionFormat);
-        else
-            return String.format("< %s > array", ofTypeDisplay);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCollectionFormat() {
-        return collectionFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCollectionFormat(String collectionFormat) {
-        this.collectionFormat = collectionFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getOfType() {
-        return ofType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOfType(Type ofType) {
-        this.ofType = ofType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

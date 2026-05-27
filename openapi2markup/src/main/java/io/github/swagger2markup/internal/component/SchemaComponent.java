@@ -24,12 +24,10 @@ import io.swagger.v3.oas.models.media.Schema;
 import org.apache.commons.lang3.StringUtils;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import static io.github.swagger2markup.adoc.converter.internal.Delimiters.LINE_SEPARATOR;
 import static io.github.swagger2markup.config.OpenAPILabels.*;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.boldUnconstrained;
@@ -44,66 +42,17 @@ public class SchemaComponent extends MarkupComponent<StructuralNode, SchemaCompo
     }
 
     public static SchemaComponent.Parameters parameters(@SuppressWarnings("rawtypes") Schema schema) {
-        return new SchemaComponent.Parameters(schema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Document apply(StructuralNode parent, @SuppressWarnings("rawtypes") Schema schema) {
-        return apply(parent, parameters(schema));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public Document apply(StructuralNode parent, SchemaComponent.Parameters parameters) {
-        Document schemaDocument = new DocumentImpl(parent);
-        Schema schema = parameters.schema;
-        if (null == schema) return schemaDocument;
-
-        OpenApiHelpers.appendDescription(schemaDocument, schema.getDescription());
-
-        Map<String, Boolean> schemasBooleanProperties = new HashMap<String, Boolean>() {{
-            put(labels.getLabel(LABEL_DEPRECATED), schema.getDeprecated());
-            put(labels.getLabel(LABEL_NULLABLE), schema.getNullable());
-            put(labels.getLabel(LABEL_READ_ONLY), schema.getReadOnly());
-            put(labels.getLabel(LABEL_WRITE_ONLY), schema.getWriteOnly());
-            put(labels.getLabel(LABEL_UNIQUE_ITEMS), schema.getUniqueItems());
-            put(labels.getLabel(LABEL_EXCLUSIVE_MAXIMUM), schema.getExclusiveMaximum());
-            put(labels.getLabel(LABEL_EXCLUSIVE_MINIMUM), schema.getExclusiveMinimum());
-        }};
-
-        Map<String, Object> schemasValueProperties = new HashMap<String, Object>() {{
-            put(labels.getLabel(LABEL_TITLE), schema.getTitle());
-            put(labels.getLabel(LABEL_DEFAULT), schema.getDefault());
-            put(labels.getLabel(LABEL_MAXIMUM), schema.getMaximum());
-            put(labels.getLabel(LABEL_MINIMUM), schema.getMinimum());
-            put(labels.getLabel(LABEL_MAX_LENGTH), schema.getMaxLength());
-            put(labels.getLabel(LABEL_MIN_LENGTH), schema.getMinLength());
-            put(labels.getLabel(LABEL_MAX_ITEMS), schema.getMaxItems());
-            put(labels.getLabel(LABEL_MIN_ITEMS), schema.getMinItems());
-            put(labels.getLabel(LABEL_MAX_PROPERTIES), schema.getMaxProperties());
-            put(labels.getLabel(LABEL_MIN_PROPERTIES), schema.getMinProperties());
-            put(labels.getLabel(LABEL_MULTIPLE_OF), schema.getMultipleOf());
-        }};
-
-        Stream<String> schemaBooleanStream = schemasBooleanProperties.entrySet().stream()
-                .filter(e -> null != e.getValue() && e.getValue())
-                .map(e -> OpenApiHelpers.italicUnconstrained(e.getKey().toLowerCase()));
-        Stream<String> schemaValueStream = schemasValueProperties.entrySet().stream()
-                .filter(e -> null != e.getValue() && StringUtils.isNotBlank(e.getValue().toString()))
-                .map(e -> boldUnconstrained(e.getKey()) + ": " + e.getValue());
-
-        ParagraphBlockImpl paragraphBlock = new ParagraphBlockImpl(schemaDocument);
-        String source = Stream.concat(schemaBooleanStream, schemaValueStream).collect(Collectors.joining(" +" + LINE_SEPARATOR));
-        paragraphBlock.setSource(source);
-
-        schemaDocument.append(paragraphBlock);
-
-        Map<String, Schema> properties = schema.getProperties();
-        if (null != properties && !properties.isEmpty()) {
-            PropertiesTableComponent propertiesTableComponent = new PropertiesTableComponent(context);
-            propertiesTableComponent.apply(schemaDocument, properties, schema.getRequired());
-        }
-
-        return schemaDocument;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")

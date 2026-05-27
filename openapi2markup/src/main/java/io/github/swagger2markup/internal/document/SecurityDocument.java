@@ -9,12 +9,11 @@ import io.swagger.v3.oas.models.security.SecurityRequirement;
 import org.apache.commons.lang3.Validate;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.Section;
-
 import java.util.List;
-
 import static io.github.swagger2markup.config.OpenAPILabels.SECTION_TITLE_SECURITY;
 
 public class SecurityDocument extends MarkupComponent<Document, SecurityDocument.Parameters, Document> {
+
     private final SecurityRequirementTableComponent securityRequirementTableComponent;
 
     public SecurityDocument(OpenAPI2MarkupConverter.OpenAPIContext context) {
@@ -23,23 +22,16 @@ public class SecurityDocument extends MarkupComponent<Document, SecurityDocument
     }
 
     public static Parameters parameters(OpenAPI schema) {
-        return new Parameters(schema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document apply(Document document, SecurityDocument.Parameters parameters) {
-        List<SecurityRequirement> securityRequirements = parameters.schema.getSecurity();
-        if (null == securityRequirements || securityRequirements.isEmpty()) return document;
-
-        Section securityRequirementsSection = new SectionImpl(document);
-        securityRequirementsSection.setTitle(labels.getLabel(SECTION_TITLE_SECURITY));
-        securityRequirementTableComponent.apply(securityRequirementsSection, securityRequirements, false);
-        document.append(securityRequirementsSection);
-
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final OpenAPI schema;
 
         public Parameters(OpenAPI schema) {

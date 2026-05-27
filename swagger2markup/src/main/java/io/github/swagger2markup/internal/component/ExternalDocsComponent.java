@@ -20,7 +20,6 @@ import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.github.swagger2markup.spi.MarkupComponent;
 import io.swagger.models.ExternalDocs;
 import org.apache.commons.lang3.Validate;
-
 import static io.github.swagger2markup.SwaggerLabels.*;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
@@ -32,37 +31,21 @@ public class ExternalDocsComponent extends MarkupComponent<ExternalDocsComponent
     }
 
     public static ExternalDocsComponent.Parameters parameters(ExternalDocs externalDocs, int titleLevel) {
-        return new ExternalDocsComponent.Parameters(externalDocs, titleLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        ExternalDocs externalDocs = params.externalDocs;
-        String description = externalDocs.getDescription();
-        String url = externalDocs.getUrl();
-        if ((description != null && (isNotBlank(description) || (url != null && isNotBlank(url))))) {
-            markupDocBuilder.sectionTitleLevel(params.titleLevel, labels.getLabel(EXTERNAL_DOCS));
-            MarkupDocBuilder paragraph = copyMarkupDocBuilder(markupDocBuilder);
-
-            if (isNotBlank(description)) {
-                paragraph.italicText(labels.getLabel(EXTERNAL_DOCS_DESC)).textLine(COLON + description);
-            }
-            if (isNotBlank(url)) {
-                paragraph.italicText(labels.getLabel(EXTERNAL_DOCS_URL)).textLine(COLON + url);
-            }
-
-            markupDocBuilder.paragraph(paragraph.toString(), true);
-        }
-
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final int titleLevel;
+
         private final ExternalDocs externalDocs;
 
-        public Parameters(ExternalDocs externalDocs,
-                          int titleLevel) {
+        public Parameters(ExternalDocs externalDocs, int titleLevel) {
             this.externalDocs = Validate.notNull(externalDocs, "ExternalDocs must not be null");
             this.titleLevel = titleLevel;
         }

@@ -16,7 +16,6 @@
 package io.github.swagger2markup.internal.resolver;
 
 import io.github.swagger2markup.Swagger2MarkupConverter;
-
 import static org.apache.commons.lang3.StringUtils.defaultString;
 
 public class SecurityDocumentResolver extends DocumentResolver {
@@ -26,9 +25,6 @@ public class SecurityDocumentResolver extends DocumentResolver {
     }
 
     public String apply(String definitionName) {
-        if (!config.isInterDocumentCrossReferencesEnabled() || context.getOutputPath() == null)
-            return null;
-        else
-            return defaultString(config.getInterDocumentCrossReferencesPrefix()) + markupDocBuilder.addFileExtension(config.getSecurityDocument());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

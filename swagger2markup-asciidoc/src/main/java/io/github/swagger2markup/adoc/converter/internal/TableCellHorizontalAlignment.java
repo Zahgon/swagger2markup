@@ -3,6 +3,7 @@ package io.github.swagger2markup.adoc.converter.internal;
 import org.apache.commons.lang3.StringUtils;
 
 public enum TableCellHorizontalAlignment {
+
     LEFT("<"), CENTER("^"), RIGHT(">");
 
     String delimiter;
@@ -12,24 +13,14 @@ public enum TableCellHorizontalAlignment {
     }
 
     public static TableCellHorizontalAlignment fromString(String text) {
-        if(StringUtils.isNotBlank(text)) {
-            for (TableCellHorizontalAlignment a : TableCellHorizontalAlignment.values()) {
-                if (a.delimiter.equalsIgnoreCase(text)) {
-                    return a;
-                }
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TableCellHorizontalAlignment fromName(String text) {
-        if(StringUtils.isNotBlank(text)) {
-            return valueOf(text.toUpperCase());
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDelimiter() {
-        return delimiter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

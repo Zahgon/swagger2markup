@@ -30,7 +30,6 @@ import io.swagger.v3.parser.OpenAPIV3Parser;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
 import org.asciidoctor.ast.Document;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.Reader;
@@ -45,12 +44,16 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<OpenAPI> {
-    private final OverviewDocument overviewDocument;
-    private final PathsDocument pathsDocument;
-    private final ComponentsDocument componentsDocument;
-    private final SecurityDocument securityDocument;
-    private final OpenAPIContext openAPIContext;
 
+    private final OverviewDocument overviewDocument;
+
+    private final PathsDocument pathsDocument;
+
+    private final ComponentsDocument componentsDocument;
+
+    private final SecurityDocument securityDocument;
+
+    private final OpenAPIContext openAPIContext;
 
     public OpenAPI2MarkupConverter(OpenAPIContext context) {
         super(context);
@@ -61,7 +64,6 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
         this.securityDocument = new SecurityDocument(context);
     }
 
-
     /**
      * Creates a OpenAPI2MarkupConverter.Builder from a URI.
      *
@@ -69,19 +71,7 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
      * @return a OpenAPI2MarkupConverter
      */
     public static Builder from(URI swaggerUri) {
-        Validate.notNull(swaggerUri, "swaggerUri must not be null");
-        String scheme = swaggerUri.getScheme();
-        if (scheme != null && swaggerUri.getScheme().startsWith("http")) {
-            try {
-                return from(swaggerUri.toURL());
-            } catch (MalformedURLException e) {
-                throw new RuntimeException("Failed to convert URI to URL", e);
-            }
-        } else if (scheme != null && swaggerUri.getScheme().startsWith("file")) {
-            return from(Paths.get(swaggerUri));
-        } else {
-            return from(URIUtils.convertUriWithoutSchemeToFileScheme(swaggerUri));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,8 +81,7 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
      * @return a OpenAPI2MarkupConverter
      */
     public static Builder from(URL swaggerURL) {
-        Validate.notNull(swaggerURL, "swaggerURL must not be null");
-        return new Builder(swaggerURL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,18 +91,7 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
      * @return a OpenAPI2MarkupConverter
      */
     public static Builder from(Path swaggerPath) {
-        Validate.notNull(swaggerPath, "swaggerPath must not be null");
-        if (Files.notExists(swaggerPath)) {
-            throw new IllegalArgumentException(String.format("swaggerPath does not exist: %s", swaggerPath));
-        }
-        try {
-            if (Files.isHidden(swaggerPath)) {
-                throw new IllegalArgumentException("swaggerPath must not be a hidden file");
-            }
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to check if swaggerPath is a hidden file", e);
-        }
-        return new Builder(swaggerPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,8 +101,7 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
      * @return a OpenAPI2MarkupConverter
      */
     public static Builder from(OpenAPI openAPI) {
-        Validate.notNull(openAPI, "schema must not be null");
-        return new Builder(openAPI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,8 +111,7 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
      * @return a OpenAPI2MarkupConverter
      */
     public static Builder from(String swaggerString) {
-        Validate.notEmpty(swaggerString, "swaggerString must not be null");
-        return from(new StringReader(swaggerString));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,81 +121,43 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
      * @return a OpenAPI2MarkupConverter
      */
     public static Builder from(Reader schemaReader) {
-        Validate.notNull(schemaReader, "swaggerReader must not be null");
-        OpenAPI openAPI;
-        try {
-            //TODO
-            openAPI = new OpenAPIV3Parser().read(IOUtils.toString(schemaReader));
-        } catch (IOException e) {
-            throw new RuntimeException("Swagger source can not be parsed", e);
-        }
-        if (openAPI == null)
-            throw new IllegalArgumentException("Swagger source is in a wrong format");
-
-        return new Builder(openAPI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void toFolder(Path outputDirectory) {
-        Validate.notNull(outputDirectory, "outputDirectory must not be null");
-        openAPIContext.setOutputPath(outputDirectory);
-        writeToFile(applyOverviewDocument(), outputDirectory.resolve(openAPIContext.config.getOverviewDocument()));
-        writeToFile(applyPathsDocument(), outputDirectory.resolve(openAPIContext.config.getPathsDocument()));
-        writeToFile(applyComponentsDocument(), outputDirectory.resolve(openAPIContext.config.getDefinitionsDocument()));
-        writeToFile(applySecurityDocument(), outputDirectory.resolve(openAPIContext.config.getSecurityDocument()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void toFile(Path outputFile) {
-        Validate.notNull(outputFile, "outputFile must not be null");
-
-        writeToFile(applyOverviewDocument(), outputFile);
-        writeToFile(applyPathsDocument(), outputFile);
-        writeToFile(applyComponentsDocument(), outputFile);
-        writeToFile(applySecurityDocument(), outputFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void toFileWithoutExtension(Path outputFile) {
-        Validate.notNull(outputFile, "outputFile must not be null");
-
-        writeToFileWithoutExtension(applyOverviewDocument(), outputFile);
-        writeToFileWithoutExtension(applyPathsDocument(), outputFile);
-        writeToFileWithoutExtension(applyComponentsDocument(), outputFile);
-        writeToFileWithoutExtension(applySecurityDocument(), outputFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return applyOverviewDocument().convert() +
-                applyPathsDocument().convert() +
-                applyComponentsDocument().convert() +
-                applySecurityDocument().convert();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Document applyOverviewDocument() {
-        return overviewDocument.apply(
-                openAPIContext.createDocument(),
-                OverviewDocument.parameters(openAPIContext.getSchema()));
+        return overviewDocument.apply(openAPIContext.createDocument(), OverviewDocument.parameters(openAPIContext.getSchema()));
     }
 
     private Document applyPathsDocument() {
-        return pathsDocument.apply(
-                openAPIContext.createDocument(),
-                PathsDocument.parameters(openAPIContext.getSchema()));
+        return pathsDocument.apply(openAPIContext.createDocument(), PathsDocument.parameters(openAPIContext.getSchema()));
     }
 
     private Document applyComponentsDocument() {
-        return componentsDocument.apply(
-                openAPIContext.createDocument(),
-                ComponentsDocument.parameters(openAPIContext.getSchema().getComponents()));
+        return componentsDocument.apply(openAPIContext.createDocument(), ComponentsDocument.parameters(openAPIContext.getSchema().getComponents()));
     }
 
     private Document applySecurityDocument() {
-        return securityDocument.apply(
-                openAPIContext.createDocument(),
-                SecurityDocument.parameters(openAPIContext.getSchema()));
+        return securityDocument.apply(openAPIContext.createDocument(), SecurityDocument.parameters(openAPIContext.getSchema()));
     }
 
     private void writeToFile(Document document, Path path) {
@@ -228,7 +166,7 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
             String fileExtension = markupLanguage.getFileNameExtensions().get(0);
             writeToFileWithoutExtension(document, path.resolveSibling(path.getFileName().toString() + fileExtension));
         } else {
-            throw new RuntimeException("Given Markup language '"+markupLanguage+"' is not supported by "+getClass().getName());
+            throw new RuntimeException("Given Markup language '" + markupLanguage + "' is not supported by " + getClass().getName());
         }
     }
 
@@ -255,12 +193,12 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
     }
 
     public static class OpenAPIContext extends Context<OpenAPI> {
+
         private OpenSchema2MarkupConfig config;
+
         private OpenAPI2MarkupExtensionRegistry extensionRegistry;
 
-        public OpenAPIContext(OpenSchema2MarkupConfig config,
-                              OpenAPI2MarkupExtensionRegistry extensionRegistry,
-                              OpenAPI schema, URI swaggerLocation, Labels labels) {
+        public OpenAPIContext(OpenSchema2MarkupConfig config, OpenAPI2MarkupExtensionRegistry extensionRegistry, OpenAPI schema, URI swaggerLocation, Labels labels) {
             super(config, extensionRegistry, schema, swaggerLocation, labels);
             this.config = config;
             this.extensionRegistry = extensionRegistry;
@@ -268,23 +206,27 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
 
         @Override
         public OpenSchema2MarkupConfig getConfig() {
-            return config;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public OpenAPI2MarkupExtensionRegistry getExtensionRegistry() {
-            return extensionRegistry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Document createDocument() {
-            return new DocumentImpl();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class Builder {
+
         private final OpenAPI openAPI;
+
         private final URI schemaLocation;
+
         private OpenSchema2MarkupConfig config;
+
         private OpenAPI2MarkupExtensionRegistry extensionRegistry;
 
         /**
@@ -336,31 +278,15 @@ public class OpenAPI2MarkupConverter extends AbstractSchema2MarkupConverter<Open
         }
 
         public Builder withConfig(OpenSchema2MarkupConfig config) {
-            Validate.notNull(config, "config must not be null");
-            this.config = config;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withExtensionRegistry(OpenAPI2MarkupExtensionRegistry registry) {
-            Validate.notNull(registry, "registry must not be null");
-            this.extensionRegistry = registry;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public OpenAPI2MarkupConverter build() {
-            if (config == null)
-                config = new OpenAPI2MarkupConfigBuilder().build();
-
-            if (extensionRegistry == null)
-                extensionRegistry = new OpenAPI2MarkupExtensionRegistryBuilder().build();
-            OpenAPILabels openApiLabels = new OpenAPILabels(config);
-            OpenAPIContext context = new OpenAPIContext(config, extensionRegistry, openAPI, schemaLocation, openApiLabels);
-
-            initExtensions(context);
-
-            applySwaggerExtensions(context);
-
-            return new OpenAPI2MarkupConverter(context);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void initExtensions(OpenAPIContext context) {

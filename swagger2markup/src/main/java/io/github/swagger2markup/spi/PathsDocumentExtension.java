@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.spi;
 
 import com.google.common.base.Optional;
@@ -27,7 +26,6 @@ import org.apache.commons.lang3.Validate;
  */
 public abstract class PathsDocumentExtension extends AbstractExtension {
 
-
     public abstract void apply(Context context);
 
     /**
@@ -37,47 +35,7 @@ public abstract class PathsDocumentExtension extends AbstractExtension {
      * @return title level offset
      */
     protected int levelOffset(Context context) {
-        //TODO: Unused method, make sure this is never used and then remove it.
-        int levelOffset;
-        switch (context.position) {
-            case DOCUMENT_BEFORE:
-            case DOCUMENT_AFTER:
-                levelOffset = 0;
-                break;
-            case DOCUMENT_BEGIN:
-            case DOCUMENT_END:
-            case OPERATION_BEFORE:
-            case OPERATION_AFTER:
-                levelOffset = 1;
-                break;
-            case OPERATION_BEGIN:
-            case OPERATION_END:
-                levelOffset = increaseLevelOffset(2);
-                break;
-            case OPERATION_DESCRIPTION_BEFORE:
-            case OPERATION_DESCRIPTION_AFTER:
-            case OPERATION_PARAMETERS_BEFORE:
-            case OPERATION_PARAMETERS_AFTER:
-            case OPERATION_RESPONSES_BEFORE:
-            case OPERATION_RESPONSES_AFTER:
-            case OPERATION_SECURITY_BEFORE:
-            case OPERATION_SECURITY_AFTER:
-                levelOffset = increaseLevelOffset(2);
-                break;
-            case OPERATION_DESCRIPTION_BEGIN:
-            case OPERATION_DESCRIPTION_END:
-            case OPERATION_PARAMETERS_BEGIN:
-            case OPERATION_PARAMETERS_END:
-            case OPERATION_RESPONSES_BEGIN:
-            case OPERATION_RESPONSES_END:
-            case OPERATION_SECURITY_BEGIN:
-            case OPERATION_SECURITY_END:
-                levelOffset = 3;
-                break;
-            default:
-                throw new RuntimeException(String.format("Unknown position '%s'", context.position));
-        }
-        return levelOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int increaseLevelOffset(int levelOffset) {
@@ -90,6 +48,7 @@ public abstract class PathsDocumentExtension extends AbstractExtension {
     }
 
     public enum Position {
+
         DOCUMENT_BEFORE,
         DOCUMENT_BEGIN,
         DOCUMENT_END,
@@ -117,7 +76,9 @@ public abstract class PathsDocumentExtension extends AbstractExtension {
     }
 
     public static class Context extends ContentContext {
+
         private Position position;
+
         /**
          * null if position == DOCUMENT_*
          */
@@ -151,11 +112,11 @@ public abstract class PathsDocumentExtension extends AbstractExtension {
         }
 
         public Position getPosition() {
-            return position;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<PathOperation> getOperation() {
-            return Optional.fromNullable(operation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

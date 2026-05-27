@@ -20,9 +20,7 @@ import io.github.swagger2markup.model.SwaggerPathOperation;
 import io.swagger.models.HttpMethod;
 import io.swagger.models.Operation;
 import io.swagger.models.Path;
-
 import java.util.*;
-
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
 public class PathUtils {
@@ -35,7 +33,6 @@ public class PathUtils {
      */
     private static Map<HttpMethod, Operation> getOperationMap(Path path) {
         Map<HttpMethod, Operation> result = new LinkedHashMap<>();
-
         if (path.getGet() != null) {
             result.put(HttpMethod.GET, path.getGet());
         }
@@ -57,7 +54,6 @@ public class PathUtils {
         if (path.getOptions() != null) {
             result.put(HttpMethod.OPTIONS, path.getOptions());
         }
-
         return result;
     }
 
@@ -70,18 +66,8 @@ public class PathUtils {
      * @param comparator the comparator to use.
      * @return the path operations
      */
-    public static List<SwaggerPathOperation> toPathOperationsList(Map<String, Path> paths,
-                                                                  String host,
-                                                                  String basePath,
-                                                                  Comparator<PathOperation> comparator) {
-        List<SwaggerPathOperation> pathOperations = new ArrayList<>();
-
-        paths.forEach((relativePath, path) ->
-                pathOperations.addAll(toPathOperationsList(host + basePath + relativePath, path)));
-        if (comparator != null) {
-            pathOperations.sort(comparator);
-        }
-        return pathOperations;
+    public static List<SwaggerPathOperation> toPathOperationsList(Map<String, Path> paths, String host, String basePath, Comparator<PathOperation> comparator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,18 +78,6 @@ public class PathUtils {
      * @return the path operations
      */
     public static List<SwaggerPathOperation> toPathOperationsList(String path, Path pathModel) {
-        List<SwaggerPathOperation> pathOperations = new ArrayList<>();
-        getOperationMap(pathModel).forEach((httpMethod, operation) -> {
-            String id = operation.getOperationId();
-            if (id == null)
-                id = path + " " + httpMethod.toString().toLowerCase();
-
-            String operationName = operation.getSummary();
-            if (isBlank(operationName)) {
-                operationName = httpMethod.toString() + " " + path;
-            }
-            pathOperations.add(new SwaggerPathOperation(httpMethod.name(), path, id, operationName, operation));
-        });
-        return pathOperations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

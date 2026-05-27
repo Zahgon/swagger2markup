@@ -32,6 +32,6 @@ public class Labels {
      * @return the label for the given key
      */
     public String getLabel(String key) {
-        return resourceBundle.getString(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

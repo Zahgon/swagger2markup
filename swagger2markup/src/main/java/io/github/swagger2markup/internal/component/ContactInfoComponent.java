@@ -15,14 +15,12 @@
  */
 package io.github.swagger2markup.internal.component;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.SwaggerLabels;
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.github.swagger2markup.spi.MarkupComponent;
 import io.swagger.models.Contact;
 import org.apache.commons.lang3.Validate;
-
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
@@ -32,36 +30,22 @@ public class ContactInfoComponent extends MarkupComponent<ContactInfoComponent.P
         super(context);
     }
 
-    public static ContactInfoComponent.Parameters parameters(Contact contact,
-                                                             int titleLevel) {
-        return new ContactInfoComponent.Parameters(contact, titleLevel);
+    public static ContactInfoComponent.Parameters parameters(Contact contact, int titleLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        Contact contact = params.contact;
-        if (isNotBlank(contact.getName()) || isNotBlank(contact.getEmail())) {
-            markupDocBuilder.sectionTitleLevel(params.titleLevel, labels.getLabel(SwaggerLabels.CONTACT_INFORMATION));
-            MarkupDocBuilder paragraphBuilder = copyMarkupDocBuilder(markupDocBuilder);
-            if (isNotBlank(contact.getName())) {
-                paragraphBuilder.italicText(labels.getLabel(SwaggerLabels.CONTACT_NAME))
-                        .textLine(COLON + contact.getName());
-            }
-            if (isNotBlank(contact.getEmail())) {
-                paragraphBuilder.italicText(labels.getLabel(SwaggerLabels.CONTACT_EMAIL))
-                        .textLine(COLON + contact.getEmail());
-            }
-            markupDocBuilder.paragraph(paragraphBuilder.toString(), true);
-        }
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final Contact contact;
+
         private final int titleLevel;
 
-        public Parameters(Contact contact,
-                          int titleLevel) {
+        public Parameters(Contact contact, int titleLevel) {
             this.contact = Validate.notNull(contact, "Contact must not be null");
             this.titleLevel = titleLevel;
         }

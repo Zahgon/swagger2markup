@@ -32,12 +32,6 @@ public class MapUtils {
      * @return the keySet of the Map
      */
     public static <K, V> Map<K, V> toSortedMap(Map<K, V> map, Comparator<? super K> comparator) {
-        Map<K, V> sortedMap;
-        if (comparator == null)
-            sortedMap = new LinkedHashMap<>();
-        else
-            sortedMap = new TreeMap<>(comparator);
-        sortedMap.putAll(map);
-        return sortedMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

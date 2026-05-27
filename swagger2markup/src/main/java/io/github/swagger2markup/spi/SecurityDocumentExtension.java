@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.spi;
 
 import com.google.common.base.Optional;
@@ -26,7 +25,6 @@ import org.apache.commons.lang3.Validate;
  */
 public abstract class SecurityDocumentExtension extends AbstractExtension {
 
-
     public abstract void apply(Context context);
 
     /**
@@ -36,31 +34,11 @@ public abstract class SecurityDocumentExtension extends AbstractExtension {
      * @return title level offset
      */
     protected int levelOffset(Context context) {
-        //TODO: Unused method, make sure this is never used and then remove it.
-        int levelOffset;
-        switch (context.position) {
-            case DOCUMENT_BEFORE:
-            case DOCUMENT_AFTER:
-                levelOffset = 0;
-                break;
-            case DOCUMENT_BEGIN:
-            case DOCUMENT_END:
-            case SECURITY_SCHEME_BEFORE:
-            case SECURITY_SCHEME_AFTER:
-                levelOffset = 1;
-                break;
-            case SECURITY_SCHEME_BEGIN:
-            case SECURITY_SCHEME_END:
-                levelOffset = 2;
-                break;
-            default:
-                throw new RuntimeException(String.format("Unknown position '%s'", context.position));
-        }
-
-        return levelOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Position {
+
         DOCUMENT_BEFORE,
         DOCUMENT_BEGIN,
         DOCUMENT_END,
@@ -72,11 +50,14 @@ public abstract class SecurityDocumentExtension extends AbstractExtension {
     }
 
     public static class Context extends ContentContext {
+
         private Position position;
+
         /**
          * null if position == DOCUMENT_*
          */
         private String securitySchemeName;
+
         /**
          * null if position == DOCUMENT_*
          */
@@ -109,16 +90,15 @@ public abstract class SecurityDocumentExtension extends AbstractExtension {
         }
 
         public Position getPosition() {
-            return position;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<String> getSecuritySchemeName() {
-            return Optional.fromNullable(securitySchemeName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<SecuritySchemeDefinition> getSecurityScheme() {
-            return Optional.fromNullable(securityScheme);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

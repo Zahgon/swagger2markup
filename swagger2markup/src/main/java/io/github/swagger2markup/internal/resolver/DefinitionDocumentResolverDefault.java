@@ -16,7 +16,6 @@
 package io.github.swagger2markup.internal.resolver;
 
 import io.github.swagger2markup.Swagger2MarkupConverter;
-
 import static org.apache.commons.lang3.StringUtils.defaultString;
 
 /**
@@ -32,9 +31,6 @@ public class DefinitionDocumentResolverDefault extends DocumentResolver {
     }
 
     public String apply(String definitionName) {
-        if (!config.isInterDocumentCrossReferencesEnabled() || context.getOutputPath() == null)
-            return null;
-        else
-            return defaultString(config.getInterDocumentCrossReferencesPrefix()) + definitionDocumentNameResolver.apply(definitionName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

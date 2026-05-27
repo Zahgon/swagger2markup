@@ -3,6 +3,7 @@ package io.github.swagger2markup.extension;
 import org.asciidoctor.ast.Document;
 
 public class ContentContext {
+
     private Document document;
 
     public ContentContext(Document document) {
@@ -10,6 +11,6 @@ public class ContentContext {
     }
 
     public Document getDocument() {
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

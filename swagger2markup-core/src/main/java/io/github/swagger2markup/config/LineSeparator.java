@@ -19,6 +19,7 @@
 package io.github.swagger2markup.config;
 
 public enum LineSeparator {
+
     /**
      * Line separator for Unix systems (<code>\n</code>).
      */
@@ -40,6 +41,6 @@ public enum LineSeparator {
 
     @Override
     public String toString() {
-        return lineSeparator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

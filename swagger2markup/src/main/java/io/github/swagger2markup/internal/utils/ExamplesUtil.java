@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.utils;
 
 import io.github.swagger2markup.internal.adapter.ParameterAdapter;
@@ -28,7 +27,6 @@ import io.swagger.models.*;
 import io.swagger.models.parameters.*;
 import io.swagger.models.properties.*;
 import io.swagger.models.utils.PropertyModelConverter;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.HashMap;
@@ -51,42 +49,7 @@ public class ExamplesUtil {
      * @return map containing response examples.
      */
     public static Map<String, Object> generateResponseExampleMap(boolean generateMissingExamples, SwaggerPathOperation operation, Map<String, Model> definitions, DocumentResolver definitionDocumentResolver, MarkupDocBuilder markupDocBuilder) {
-        Map<String, Object> examples = new LinkedHashMap<>();
-        Map<String, Response> responses = operation.getOperation().getResponses();
-        if (responses != null)
-            for (Map.Entry<String, Response> responseEntry : responses.entrySet()) {
-                Response response = responseEntry.getValue();
-                Object example = response.getExamples();
-                if (example == null) {
-                    Model model = response.getResponseSchema();
-                    if (model != null) {
-                        Property schema = new PropertyModelConverter().modelToProperty(model);
-                        if (schema != null) {
-                            example = schema.getExample();
-
-                            if (example == null && schema instanceof RefProperty) {
-                                String simpleRef = ((RefProperty) schema).getSimpleRef();
-                                example = generateExampleForRefModel(generateMissingExamples, simpleRef, definitions, definitionDocumentResolver, markupDocBuilder, new HashMap<>());
-                            }
-                            if (example == null && schema instanceof ArrayProperty && generateMissingExamples) {
-                                example = generateExampleForArrayProperty((ArrayProperty) schema, definitions, definitionDocumentResolver, markupDocBuilder, new HashMap<>());
-                            }
-                            if (example == null && schema instanceof ObjectProperty && generateMissingExamples) {
-                                example = exampleMapForProperties(((ObjectProperty) schema).getProperties(), definitions, definitionDocumentResolver, markupDocBuilder, new HashMap<>());
-                            }
-                            if (example == null && generateMissingExamples) {
-                                example = PropertyAdapter.generateExample(schema, markupDocBuilder);
-                            }
-                        }
-                    }
-                }
-
-                if (example != null)
-                    examples.put(responseEntry.getKey(), example);
-
-            }
-
-        return examples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,99 +61,8 @@ public class ExamplesUtil {
      * @param markupDocBuilder     the markup builder
      * @return an Optional with the example content
      */
-    public static Map<String, Object> generateRequestExampleMap(
-            PathExample requestPathGenerator,
-            Map<String, Model> definitions,
-            MarkupDocBuilder markupDocBuilder) {
-        boolean generateMissingExamples = requestPathGenerator.getContext().getConfig().isGeneratedExamplesEnabled();
-        DocumentResolver definitionDocumentResolver = requestPathGenerator.getDefinitionDocumentResolver();
-
-        Operation operation = requestPathGenerator.getOperation().getOperation();
-        List<Parameter> parameters = operation.getParameters();
-        Map<String, Object> examples = new LinkedHashMap<>();
-
-        // Path example should always be included (if generateMissingExamples):
-        if (generateMissingExamples) {
-            examples.put("path", requestPathGenerator);
-        }
-
-        for (Parameter parameter : parameters) {
-            Object example = null;
-            if (parameter instanceof BodyParameter) {
-                example = getExamplesFromBodyParameter(parameter);
-                if (example == null) {
-                    Model schema = ((BodyParameter) parameter).getSchema();
-                    if (schema instanceof RefModel) {
-                        String simpleRef = ((RefModel) schema).getSimpleRef();
-                        example = generateExampleForRefModel(generateMissingExamples, simpleRef, definitions, definitionDocumentResolver, markupDocBuilder, new HashMap<>());
-                    } else if (generateMissingExamples) {
-                        if (schema instanceof ComposedModel) {
-                            ObjectType objectType = (ObjectType) ModelUtils.getType(schema, definitions, definitionDocumentResolver);
-                            if(objectType != null) {
-                                example = exampleMapForProperties(
-                                        objectType.getProperties(),
-                                        definitions,
-                                        definitionDocumentResolver,
-                                        markupDocBuilder,
-                                        new HashMap<>()
-                                );
-                            }
-                        } else if (schema instanceof ArrayModel) {
-                            example = generateExampleForArrayModel((ArrayModel) schema, definitions, definitionDocumentResolver, markupDocBuilder, new HashMap<>());
-                        } else {
-                            example = schema.getExample();
-                            if (example == null) {
-                                example = exampleMapForProperties(schema.getProperties(), definitions, definitionDocumentResolver, markupDocBuilder, new HashMap<>());
-                            }
-                        }
-                    }
-                }
-
-                requestPathGenerator.updateBodyParameterValue(parameter, example);
-            } else if (parameter instanceof AbstractSerializableParameter) {
-                if (generateMissingExamples) {
-                    Object abstractSerializableParameterExample;
-                    abstractSerializableParameterExample = ((AbstractSerializableParameter) parameter).getExample();
-                    if (abstractSerializableParameterExample == null) {
-                        abstractSerializableParameterExample = parameter.getVendorExtensions().get("x-example");
-                    }
-                    if (abstractSerializableParameterExample == null) {
-                        Property item = ((AbstractSerializableParameter) parameter).getItems();
-                        if (item != null) {
-                            abstractSerializableParameterExample = item.getExample();
-                            if (abstractSerializableParameterExample == null) {
-                                abstractSerializableParameterExample = PropertyAdapter.generateExample(item, markupDocBuilder);
-                            }
-                        }
-                        if (abstractSerializableParameterExample == null) {
-                            abstractSerializableParameterExample = ParameterAdapter.generateExample((AbstractSerializableParameter) parameter);
-                        }
-                    }
-                    if (parameter instanceof HeaderParameter) {
-                        if(requestPathGenerator.getClass() == BasicPathExample.class) {
-                            example = parameter.getName() + ":\"" + ((HeaderParameter) parameter).getType() + "\"";
-                        } else {
-                            requestPathGenerator.updateHeaderParameterValue(parameter, abstractSerializableParameterExample);
-                        }
-                    } else if (parameter instanceof PathParameter) {
-                        requestPathGenerator.updatePathParameterValue(parameter, abstractSerializableParameterExample);
-                    } else if (parameter instanceof QueryParameter) {
-                        requestPathGenerator.updateQueryParameterValue(parameter, abstractSerializableParameterExample);
-                    } else {
-                        example = abstractSerializableParameterExample;
-                    }
-                }
-            } else if (parameter instanceof RefParameter) {
-                String simpleRef = ((RefParameter) parameter).getSimpleRef();
-                example = generateExampleForRefModel(generateMissingExamples, simpleRef, definitions, definitionDocumentResolver, markupDocBuilder, new HashMap<>());
-            }
-
-            if (example != null)
-                examples.put(parameter.getIn(), example);
-
-        }
-
-        return examples;
+    public static Map<String, Object> generateRequestExampleMap(PathExample requestPathGenerator, Map<String, Model> definitions, MarkupDocBuilder markupDocBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,11 +86,7 @@ public class ExamplesUtil {
      * @return encoded example value
      */
     public static String encodeExampleForUrl(Object example) {
-        try {
-            return URLEncoder.encode(String.valueOf(example), "UTF-8");
-        } catch (UnsupportedEncodingException exception) {
-            throw new RuntimeException(exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,7 +136,6 @@ public class ExamplesUtil {
             } else {
                 combinedProperties = new LinkedHashMap<>(parentProperties);
             }
-
         } else {
             combinedProperties = new LinkedHashMap<>(model.getParent().getProperties());
         }
@@ -335,7 +202,7 @@ public class ExamplesUtil {
         if (model.getExample() != null) {
             return model.getExample();
         } else if (model.getProperties() != null) {
-            return new Object[]{exampleMapForProperties(model.getProperties(), definitions, definitionDocumentResolver, markupDocBuilder, refStack)};
+            return new Object[] { exampleMapForProperties(model.getProperties(), definitions, definitionDocumentResolver, markupDocBuilder, refStack) };
         } else {
             Property itemProperty = model.getItems();
             return getExample(itemProperty, definitions, definitionDocumentResolver, markupDocBuilder, refStack);
@@ -365,20 +232,15 @@ public class ExamplesUtil {
      * @param refStack                   reference stack
      * @return array of Object
      */
-    private static Object[] getExample(
-            Property property,
-            Map<String, Model> definitions,
-            DocumentResolver definitionDocumentResolver,
-            MarkupDocBuilder markupDocBuilder,
-            Map<String, Integer> refStack) {
+    private static Object[] getExample(Property property, Map<String, Model> definitions, DocumentResolver definitionDocumentResolver, MarkupDocBuilder markupDocBuilder, Map<String, Integer> refStack) {
         if (property.getExample() != null) {
-            return new Object[]{property.getExample()};
+            return new Object[] { property.getExample() };
         } else if (property instanceof ArrayProperty) {
-            return new Object[]{generateExampleForArrayProperty((ArrayProperty) property, definitions, definitionDocumentResolver, markupDocBuilder, refStack)};
+            return new Object[] { generateExampleForArrayProperty((ArrayProperty) property, definitions, definitionDocumentResolver, markupDocBuilder, refStack) };
         } else if (property instanceof RefProperty) {
-            return new Object[]{generateExampleForRefModel(true, ((RefProperty) property).getSimpleRef(), definitions, definitionDocumentResolver, markupDocBuilder, refStack)};
+            return new Object[] { generateExampleForRefModel(true, ((RefProperty) property).getSimpleRef(), definitions, definitionDocumentResolver, markupDocBuilder, refStack) };
         } else {
-            return new Object[]{PropertyAdapter.generateExample(property, markupDocBuilder)};
+            return new Object[] { PropertyAdapter.generateExample(property, markupDocBuilder) };
         }
     }
 
@@ -390,30 +252,7 @@ public class ExamplesUtil {
      * @return example
      */
     public static String generateStringExample(String format, List<String> enumValues) {
-        if (enumValues == null || enumValues.isEmpty()) {
-            if (format == null) {
-                return "string";
-            } else {
-                switch (format) {
-                    case "byte":
-                        return "Ynl0ZQ==";
-                    case "date":
-                        return "1970-01-01";
-                    case "date-time":
-                        return "1970-01-01T00:00:00Z";
-                    case "email":
-                        return "email@example.com";
-                    case "password":
-                        return "secret";
-                    case "uuid":
-                        return "f81d4fae-7dec-11d0-a765-00a0c91e6bf6";
-                    default:
-                        return "string";
-                }
-            }
-        } else {
-            return enumValues.get(0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,14 +262,8 @@ public class ExamplesUtil {
      * @return example
      */
     public static Integer generateIntegerExample(List<Integer> enumValues) {
-        if (enumValues == null || enumValues.isEmpty()) {
-            return 0;
-        } else {
-            return enumValues.get(0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
     //TODO: Unused method, make sure this is never used and then remove it.
     //FIXME: getProperties() may throw NullPointerException
-
 }

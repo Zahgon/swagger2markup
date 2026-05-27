@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.swagger.models.properties.Property;
-
 import java.util.Map;
 
 /**
@@ -27,6 +25,7 @@ import java.util.Map;
 public class ObjectType extends Type {
 
     private Map<String, Property> properties;
+
     private ObjectTypePolymorphism polymorphism;
 
     public ObjectType(String name, ObjectTypePolymorphism polymorphism, Map<String, Property> properties) {
@@ -41,22 +40,22 @@ public class ObjectType extends Type {
 
     @Override
     public String displaySchema(MarkupDocBuilder docBuilder) {
-        return "object";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectTypePolymorphism getPolymorphism() {
-        return polymorphism;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPolymorphism(ObjectTypePolymorphism polymorphism) {
-        this.polymorphism = polymorphism;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Property> getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProperties(Map<String, Property> properties) {
-        this.properties = properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

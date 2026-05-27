@@ -32,25 +32,23 @@ import io.swagger.util.Json;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
 import org.apache.commons.text.WordUtils;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.*;
 
 public class ParameterAdapter {
 
     private final Parameter parameter;
+
     private final List<ObjectType> inlineDefinitions = new ArrayList<>();
+
     private final Swagger2MarkupConfig config;
+
     private Type type;
 
-    public ParameterAdapter(SwaggerContext context,
-                            PathOperation operation,
-                            Parameter parameter,
-                            DocumentResolver definitionDocumentResolver) {
+    public ParameterAdapter(SwaggerContext context, PathOperation operation, Parameter parameter, DocumentResolver definitionDocumentResolver) {
         Validate.notNull(parameter, "parameter must not be null");
         this.parameter = parameter;
         type = getType(context.getSchema().getDefinitions(), definitionDocumentResolver);
@@ -73,76 +71,64 @@ public class ParameterAdapter {
      * @return a generated example for the parameter
      */
     public static Object generateExample(AbstractSerializableParameter<?> parameter) {
-        switch (parameter.getType()) {
-            case "integer":
-                return 0;
-            case "number":
-                return 0.0;
-            case "boolean":
-                return true;
-            case "string":
-                return ExamplesUtil.generateStringExample(parameter.getFormat(), parameter.getEnum());
-            default:
-                return parameter.getType();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonIgnore
     public String getAccess() {
-        return parameter.getAccess();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return parameter.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUniqueName() {
-        return type.getUniqueName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String displaySchema(MarkupDocBuilder docBuilder) {
-        return type.displaySchema(docBuilder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String displayDefaultValue(MarkupDocBuilder docBuilder) {
-        return getDefaultValue().map(value -> literalText(docBuilder, Json.pretty(value))).orElse("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String displayDescription(MarkupDocBuilder markupDocBuilder) {
-        io.github.swagger2markup.MarkupLanguage schemaMarkupLanguage = config.getSchemaMarkupLanguage();
-        return markupDescription(MarkupLanguage.valueOf(schemaMarkupLanguage.name()), markupDocBuilder, getDescription());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String displayType(MarkupDocBuilder markupDocBuilder) {
-        return boldText(markupDocBuilder, getIn());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return parameter.getDescription();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getRequired() {
-        return parameter.getRequired();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPattern() {
-        return parameter.getPattern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVendorExtensions() {
-        return parameter.getVendorExtensions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getIn() {
-        return WordUtils.capitalize(parameter.getIn());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ObjectType> getInlineDefinitions() {
-        return inlineDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,22 +140,18 @@ public class ParameterAdapter {
     private Type getType(Map<String, Model> definitions, DocumentResolver definitionDocumentResolver) {
         Validate.notNull(parameter, "parameter must not be null!");
         Type type = null;
-
         if (parameter instanceof BodyParameter) {
             BodyParameter bodyParameter = (BodyParameter) parameter;
             Model model = bodyParameter.getSchema();
-
             if (model != null) {
                 type = ModelUtils.getType(model, definitions, definitionDocumentResolver);
             } else {
                 type = new BasicType("string", bodyParameter.getName());
             }
-
         } else if (parameter instanceof AbstractSerializableParameter) {
             AbstractSerializableParameter serializableParameter = (AbstractSerializableParameter) parameter;
             @SuppressWarnings("unchecked")
             List<String> enums = serializableParameter.getEnum();
-
             if (CollectionUtils.isNotEmpty(enums)) {
                 type = new EnumType(serializableParameter.getName(), enums);
             } else {
@@ -177,13 +159,11 @@ public class ParameterAdapter {
             }
             if (serializableParameter.getType().equals("array")) {
                 String collectionFormat = serializableParameter.getCollectionFormat();
-
                 type = new ArrayType(serializableParameter.getName(), new PropertyAdapter(serializableParameter.getItems()).getType(definitionDocumentResolver), collectionFormat);
             }
         } else if (parameter instanceof RefParameter) {
             String refName = ((RefParameter) parameter).getSimpleRef();
-
-            type = new RefType(definitionDocumentResolver.apply(refName), new ObjectType(refName, null /* FIXME, not used for now */));
+            type = new RefType(definitionDocumentResolver.apply(refName), new ObjectType(refName, null));
         }
         return type;
     }
@@ -194,27 +174,14 @@ public class ParameterAdapter {
      * @return the default value of the parameter
      */
     public Optional<Object> getDefaultValue() {
-        Validate.notNull(parameter, "parameter must not be null!");
-        if (parameter instanceof AbstractSerializableParameter) {
-            AbstractSerializableParameter serializableParameter = (AbstractSerializableParameter) parameter;
-            return Optional.ofNullable(serializableParameter.getDefaultValue());
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Integer> getMinItems() {
-        if (parameter instanceof SerializableParameter) {
-            Integer minItems = ((SerializableParameter) parameter).getMinItems();
-            return Optional.ofNullable(minItems);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Integer> getMaxItems() {
-        if (parameter instanceof SerializableParameter) {
-            Integer maxItems = ((SerializableParameter) parameter).getMaxItems();
-            return Optional.ofNullable(maxItems);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

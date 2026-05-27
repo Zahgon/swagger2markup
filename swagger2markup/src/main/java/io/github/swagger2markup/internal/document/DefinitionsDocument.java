@@ -26,13 +26,11 @@ import io.github.swagger2markup.spi.DefinitionsDocumentExtension.Context;
 import io.github.swagger2markup.spi.MarkupComponent;
 import io.swagger.models.Model;
 import org.apache.commons.collections4.MapUtils;
-
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-
 import static io.github.swagger2markup.internal.utils.MapUtils.toSortedMap;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.crossReference;
@@ -47,8 +45,11 @@ public class DefinitionsDocument extends MarkupComponent<DefinitionsDocument.Par
     private static final String DEFINITIONS_ANCHOR = "definitions";
 
     private static final List<String> IGNORED_DEFINITIONS = Collections.singletonList("Void");
+
     private final DefinitionComponent definitionComponent;
+
     private final DefinitionDocumentResolverDefault definitionDocumentResolverDefault;
+
     private final DefinitionDocumentNameResolver definitionDocumentNameResolver;
 
     public DefinitionsDocument(Swagger2MarkupConverter.SwaggerContext context) {
@@ -68,7 +69,7 @@ public class DefinitionsDocument extends MarkupComponent<DefinitionsDocument.Par
     }
 
     public static DefinitionsDocument.Parameters parameters(Map<String, Model> definitions) {
-        return new DefinitionsDocument.Parameters(definitions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,16 +79,7 @@ public class DefinitionsDocument extends MarkupComponent<DefinitionsDocument.Par
      */
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, DefinitionsDocument.Parameters params) {
-        Map<String, Model> definitions = params.definitions;
-        if (MapUtils.isNotEmpty(definitions)) {
-            applyDefinitionsDocumentExtension(new Context(Position.DOCUMENT_BEFORE, markupDocBuilder));
-            buildDefinitionsTitle(markupDocBuilder, labels.getLabel(SwaggerLabels.DEFINITIONS));
-            applyDefinitionsDocumentExtension(new Context(Position.DOCUMENT_BEGIN, markupDocBuilder));
-            buildDefinitionsSection(markupDocBuilder, definitions);
-            applyDefinitionsDocumentExtension(new Context(Position.DOCUMENT_END, markupDocBuilder));
-            applyDefinitionsDocumentExtension(new Context(Position.DOCUMENT_AFTER, markupDocBuilder));
-        }
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void buildDefinitionsTitle(MarkupDocBuilder markupDocBuilder, String title) {
@@ -97,8 +89,7 @@ public class DefinitionsDocument extends MarkupComponent<DefinitionsDocument.Par
     private void buildDefinitionsSection(MarkupDocBuilder markupDocBuilder, Map<String, Model> definitions) {
         Map<String, Model> sortedMap = toSortedMap(definitions, config.getDefinitionOrdering());
         sortedMap.forEach((String definitionName, Model model) -> {
-            if (isNotBlank(definitionName)
-                    && checkThatDefinitionIsNotInIgnoreList(definitionName)) {
+            if (isNotBlank(definitionName) && checkThatDefinitionIsNotInIgnoreList(definitionName)) {
                 buildDefinition(markupDocBuilder, definitionName, model);
             }
         });
@@ -131,9 +122,7 @@ public class DefinitionsDocument extends MarkupComponent<DefinitionsDocument.Par
             if (logger.isDebugEnabled()) {
                 logger.debug("Separate definition file produced : '{}'", definitionFile);
             }
-
             definitionRef(markupDocBuilder, definitionName);
-
         } else {
             applyDefinitionComponent(markupDocBuilder, definitionName, model);
         }
@@ -157,10 +146,7 @@ public class DefinitionsDocument extends MarkupComponent<DefinitionsDocument.Par
      * @param model            the Swagger Model of the definition
      */
     private void applyDefinitionComponent(MarkupDocBuilder markupDocBuilder, String definitionName, Model model) {
-        definitionComponent.apply(markupDocBuilder, DefinitionComponent.parameters(
-                definitionName,
-                model,
-                2));
+        definitionComponent.apply(markupDocBuilder, DefinitionComponent.parameters(definitionName, model, 2));
     }
 
     /**
@@ -184,11 +170,11 @@ public class DefinitionsDocument extends MarkupComponent<DefinitionsDocument.Par
     }
 
     public static class Parameters {
+
         private final Map<String, Model> definitions;
 
         public Parameters(Map<String, Model> definitions) {
             this.definitions = definitions;
         }
     }
-
 }

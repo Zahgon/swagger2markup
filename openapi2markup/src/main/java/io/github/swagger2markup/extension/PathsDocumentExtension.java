@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.extension;
 
 import io.github.swagger2markup.model.PathOperation;
 import org.apache.commons.lang3.Validate;
 import org.asciidoctor.ast.Document;
-
 import java.util.Optional;
 
 /**
@@ -30,6 +28,7 @@ public abstract class PathsDocumentExtension extends AbstractExtension {
     public abstract void apply(Context context);
 
     public enum Position {
+
         DOCUMENT_BEFORE,
         DOCUMENT_BEGIN,
         DOCUMENT_END,
@@ -57,7 +56,9 @@ public abstract class PathsDocumentExtension extends AbstractExtension {
     }
 
     public static class Context extends ContentContext {
+
         private Position position;
+
         /**
          * null if position == DOCUMENT_*
          */
@@ -91,11 +92,11 @@ public abstract class PathsDocumentExtension extends AbstractExtension {
         }
 
         public Position getPosition() {
-            return position;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<PathOperation> getOperation() {
-            return Optional.ofNullable(operation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

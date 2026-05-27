@@ -15,11 +15,8 @@
  */
 package io.github.swagger2markup.internal.resolver;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
-
 import java.io.File;
-
 import static io.github.swagger2markup.utils.IOUtils.normalizeName;
 
 public class DefinitionDocumentNameResolver extends DocumentResolver {
@@ -29,9 +26,6 @@ public class DefinitionDocumentNameResolver extends DocumentResolver {
     }
 
     public String apply(String definitionName) {
-        if (config.isSeparatedDefinitionsEnabled())
-            return new File(config.getSeparatedDefinitionsFolder(), markupDocBuilder.addFileExtension(normalizeName(definitionName))).getPath();
-        else
-            return markupDocBuilder.addFileExtension(config.getDefinitionsDocument());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

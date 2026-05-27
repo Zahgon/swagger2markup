@@ -20,11 +20,9 @@ import io.github.swagger2markup.adoc.ast.impl.TableImpl;
 import io.github.swagger2markup.extension.MarkupComponent;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
 import static io.github.swagger2markup.config.OpenAPILabels.*;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.*;
 
@@ -35,47 +33,22 @@ public class SecurityRequirementTableComponent extends MarkupComponent<Structura
     }
 
     public static SecurityRequirementTableComponent.Parameters parameters(List<SecurityRequirement> securityRequirements, boolean addTitle) {
-        return new SecurityRequirementTableComponent.Parameters(securityRequirements, addTitle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode document, List<SecurityRequirement> securityRequirements, boolean addTitle) {
-        return apply(document, parameters(securityRequirements, addTitle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode node, SecurityRequirementTableComponent.Parameters parameters) {
-        List<SecurityRequirement> securityRequirements = parameters.securityRequirements;
-
-        if (securityRequirements == null || securityRequirements.isEmpty()) return node;
-
-        TableImpl securityRequirementsTable = new TableImpl(node, new HashMap<>(), new ArrayList<>());
-        securityRequirementsTable.setOption("header");
-        securityRequirementsTable.setAttribute("caption", "", true);
-        securityRequirementsTable.setAttribute("cols", ".^3a,.^4a,.^13a", true);
-        if (parameters.addTitle) {
-            securityRequirementsTable.setTitle(labels.getLabel(TABLE_TITLE_SECURITY));
-        }
-        securityRequirementsTable.setHeaderRow(
-                labels.getLabel(TABLE_HEADER_TYPE),
-                labels.getLabel(TABLE_HEADER_NAME),
-                labels.getLabel(TABLE_HEADER_SCOPES));
-
-        securityRequirements.forEach(securityRequirement ->
-                securityRequirement.forEach((name, scopes) ->
-                        securityRequirementsTable.addRow(
-                                generateInnerDoc(securityRequirementsTable, boldUnconstrained(scopes.isEmpty() ? "apiKey" : "oauth2")),
-                                generateInnerDoc(securityRequirementsTable, name),
-                                generateInnerDoc(securityRequirementsTable, String.join(", ", scopes))
-                        )
-                )
-        );
-        node.append(securityRequirementsTable);
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
 
         private final List<SecurityRequirement> securityRequirements;
+
         private final boolean addTitle;
 
         public Parameters(List<SecurityRequirement> securityRequirements, boolean addTitle) {

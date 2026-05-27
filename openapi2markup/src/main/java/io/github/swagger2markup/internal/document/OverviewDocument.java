@@ -18,18 +18,18 @@ import org.apache.commons.lang3.Validate;
 import org.asciidoctor.ast.Block;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.Section;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Optional;
-
 import static io.github.swagger2markup.config.OpenAPILabels.LABEL_TERMS_OF_SERVICE;
 import static io.github.swagger2markup.config.OpenAPILabels.SECTION_TITLE_OVERVIEW;
 import static io.github.swagger2markup.extension.OverviewDocumentExtension.Context;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.appendDescription;
 
 public class OverviewDocument extends MarkupComponent<Document, OverviewDocument.Parameters, Document> {
+
     private final TagsComponent tagsComponent;
+
     private final ExternalDocumentationComponent externalDocumentationComponent;
 
     public OverviewDocument(OpenAPI2MarkupConverter.OpenAPIContext context) {
@@ -39,36 +39,12 @@ public class OverviewDocument extends MarkupComponent<Document, OverviewDocument
     }
 
     public static OverviewDocument.Parameters parameters(OpenAPI schema) {
-        return new OverviewDocument.Parameters(schema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document apply(Document document, Parameters parameters) {
-        Info apiInfo = parameters.openAPI.getInfo();
-        document.setAttribute("openapi", parameters.openAPI.getOpenapi(), true);
-        addDocumentTitle(document, apiInfo);
-        addAuthorInfo(document, apiInfo);
-        addVersionInfo(document, apiInfo);
-
-        applyOverviewDocumentExtension(new Context(OverviewDocumentExtension.Position.DOCUMENT_BEFORE, document));
-        Document subDocument = new DocumentImpl(document);
-        Section overviewDoc = new SectionImpl(subDocument, "section", new HashMap<>(), new ArrayList<>(),
-                null, new ArrayList<>(), 1, "", new ArrayList<>(),
-                null, null, "", "", false, false);
-        applyOverviewDocumentExtension(new Context(OverviewDocumentExtension.Position.DOCUMENT_BEGIN, subDocument));
-        overviewDoc.setTitle(labels.getLabel(SECTION_TITLE_OVERVIEW));
-
-        appendDescription(overviewDoc, apiInfo.getDescription());
-        appendTermsOfServiceInfo(overviewDoc, apiInfo);
-        appendLicenseInfo(overviewDoc, apiInfo);
-        subDocument.append(overviewDoc);
-        applyOverviewDocumentExtension(new Context(OverviewDocumentExtension.Position.DOCUMENT_END, subDocument));
-        document.append(subDocument);
-
-        externalDocumentationComponent.apply(document, parameters.openAPI.getExternalDocs());
-        tagsComponent.apply(document, parameters.openAPI.getTags());
-        applyOverviewDocumentExtension(new Context(OverviewDocumentExtension.Position.DOCUMENT_AFTER, document));
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void applyOverviewDocumentExtension(Context context) {
@@ -129,6 +105,7 @@ public class OverviewDocument extends MarkupComponent<Document, OverviewDocument
     }
 
     public static class Parameters {
+
         private final OpenAPI openAPI;
 
         public Parameters(OpenAPI openAPI) {

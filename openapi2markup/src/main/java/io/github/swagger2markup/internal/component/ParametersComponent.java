@@ -22,10 +22,8 @@ import io.swagger.v3.oas.models.parameters.Parameter;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.StructuralNode;
 import org.asciidoctor.ast.Table;
-
 import java.util.*;
 import java.util.stream.Collectors;
-
 import static io.github.swagger2markup.adoc.converter.internal.Delimiters.LINE_SEPARATOR;
 import static io.github.swagger2markup.config.OpenAPILabels.*;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.*;
@@ -40,55 +38,28 @@ public class ParametersComponent extends MarkupComponent<StructuralNode, Paramet
     }
 
     public static ParametersComponent.Parameters parameters(Map<String, Parameter> parameters) {
-        return new ParametersComponent.Parameters(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ParametersComponent.Parameters parameters(List<Parameter> parameters) {
-        if(null == parameters) {
-            return new ParametersComponent.Parameters(new HashMap<>());
-        }
-        return new ParametersComponent.Parameters(parameters.stream().collect(Collectors.toMap(Parameter::getName, parameter -> parameter)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode parent, List<Parameter> params) {
-        return apply(parent, parameters(params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode parent, Map<String, Parameter> params) {
-        return apply(parent, parameters(params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode parent, ParametersComponent.Parameters componentParameters) {
-        Map<String, Parameter> parameters = componentParameters.parameters;
-        if (null == parameters || parameters.isEmpty()) return parent;
-
-        TableImpl pathParametersTable = new TableImpl(parent, new HashMap<>(), new ArrayList<>());
-        pathParametersTable.setOption("header");
-        pathParametersTable.setAttribute("caption", "", true);
-        pathParametersTable.setAttribute("cols", ".^2a,.^3a,.^10a,.^5a", true);
-        pathParametersTable.setTitle(labels.getLabel(TABLE_TITLE_PARAMETERS));
-        pathParametersTable.setHeaderRow(
-                labels.getLabel(TABLE_HEADER_TYPE),
-                labels.getLabel(TABLE_HEADER_NAME),
-                labels.getLabel(TABLE_HEADER_DESCRIPTION),
-                labels.getLabel(TABLE_HEADER_SCHEMA));
-
-        parameters.forEach((alt, parameter) ->
-                pathParametersTable.addRow(
-                        generateInnerDoc(pathParametersTable, boldUnconstrained(parameter.getIn()), alt),
-                        getParameterNameDocument(pathParametersTable, parameter),
-                        generateInnerDoc(pathParametersTable, Optional.ofNullable(parameter.getDescription()).orElse("")),
-                        generateInnerDoc(pathParametersTable, getSchemaTypeAsString(parameter.getSchema()))
-                ));
-        parent.append(pathParametersTable);
-
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Document getParameterNameDocument(Table table, Parameter parameter) {
-        String documentContent = boldUnconstrained(parameter.getName()) + " +" + LINE_SEPARATOR + requiredIndicator(parameter.getRequired(),
-                labels.getLabel(LABEL_REQUIRED), labels.getLabel(LABEL_OPTIONAL));
+        String documentContent = boldUnconstrained(parameter.getName()) + " +" + LINE_SEPARATOR + requiredIndicator(parameter.getRequired(), labels.getLabel(LABEL_REQUIRED), labels.getLabel(LABEL_OPTIONAL));
         return generateInnerDoc(table, documentContent);
     }
 

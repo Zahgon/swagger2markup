@@ -13,14 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.utils;
-
 
 import java.net.URI;
 import java.nio.file.Paths;
 
 public class URIUtils {
+
     /**
      * Return URI parent
      *
@@ -28,7 +27,7 @@ public class URIUtils {
      * @return URI parent
      */
     public static URI uriParent(URI uri) {
-        return uri.getPath().endsWith("/") ? uri.resolve("..") : uri.resolve(".");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,10 +37,7 @@ public class URIUtils {
      * @return the converted URI
      */
     public static URI convertUriWithoutSchemeToFileScheme(URI uri) {
-        if (uri.getScheme() == null) {
-            return Paths.get(uri.getPath()).toUri();
-        }
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,11 +47,7 @@ public class URIUtils {
      * @return the URI
      */
     public static URI create(String input) {
-        if (isFile(input) || isURL(input)) {
-            return URI.create(input);
-        } else {
-            return Paths.get(input).toUri();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

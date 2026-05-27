@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.extension;
 
 import io.github.swagger2markup.OpenAPI2MarkupConverter.OpenAPIContext;
@@ -31,6 +30,6 @@ abstract class AbstractExtension implements Extension {
      * @param globalContext Global context
      */
     public void setGlobalContext(OpenAPIContext globalContext) {
-        this.globalContext = globalContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

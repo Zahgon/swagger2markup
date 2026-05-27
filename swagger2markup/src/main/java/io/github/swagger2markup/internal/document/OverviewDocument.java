@@ -24,9 +24,7 @@ import io.github.swagger2markup.spi.MarkupComponent;
 import io.github.swagger2markup.spi.OverviewDocumentExtension.Context;
 import io.swagger.models.*;
 import org.apache.commons.lang3.Validate;
-
 import java.util.List;
-
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.markupDescription;
 import static io.github.swagger2markup.spi.OverviewDocumentExtension.Position;
 import static org.apache.commons.collections4.CollectionUtils.isNotEmpty;
@@ -35,14 +33,23 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 public class OverviewDocument extends MarkupComponent<OverviewDocument.Parameters> {
 
     public static final int SECTION_TITLE_LEVEL = 2;
+
     private static final String OVERVIEW_ANCHOR = "overview";
+
     private final VersionInfoComponent versionInfoComponent;
+
     private final ContactInfoComponent contactInfoComponent;
+
     private final LicenseInfoComponent licenseInfoComponent;
+
     private final UriSchemeComponent uriSchemeComponent;
+
     private final TagsComponent tagsComponent;
+
     private final ProducesComponent producesComponent;
+
     private final ConsumesComponent consumesComponent;
+
     private final ExternalDocsComponent externalDocsComponent;
 
     public OverviewDocument(Swagger2MarkupConverter.SwaggerContext context) {
@@ -54,11 +61,11 @@ public class OverviewDocument extends MarkupComponent<OverviewDocument.Parameter
         tagsComponent = new TagsComponent(context);
         producesComponent = new ProducesComponent(context);
         consumesComponent = new ConsumesComponent(context);
-	    externalDocsComponent = new ExternalDocsComponent((context));
+        externalDocsComponent = new ExternalDocsComponent((context));
     }
 
     public static OverviewDocument.Parameters parameters(Swagger swagger) {
-        return new OverviewDocument.Parameters(swagger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,24 +75,7 @@ public class OverviewDocument extends MarkupComponent<OverviewDocument.Parameter
      */
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, OverviewDocument.Parameters params) {
-        Swagger swagger = params.swagger;
-        Info info = swagger.getInfo();
-        buildDocumentTitle(markupDocBuilder, info.getTitle());
-        applyOverviewDocumentExtension(new Context(Position.DOCUMENT_BEFORE, markupDocBuilder));
-        buildOverviewTitle(markupDocBuilder, labels.getLabel(SwaggerLabels.OVERVIEW));
-        applyOverviewDocumentExtension(new Context(Position.DOCUMENT_BEGIN, markupDocBuilder));
-        buildDescriptionParagraph(markupDocBuilder, info.getDescription());
-        buildVersionInfoSection(markupDocBuilder, info);
-        buildContactInfoSection(markupDocBuilder, info.getContact());
-        buildLicenseInfoSection(markupDocBuilder, info);
-        buildUriSchemeSection(markupDocBuilder, swagger);
-        buildTagsSection(markupDocBuilder, swagger.getTags());
-        buildConsumesSection(markupDocBuilder, swagger.getConsumes());
-        buildProducesSection(markupDocBuilder, swagger.getProduces());
-        buildExternalDocsSection(markupDocBuilder, swagger.getExternalDocs());
-        applyOverviewDocumentExtension(new Context(Position.DOCUMENT_END, markupDocBuilder));
-        applyOverviewDocumentExtension(new Context(Position.DOCUMENT_AFTER, markupDocBuilder));
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void buildDocumentTitle(MarkupDocBuilder markupDocBuilder, String title) {
@@ -97,10 +87,7 @@ public class OverviewDocument extends MarkupComponent<OverviewDocument.Parameter
     }
 
     void buildDescriptionParagraph(MarkupDocBuilder markupDocBuilder, String description) {
-        if (isNotBlank(description)) {
-            markupDocBuilder.paragraph(markupDescription(MarkupLanguage.valueOf(config.getSchemaMarkupLanguage().name()),
-                    markupDocBuilder, description));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void buildVersionInfoSection(MarkupDocBuilder markupDocBuilder, Info info) {
@@ -144,9 +131,9 @@ public class OverviewDocument extends MarkupComponent<OverviewDocument.Parameter
     }
 
     private void buildExternalDocsSection(MarkupDocBuilder markupDocBuilder, ExternalDocs externalDocs) {
-	    if (externalDocs != null) {
-	    	externalDocsComponent.apply(markupDocBuilder, ExternalDocsComponent.parameters(externalDocs, SECTION_TITLE_LEVEL));
-	    }
+        if (externalDocs != null) {
+            externalDocsComponent.apply(markupDocBuilder, ExternalDocsComponent.parameters(externalDocs, SECTION_TITLE_LEVEL));
+        }
     }
 
     /**
@@ -159,11 +146,11 @@ public class OverviewDocument extends MarkupComponent<OverviewDocument.Parameter
     }
 
     public static class Parameters {
+
         private final Swagger swagger;
 
         public Parameters(Swagger swagger) {
             this.swagger = Validate.notNull(swagger, "Swagger must not be null");
         }
     }
-
 }

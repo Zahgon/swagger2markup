@@ -20,7 +20,6 @@ import io.github.swagger2markup.adoc.ast.impl.ParagraphBlockImpl;
 import io.github.swagger2markup.extension.MarkupComponent;
 import org.apache.commons.lang3.StringUtils;
 import org.asciidoctor.ast.StructuralNode;
-
 import static io.github.swagger2markup.adoc.converter.internal.Delimiters.DELIMITER_BLOCK;
 import static io.github.swagger2markup.adoc.converter.internal.Delimiters.LINE_SEPARATOR;
 import static io.github.swagger2markup.config.OpenAPILabels.LABEL_EXAMPLE;
@@ -32,25 +31,16 @@ public class MediaTypeExampleComponent extends MarkupComponent<StructuralNode, M
     }
 
     public static MediaTypeExampleComponent.Parameters parameters(Object example) {
-        return new MediaTypeExampleComponent.Parameters(example);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode node, Object example) {
-        return apply(node, parameters(example));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode node, MediaTypeExampleComponent.Parameters parameters) {
-        Object example = parameters.example;
-        if (example == null || StringUtils.isBlank(example.toString())) return node;
-
-        ParagraphBlockImpl sourceBlock = new ParagraphBlockImpl(node);
-        sourceBlock.setTitle(labels.getLabel(LABEL_EXAMPLE));
-        sourceBlock.setAttribute("style", "source", true);
-        sourceBlock.setSource(DELIMITER_BLOCK + LINE_SEPARATOR + example + LINE_SEPARATOR + DELIMITER_BLOCK);
-        node.append(sourceBlock);
-
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {

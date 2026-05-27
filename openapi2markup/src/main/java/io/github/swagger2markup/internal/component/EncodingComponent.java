@@ -24,10 +24,8 @@ import io.github.swagger2markup.extension.MarkupComponent;
 import io.swagger.v3.oas.models.media.Encoding;
 import org.apache.commons.lang3.StringUtils;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.Collections;
 import java.util.Map;
-
 import static io.github.swagger2markup.adoc.converter.internal.Delimiters.LINE_SEPARATOR;
 import static io.github.swagger2markup.config.OpenAPILabels.LABEL_EXAMPLES;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.italicUnconstrained;
@@ -42,52 +40,16 @@ public class EncodingComponent extends MarkupComponent<StructuralNode, EncodingC
     }
 
     public static EncodingComponent.Parameters parameters(Map<String, Encoding> encodings) {
-        return new EncodingComponent.Parameters(encodings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode node, Map<String, Encoding> encodings) {
-        return apply(node, parameters(encodings));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode node, EncodingComponent.Parameters parameters) {
-        Map<String, Encoding> encodings = parameters.encodings;
-        if (encodings == null || encodings.isEmpty()) return node;
-
-        DescriptionListImpl encodingList = new DescriptionListImpl(node);
-        encodingList.setTitle(labels.getLabel(LABEL_EXAMPLES));
-
-        encodings.forEach((name, encoding) -> {
-            DescriptionListEntryImpl encodingEntry = new DescriptionListEntryImpl(encodingList, Collections.singletonList(new ListItemImpl(encodingList, name)));
-            ListItemImpl tagDesc = new ListItemImpl(encodingEntry, "");
-            ParagraphBlockImpl encodingBlock = new ParagraphBlockImpl(tagDesc);
-
-            StringBuilder sb = new StringBuilder();
-            String contentType = encoding.getContentType();
-            if(StringUtils.isNotBlank(contentType)){
-                sb.append("Content-Type:").append(contentType).append(LINE_SEPARATOR);
-            }
-            if(encoding.getAllowReserved()){
-                sb.append(italicUnconstrained("Allow Reserved").toLowerCase()).append(LINE_SEPARATOR);
-            }
-            if(encoding.getExplode()){
-                sb.append(italicUnconstrained("Explode").toLowerCase()).append(LINE_SEPARATOR);
-            }
-            Encoding.StyleEnum style = encoding.getStyle();
-            if(style != null){
-                sb.append("style").append(style).append(LINE_SEPARATOR);
-            }
-            encodingBlock.setSource(sb.toString());
-            tagDesc.append(encodingBlock);
-            headersComponent.apply(tagDesc, encoding.getHeaders());
-
-            encodingEntry.setDescription(tagDesc);
-
-            encodingList.addEntry(encodingEntry);
-        });
-        node.append(encodingList);
-
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {

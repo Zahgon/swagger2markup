@@ -18,52 +18,38 @@ package io.github.swagger2markup.internal.utils;
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.github.swagger2markup.markup.builder.MarkupLanguage;
 import org.apache.commons.lang3.StringUtils;
-
 import java.io.StringReader;
 
 public class MarkupDocBuilderUtils {
 
     public static MarkupDocBuilder copyMarkupDocBuilder(MarkupDocBuilder markupDocBuilder) {
-        return markupDocBuilder.copy(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String literalText(MarkupDocBuilder markupDocBuilder, String text) {
-        if (StringUtils.isBlank(text)) {
-            return StringUtils.EMPTY;
-        }
-        return copyMarkupDocBuilder(markupDocBuilder).literalText(escapeText(text)).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String escapeText(String text) {
-        if(text.startsWith("*")){
+        if (text.startsWith("*")) {
             text = "\\" + text;
         }
         return text;
     }
 
     public static String boldText(MarkupDocBuilder markupDocBuilder, String text) {
-        if (StringUtils.isBlank(text)) {
-            return StringUtils.EMPTY;
-        }
-        return copyMarkupDocBuilder(markupDocBuilder).boldText(escapeText(text)).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String italicText(MarkupDocBuilder markupDocBuilder, String text) {
-        if (StringUtils.isBlank(text)) {
-            return StringUtils.EMPTY;
-        }
-        return copyMarkupDocBuilder(markupDocBuilder).italicText(escapeText(text)).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String crossReference(MarkupDocBuilder markupDocBuilder, String document, String anchor, String text) {
-        return copyMarkupDocBuilder(markupDocBuilder)
-                .crossReference(document, anchor, text).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String markupDescription(MarkupLanguage swaggerMarkupLanguage, MarkupDocBuilder markupDocBuilder, String markupText) {
-        if (StringUtils.isBlank(markupText)) {
-            return StringUtils.EMPTY;
-        }
-        return copyMarkupDocBuilder(markupDocBuilder).importMarkup(new StringReader(markupText), swaggerMarkupLanguage).toString().trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

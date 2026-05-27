@@ -23,10 +23,8 @@ import io.swagger.models.*;
 import io.swagger.models.properties.Property;
 import io.swagger.models.refs.RefFormat;
 import org.apache.commons.lang3.Validate;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 public final class ModelUtils {
@@ -38,13 +36,7 @@ public final class ModelUtils {
      * @return referenced type
      */
     public static Type resolveRefType(Type type) {
-        if (type == null)
-            return null;
-
-        if (type instanceof RefType)
-            return resolveRefType(((RefType) type).getRefType());
-        else
-            return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,76 +48,6 @@ public final class ModelUtils {
      * @return the type of the model, or otherwise null
      */
     public static Type getType(Model model, Map<String, Model> definitions, DocumentResolver definitionDocumentResolver) {
-        Validate.notNull(model, "model must not be null!");
-        if (model instanceof ModelImpl) {
-            ModelImpl modelImpl = (ModelImpl) model;
-
-            if (modelImpl.getAdditionalProperties() != null)
-                return new MapType(modelImpl.getTitle(), new PropertyAdapter(modelImpl.getAdditionalProperties()).getType(definitionDocumentResolver));
-            else if (modelImpl.getEnum() != null)
-                return new EnumType(modelImpl.getTitle(), modelImpl.getEnum());
-            else if (modelImpl.getProperties() != null) {
-                ObjectType objectType = new ObjectType(modelImpl.getTitle(), model.getProperties());
-
-                objectType.getPolymorphism().setDiscriminator(modelImpl.getDiscriminator());
-
-                return objectType;
-            } else if (modelImpl.getType() == null)
-                return null;
-            else if (isNotBlank(modelImpl.getFormat()))
-                return new BasicType(modelImpl.getType(), modelImpl.getTitle(), modelImpl.getFormat());
-            else
-                return new BasicType(modelImpl.getType(), modelImpl.getTitle());
-        } else if (model instanceof ComposedModel) {
-            ComposedModel composedModel = (ComposedModel) model;
-            Map<String, Property> allProperties = new LinkedHashMap<>();
-            ObjectTypePolymorphism polymorphism = new ObjectTypePolymorphism(ObjectTypePolymorphism.Nature.NONE, null);
-            String name = model.getTitle();
-
-            if (composedModel.getAllOf() != null) {
-                polymorphism.setNature(ObjectTypePolymorphism.Nature.COMPOSITION);
-
-                for (Model innerModel : composedModel.getAllOf()) {
-                    Type innerModelType = resolveRefType(getType(innerModel, definitions, definitionDocumentResolver));
-
-                    if (innerModelType != null) {
-                        name = innerModelType.getName();
-                    }
-
-                    if (innerModelType instanceof ObjectType) {
-
-                        String innerModelDiscriminator = ((ObjectType) innerModelType).getPolymorphism().getDiscriminator();
-                        if (innerModelDiscriminator != null) {
-                            polymorphism.setNature(ObjectTypePolymorphism.Nature.INHERITANCE);
-                            polymorphism.setDiscriminator(innerModelDiscriminator);
-                        }
-
-                        Map<String, Property> innerModelProperties = ((ObjectType) innerModelType).getProperties();
-                        if (innerModelProperties != null)
-                            allProperties.putAll(ImmutableMap.copyOf(innerModelProperties));
-                    }
-                }
-            }
-
-            return new ObjectType(name, polymorphism, allProperties);
-        } else if (model instanceof RefModel) {
-            RefModel refModel = (RefModel) model;
-            String refName = refModel.getRefFormat().equals(RefFormat.INTERNAL) ? refModel.getSimpleRef() : refModel.getReference();
-
-            Type refType = new ObjectType(refName, null);
-            if (definitions.containsKey(refName)) {
-                refType = getType(definitions.get(refName), definitions, definitionDocumentResolver);
-                refType.setName(refName);
-                refType.setUniqueName(refName);
-            }
-
-            return new RefType(definitionDocumentResolver.apply(refName), refType);
-        } else if (model instanceof ArrayModel) {
-            ArrayModel arrayModel = ((ArrayModel) model);
-
-            return new ArrayType(null, new PropertyAdapter(arrayModel.getItems()).getType(definitionDocumentResolver));
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

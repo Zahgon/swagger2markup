@@ -23,16 +23,17 @@ import io.github.swagger2markup.extension.MarkupComponent;
 import io.swagger.v3.oas.models.media.Content;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.Collections;
-
 import static io.github.swagger2markup.config.OpenAPILabels.LABEL_CONTENT;
 
 public class MediaContentComponent extends MarkupComponent<StructuralNode, MediaContentComponent.Parameters, StructuralNode> {
 
     private final MediaTypeExampleComponent mediaTypeExampleComponent;
+
     private final ExamplesComponent examplesComponent;
+
     private final SchemaComponent schemaComponent;
+
     private final EncodingComponent encodingComponent;
 
     public MediaContentComponent(OpenAPI2MarkupConverter.OpenAPIContext context) {
@@ -44,36 +45,16 @@ public class MediaContentComponent extends MarkupComponent<StructuralNode, Media
     }
 
     public static MediaContentComponent.Parameters parameters(Content content) {
-        return new MediaContentComponent.Parameters(content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode node, Content content) {
-        return apply(node, parameters(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode node, MediaContentComponent.Parameters parameters) {
-        Content content = parameters.content;
-        if (content == null || content.isEmpty()) return node;
-
-        DescriptionListImpl mediaContentList = new DescriptionListImpl(node);
-        mediaContentList.setTitle(labels.getLabel(LABEL_CONTENT));
-
-        content.forEach((type, mediaType) -> {
-            DescriptionListEntryImpl tagEntry = new DescriptionListEntryImpl(mediaContentList, Collections.singletonList(new ListItemImpl(mediaContentList, type)));
-            ListItemImpl tagDesc = new ListItemImpl(tagEntry, "");
-
-            Document tagDescDocument = schemaComponent.apply(mediaContentList, mediaType.getSchema());
-            mediaTypeExampleComponent.apply(tagDescDocument, mediaType.getExample());
-            examplesComponent.apply(tagDescDocument, mediaType.getExamples());
-            encodingComponent.apply(tagDescDocument, mediaType.getEncoding());
-            tagDesc.append(tagDescDocument);
-
-            tagEntry.setDescription(tagDesc);
-            mediaContentList.addEntry(tagEntry);
-        });
-        node.append(mediaContentList);
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {

@@ -15,7 +15,6 @@
  */
 package io.github.swagger2markup.internal.component;
 
-
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -42,10 +41,8 @@ import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.Validate;
 import org.apache.commons.lang3.math.NumberUtils;
 import org.apache.commons.text.StringEscapeUtils;
-
 import java.util.*;
 import java.util.Map.Entry;
-
 import static io.github.swagger2markup.PageBreakLocations.*;
 import static io.github.swagger2markup.SwaggerLabels.*;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
@@ -57,18 +54,24 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 public class PathOperationComponent extends MarkupComponent<PathOperationComponent.Parameters> {
 
     private final DocumentResolver definitionDocumentResolver;
+
     private final Map<String, Model> definitions;
+
     private final PropertiesTableComponent propertiesTableComponent;
+
     private final ParameterTableComponent parameterTableComponent;
+
     private final ConsumesComponent consumesComponent;
+
     private final ProducesComponent producesComponent;
+
     private final SecuritySchemeComponent securitySchemeComponent;
+
     private final BodyParameterComponent bodyParameterComponent;
+
     private final ResponseComponent responseComponent;
 
-    public PathOperationComponent(Swagger2MarkupConverter.SwaggerContext context,
-                                  DocumentResolver definitionDocumentResolver,
-                                  DocumentResolver securityDocumentResolver) {
+    public PathOperationComponent(Swagger2MarkupConverter.SwaggerContext context, DocumentResolver definitionDocumentResolver, DocumentResolver securityDocumentResolver) {
         super(context);
         this.definitions = context.getSchema().getDefinitions();
         this.definitionDocumentResolver = Validate.notNull(definitionDocumentResolver, "DocumentResolver must not be null");
@@ -82,53 +85,12 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
     }
 
     public static PathOperationComponent.Parameters parameters(SwaggerPathOperation operation) {
-        return new PathOperationComponent.Parameters(operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        SwaggerPathOperation operation = params.operation;
-        List<PageBreakLocations> locations = config.getPageBreakLocations();
-
-        applyPathsDocumentExtension(new Context(Position.OPERATION_BEFORE, markupDocBuilder, operation));
-
-        if (locations.contains(BEFORE_OPERATION)) markupDocBuilder.pageBreak();
-        buildOperationTitle(markupDocBuilder, operation);
-
-        applyPathsDocumentExtension(new Context(Position.OPERATION_BEGIN, markupDocBuilder, operation));
-        buildDeprecatedSection(markupDocBuilder, operation);
-
-        if (locations.contains(BEFORE_OPERATION_DESCRIPTION)) markupDocBuilder.pageBreak();
-        buildDescriptionSection(markupDocBuilder, operation);
-        if (locations.contains(AFTER_OPERATION_DESCRIPTION)) markupDocBuilder.pageBreak();
-
-        if (locations.contains(BEFORE_OPERATION_PARAMETERS)) markupDocBuilder.pageBreak();
-        inlineDefinitions(markupDocBuilder, buildParametersSection(markupDocBuilder, operation), operation.getPath() + " " + operation.getHttpMethod());
-        if (locations.contains(AFTER_OPERATION_PARAMETERS)) markupDocBuilder.pageBreak();
-
-        inlineDefinitions(markupDocBuilder, buildBodyParameterSection(markupDocBuilder, operation), operation.getPath() + " " + operation.getHttpMethod());
-
-        if (locations.contains(BEFORE_OPERATION_RESPONSES)) markupDocBuilder.pageBreak();
-        inlineDefinitions(markupDocBuilder, buildResponsesSection(markupDocBuilder, operation), operation.getPath() + " " + operation.getHttpMethod());
-        if (locations.contains(AFTER_OPERATION_RESPONSES)) markupDocBuilder.pageBreak();
-
-        if (locations.contains(BEFORE_OPERATION_CONSUMES)) markupDocBuilder.pageBreak();
-        buildConsumesSection(markupDocBuilder, operation);
-        if (locations.contains(AFTER_OPERATION_CONSUMES)) markupDocBuilder.pageBreak();
-
-        if (locations.contains(BEFORE_OPERATION_PRODUCES)) markupDocBuilder.pageBreak();
-        buildProducesSection(markupDocBuilder, operation);
-        if (locations.contains(AFTER_OPERATION_PRODUCES)) markupDocBuilder.pageBreak();
-
-        buildTagsSection(markupDocBuilder, operation);
-        buildSecuritySchemeSection(markupDocBuilder, operation);
-        buildExamplesSection(markupDocBuilder, operation, locations);
-        applyPathsDocumentExtension(new Context(Position.OPERATION_END, markupDocBuilder, operation));
-        applyPathsDocumentExtension(new Context(Position.OPERATION_AFTER, markupDocBuilder, operation));
-
-        if (locations.contains(AFTER_OPERATION)) markupDocBuilder.pageBreak();
-
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,7 +145,6 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
         }
         applyPathsDocumentExtension(new Context(Position.OPERATION_DESCRIPTION_END, descriptionBuilder, operation));
         String descriptionContent = descriptionBuilder.toString();
-
         applyPathsDocumentExtension(new Context(Position.OPERATION_DESCRIPTION_BEFORE, markupDocBuilder, operation));
         if (isNotBlank(descriptionContent)) {
             buildSectionTitle(markupDocBuilder, labels.getLabel(DESCRIPTION));
@@ -198,15 +159,8 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
      * @param operation the Swagger Operation
      */
     private List<ObjectType> buildParametersSection(MarkupDocBuilder markupDocBuilder, SwaggerPathOperation operation) {
-
         List<ObjectType> inlineDefinitions = new ArrayList<>();
-
-        parameterTableComponent.apply(markupDocBuilder, ParameterTableComponent.parameters(
-                operation,
-                inlineDefinitions,
-                getSectionTitleLevel()
-        ));
-
+        parameterTableComponent.apply(markupDocBuilder, ParameterTableComponent.parameters(operation, inlineDefinitions, getSectionTitleLevel()));
         return inlineDefinitions;
     }
 
@@ -218,24 +172,13 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
      */
     private List<ObjectType> buildBodyParameterSection(MarkupDocBuilder markupDocBuilder, SwaggerPathOperation operation) {
         List<ObjectType> inlineDefinitions = new ArrayList<>();
-
-        bodyParameterComponent.apply(markupDocBuilder, BodyParameterComponent.parameters(
-                operation,
-                inlineDefinitions
-        ));
-
+        bodyParameterComponent.apply(markupDocBuilder, BodyParameterComponent.parameters(operation, inlineDefinitions));
         return inlineDefinitions;
     }
 
     private List<ObjectType> buildResponsesSection(MarkupDocBuilder markupDocBuilder, SwaggerPathOperation operation) {
         List<ObjectType> inlineDefinitions = new ArrayList<>();
-
-        responseComponent.apply(markupDocBuilder, ResponseComponent.parameters(
-                operation,
-                getSectionTitleLevel(),
-                inlineDefinitions
-        ));
-
+        responseComponent.apply(markupDocBuilder, ResponseComponent.parameters(operation, getSectionTitleLevel(), inlineDefinitions));
         return inlineDefinitions;
     }
 
@@ -276,34 +219,24 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
         if (CollectionUtils.isNotEmpty(definitions)) {
             for (ObjectType definition : definitions) {
                 addInlineDefinitionTitle(markupDocBuilder, definition.getName(), definition.getUniqueName());
-
                 List<ObjectType> localDefinitions = new ArrayList<>();
-                propertiesTableComponent.apply(markupDocBuilder, PropertiesTableComponent.parameters(
-                        definition.getProperties(),
-                        uniquePrefix,
-                        localDefinitions
-                ));
-                for (ObjectType localDefinition : localDefinitions)
-                    inlineDefinitions(markupDocBuilder, Collections.singletonList(localDefinition), localDefinition.getUniqueName());
+                propertiesTableComponent.apply(markupDocBuilder, PropertiesTableComponent.parameters(definition.getProperties(), uniquePrefix, localDefinitions));
+                for (ObjectType localDefinition : localDefinitions) inlineDefinitions(markupDocBuilder, Collections.singletonList(localDefinition), localDefinition.getUniqueName());
             }
         }
-
     }
 
     private void buildConsumesSection(MarkupDocBuilder markupDocBuilder, SwaggerPathOperation operation) {
         List<String> consumes = operation.getOperation().getConsumes();
         if (CollectionUtils.isNotEmpty(consumes)) {
-            consumesComponent.apply(markupDocBuilder, ConsumesComponent.parameters(consumes,
-                    getSectionTitleLevel()));
+            consumesComponent.apply(markupDocBuilder, ConsumesComponent.parameters(consumes, getSectionTitleLevel()));
         }
-
     }
 
     private void buildProducesSection(MarkupDocBuilder markupDocBuilder, SwaggerPathOperation operation) {
         List<String> produces = operation.getOperation().getProduces();
         if (CollectionUtils.isNotEmpty(produces)) {
-            producesComponent.apply(markupDocBuilder, ProducesComponent.parameters(produces,
-                    getSectionTitleLevel()));
+            producesComponent.apply(markupDocBuilder, ProducesComponent.parameters(produces, getSectionTitleLevel()));
         }
     }
 
@@ -327,10 +260,7 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
      */
     private void buildSecuritySchemeSection(MarkupDocBuilder markupDocBuilder, SwaggerPathOperation operation) {
         if (config.isPathSecuritySectionEnabled()) {
-            securitySchemeComponent.apply(markupDocBuilder, SecuritySchemeComponent.parameters(
-                    operation,
-                    getSectionTitleLevel()
-            ));
+            securitySchemeComponent.apply(markupDocBuilder, SecuritySchemeComponent.parameters(operation, getSectionTitleLevel()));
         }
     }
 
@@ -352,7 +282,7 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
      */
     private void buildExamplesSection(MarkupDocBuilder markupDocBuilder, SwaggerPathOperation operation, List<PageBreakLocations> locations) {
         PathExample pathGenerator;
-        switch (config.getRequestExamplesFormat().toLowerCase()) {
+        switch(config.getRequestExamplesFormat().toLowerCase()) {
             case "curl":
                 pathGenerator = new CurlPathExample(context, definitionDocumentResolver, operation);
                 break;
@@ -363,66 +293,54 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
                 pathGenerator = new BasicPathExample(context, definitionDocumentResolver, operation);
                 break;
             default:
-                logger.warn(
-                        "Unknown format name '{}' for requestExamplesFormat config parameter, falling back to 'basic'",
-                        config.getRequestExamplesFormat());
+                logger.warn("Unknown format name '{}' for requestExamplesFormat config parameter, falling back to 'basic'", config.getRequestExamplesFormat());
                 pathGenerator = new BasicPathExample(context, definitionDocumentResolver, operation);
         }
-
         Map<String, Object> generatedRequestExampleMap = ExamplesUtil.generateRequestExampleMap(pathGenerator, definitions, markupDocBuilder);
         Map<String, Object> generatedResponseExampleMap = ExamplesUtil.generateResponseExampleMap(config.isGeneratedExamplesEnabled(), operation, definitions, definitionDocumentResolver, markupDocBuilder);
-
         boolean beforeExampleRequestBreak = locations.contains(BEFORE_OPERATION_EXAMPLE_REQUEST);
         boolean afterExampleRequestBreak = locations.contains(AFTER_OPERATION_EXAMPLE_REQUEST);
         boolean beforeExampleResponseBreak = locations.contains(BEFORE_OPERATION_EXAMPLE_RESPONSE);
         boolean afterExampleResponseBreak = locations.contains(AFTER_OPERATION_EXAMPLE_RESPONSE);
-
         exampleMap(markupDocBuilder, generatedRequestExampleMap, labels.getLabel(EXAMPLE_REQUEST), labels.getLabel(REQUEST), beforeExampleRequestBreak, afterExampleRequestBreak);
         exampleMap(markupDocBuilder, generatedResponseExampleMap, labels.getLabel(EXAMPLE_RESPONSE), labels.getLabel(RESPONSE), beforeExampleResponseBreak, afterExampleResponseBreak);
     }
 
     private void exampleMap(MarkupDocBuilder markupDocBuilder, Map<String, Object> exampleMap, String operationSectionTitle, String sectionTitle, boolean beforeBreak, boolean afterBreak) {
         if (exampleMap.size() > 0) {
-            if (beforeBreak) markupDocBuilder.pageBreak();
+            if (beforeBreak)
+                markupDocBuilder.pageBreak();
             buildSectionTitle(markupDocBuilder, operationSectionTitle);
             for (Map.Entry<String, Object> entry : exampleMap.entrySet()) {
-
                 // Example title, like "Response 200" or "Request Body"
                 buildExampleTitle(markupDocBuilder, sectionTitle + " " + entry.getKey());
-
                 if (NumberUtils.isCreatable(entry.getKey())) {
                     // Section header is an HTTP status code (numeric)
                     JsonNode rootNode = parseExample(entry.getValue());
                     Iterator<Map.Entry<String, JsonNode>> fieldsIterator = rootNode.fields();
-
                     if (!fieldsIterator.hasNext()) {
                         // rootNode contains a single example, no need to further iterate.
                         String example = Json.pretty(rootNode);
-//                        String example = Json.pretty(stripExampleQuotes(rootNode.toString()));
-//                        example = Json.pretty(example);
+                        //                        String example = Json.pretty(stripExampleQuotes(rootNode.toString()));
+                        //                        example = Json.pretty(example);
                         markupDocBuilder.listingBlock(example, "json");
                     }
                     while (fieldsIterator.hasNext()) {
                         Map.Entry<String, JsonNode> field = fieldsIterator.next();
-
                         if (field.getKey().equals("application/json") || field.getKey().contains("+json")) {
                             String example = Json.pretty(field.getValue());
                             example = stripExampleQuotes(StringEscapeUtils.unescapeJson(example));
-
                             markupDocBuilder.listingBlock(example, "json");
-
                         } else if (field.getKey().equals("application/xml") || field.getKey().contains("+xml")) {
-
                             String example = stripExampleQuotes(field.getValue().toString());
                             example = StringEscapeUtils.unescapeJava(example);
-
                             //TODO: pretty print XML
-
                             markupDocBuilder.listingBlock(example, "xml");
                         } else {
                             String example = Json.pretty(entry.getValue());
                             markupDocBuilder.listingBlock(example, "json");
-                            break; // No need to print the same example multiple times
+                            // No need to print the same example multiple times
+                            break;
                         }
                     }
                 } else if (entry.getKey().equals("path")) {
@@ -433,33 +351,25 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
                     // Header should have format: apikey:"string"
                     markupDocBuilder.listingBlock(entry.getValue().toString(), "json");
                 } else {
-
                     Object value = entry.getValue();
-
                     if (value instanceof Map) {
-
                         @SuppressWarnings("unchecked")
                         Map<String, String> examplesByContentType = (Map<String, String>) value;
-
                         for (Entry<String, String> entryByType : examplesByContentType.entrySet()) {
                             if (entryByType.getKey().equals("application/json")) {
                                 String example = Json.pretty(entryByType.getValue());
                                 example = stripExampleQuotes(StringEscapeUtils.unescapeJson(example));
-
                                 markupDocBuilder.listingBlock(example, "json");
-
                             } else if (entryByType.getKey().equals("application/xml")) {
-
                                 String example = stripExampleQuotes(entryByType.getValue());
                                 example = StringEscapeUtils.unescapeJava(example);
-
                                 //TODO: pretty print XML
-
                                 markupDocBuilder.listingBlock(example, "xml");
                             } else {
                                 String example = Json.pretty(entry.getValue());
                                 markupDocBuilder.listingBlock(example, "json");
-                                break; // No need to print the same example multiple times
+                                // No need to print the same example multiple times
+                                break;
                             }
                         }
                     } else {
@@ -467,7 +377,8 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
                     }
                 }
             }
-            if (afterBreak) markupDocBuilder.pageBreak();
+            if (afterBreak)
+                markupDocBuilder.pageBreak();
         }
     }
 
@@ -478,9 +389,9 @@ public class PathOperationComponent extends MarkupComponent<PathOperationCompone
      * @return parsed String
      */
     private String stripExampleQuotes(String raw) {
-        return raw
-                .replaceAll("^\"+", "")  // Strip leading quotes
-                .replaceAll("\"+$", ""); // Strip trailing quotes
+        return raw.replaceAll("^\"+", // Strip leading quotes
+        "").replaceAll("\"+$", // Strip trailing quotes
+        "");
     }
 
     /**

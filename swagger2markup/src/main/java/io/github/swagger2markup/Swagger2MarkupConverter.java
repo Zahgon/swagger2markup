@@ -31,7 +31,6 @@ import io.swagger.models.Swagger;
 import io.swagger.parser.SwaggerParser;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
@@ -45,15 +44,19 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
-
 /**
  * @author Robert Winkler
  */
 public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swagger> {
+
     private final OverviewDocument overviewDocument;
+
     private final PathsDocument pathsDocument;
+
     private final DefinitionsDocument definitionsDocument;
+
     private final SecurityDocument securityDocument;
+
     private final SwaggerContext swaggerContext;
 
     public Swagger2MarkupConverter(SwaggerContext swaggerContext) {
@@ -72,19 +75,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return a Swagger2MarkupConverter
      */
     public static Builder from(URI swaggerUri) {
-        Validate.notNull(swaggerUri, "swaggerUri must not be null");
-        String scheme = swaggerUri.getScheme();
-        if (scheme != null && swaggerUri.getScheme().startsWith("http")) {
-            try {
-                return from(swaggerUri.toURL());
-            } catch (MalformedURLException e) {
-                throw new RuntimeException("Failed to convert URI to URL", e);
-            }
-        } else if (scheme != null && swaggerUri.getScheme().startsWith("file")) {
-            return from(Paths.get(swaggerUri));
-        } else {
-            return from(URIUtils.convertUriWithoutSchemeToFileScheme(swaggerUri));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,8 +85,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return a Swagger2MarkupConverter
      */
     public static Builder from(URL swaggerURL) {
-        Validate.notNull(swaggerURL, "swaggerURL must not be null");
-        return new Builder(swaggerURL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,18 +95,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return a Swagger2MarkupConverter
      */
     public static Builder from(Path swaggerPath) {
-        Validate.notNull(swaggerPath, "swaggerPath must not be null");
-        if (Files.notExists(swaggerPath)) {
-            throw new IllegalArgumentException(String.format("swaggerPath does not exist: %s", swaggerPath));
-        }
-        try {
-            if (Files.isHidden(swaggerPath)) {
-                throw new IllegalArgumentException("swaggerPath must not be a hidden file");
-            }
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to check if swaggerPath is a hidden file", e);
-        }
-        return new Builder(swaggerPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,8 +105,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return a Swagger2MarkupConverter
      */
     public static Builder from(Swagger swagger) {
-        Validate.notNull(swagger, "swagger must not be null");
-        return new Builder(swagger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,8 +115,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return a Swagger2MarkupConverter
      */
     public static Builder from(String swaggerString) {
-        Validate.notEmpty(swaggerString, "swaggerString must not be null");
-        return from(new StringReader(swaggerString));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,17 +125,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return a Swagger2MarkupConverter
      */
     public static Builder from(Reader swaggerReader) {
-        Validate.notNull(swaggerReader, "swaggerReader must not be null");
-        Swagger swagger;
-        try {
-            swagger = new SwaggerParser().parse(IOUtils.toString(swaggerReader));
-        } catch (IOException e) {
-            throw new RuntimeException("Swagger source can not be parsed", e);
-        }
-        if (swagger == null)
-            throw new IllegalArgumentException("Swagger source is in a wrong format");
-
-        return new Builder(swagger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,7 +134,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return the global Context
      */
     public SwaggerContext getContext() {
-        return swaggerContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,42 +143,23 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @param outputDirectory the output directory path
      */
     public void toFolder(Path outputDirectory) {
-        Validate.notNull(outputDirectory, "outputDirectory must not be null");
-
-        swaggerContext.setOutputPath(outputDirectory);
-
-        applyOverviewDocument()
-                .writeToFile(outputDirectory.resolve(swaggerContext.config.getOverviewDocument()), StandardCharsets.UTF_8);
-        applyPathsDocument()
-                .writeToFile(outputDirectory.resolve(swaggerContext.config.getPathsDocument()), StandardCharsets.UTF_8);
-        applyDefinitionsDocument()
-                .writeToFile(outputDirectory.resolve(swaggerContext.config.getDefinitionsDocument()), StandardCharsets.UTF_8);
-        applySecurityDocument()
-                .writeToFile(outputDirectory.resolve(swaggerContext.config.getSecurityDocument()), StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MarkupDocBuilder applyOverviewDocument() {
-        return overviewDocument.apply(
-                swaggerContext.createMarkupDocBuilder(),
-                OverviewDocument.parameters(swaggerContext.getSchema()));
+        return overviewDocument.apply(swaggerContext.createMarkupDocBuilder(), OverviewDocument.parameters(swaggerContext.getSchema()));
     }
 
     private MarkupDocBuilder applyPathsDocument() {
-        return pathsDocument.apply(
-                swaggerContext.createMarkupDocBuilder(),
-                PathsDocument.parameters(swaggerContext.getSchema().getPaths()));
+        return pathsDocument.apply(swaggerContext.createMarkupDocBuilder(), PathsDocument.parameters(swaggerContext.getSchema().getPaths()));
     }
 
     private MarkupDocBuilder applyDefinitionsDocument() {
-        return definitionsDocument.apply(
-                swaggerContext.createMarkupDocBuilder(),
-                DefinitionsDocument.parameters(swaggerContext.getSchema().getDefinitions()));
+        return definitionsDocument.apply(swaggerContext.createMarkupDocBuilder(), DefinitionsDocument.parameters(swaggerContext.getSchema().getDefinitions()));
     }
 
     private MarkupDocBuilder applySecurityDocument() {
-        return securityDocument.apply(
-                swaggerContext.createMarkupDocBuilder(),
-                SecurityDocument.parameters(swaggerContext.getSchema().getSecurityDefinitions()));
+        return securityDocument.apply(swaggerContext.createMarkupDocBuilder(), SecurityDocument.parameters(swaggerContext.getSchema().getSecurityDefinitions()));
     }
 
     /**
@@ -222,12 +170,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @param outputPath the output path
      */
     public void toPath(Path outputPath) {
-        Validate.notNull(outputPath, "outputPath must not be null");
-        if (Files.isDirectory(outputPath)) {
-            toFolder(outputPath);
-        } else {
-            toFile(outputPath);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,12 +180,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @param outputFile the output file
      */
     public void toFile(Path outputFile) {
-        Validate.notNull(outputFile, "outputFile must not be null");
-
-        applyOverviewDocument().writeToFile(outputFile, StandardCharsets.UTF_8);
-        applyPathsDocument().writeToFile(outputFile, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        applyDefinitionsDocument().writeToFile(outputFile, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        applySecurityDocument().writeToFile(outputFile, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,12 +189,7 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @param outputFile the output file
      */
     public void toFileWithoutExtension(Path outputFile) {
-        Validate.notNull(outputFile, "outputFile must not be null");
-
-        applyOverviewDocument().writeToFileWithoutExtension(outputFile, StandardCharsets.UTF_8);
-        applyPathsDocument().writeToFileWithoutExtension(outputFile, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        applyDefinitionsDocument().writeToFileWithoutExtension(outputFile, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        applySecurityDocument().writeToFileWithoutExtension(outputFile, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,19 +198,17 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
      * @return the document as a String
      */
     public String toString() {
-
-        StringBuilder sb = new StringBuilder();
-        sb.append(applyOverviewDocument().toString());
-        sb.append(applyPathsDocument().toString());
-        sb.append(applyDefinitionsDocument().toString());
-        sb.append(applySecurityDocument().toString());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private final Swagger swagger;
+
         private final URI swaggerLocation;
+
         private Swagger2MarkupConfig config;
+
         private Swagger2MarkupExtensionRegistry extensionRegistry;
 
         /**
@@ -329,31 +260,15 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
         }
 
         public Builder withConfig(Swagger2MarkupConfig config) {
-            Validate.notNull(config, "config must not be null");
-            this.config = config;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withExtensionRegistry(Swagger2MarkupExtensionRegistry registry) {
-            Validate.notNull(registry, "registry must not be null");
-            this.extensionRegistry = registry;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Swagger2MarkupConverter build() {
-            if (config == null)
-                config = new Swagger2MarkupConfigBuilder().build();
-
-            if (extensionRegistry == null)
-                extensionRegistry = new Swagger2MarkupExtensionRegistryBuilder().build();
-            SwaggerLabels swaggerLabels = new SwaggerLabels(config);
-            SwaggerContext context = new SwaggerContext(config, extensionRegistry, swagger, swaggerLocation, swaggerLabels);
-
-            initExtensions(context);
-
-            applySwaggerExtensions(context);
-
-            return new Swagger2MarkupConverter(context);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void initExtensions(SwaggerContext context) {
@@ -370,12 +285,12 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
     }
 
     public static class SwaggerContext extends Context<Swagger> {
+
         private Swagger2MarkupConfig config;
+
         private Swagger2MarkupExtensionRegistry extensionRegistry;
 
-        public SwaggerContext(Swagger2MarkupConfig config,
-                              Swagger2MarkupExtensionRegistry extensionRegistry,
-                              Swagger schema, URI swaggerLocation, Labels labels) {
+        public SwaggerContext(Swagger2MarkupConfig config, Swagger2MarkupExtensionRegistry extensionRegistry, Swagger schema, URI swaggerLocation, Labels labels) {
             super(config, extensionRegistry, schema, swaggerLocation, labels);
             this.config = config;
             this.extensionRegistry = extensionRegistry;
@@ -383,26 +298,16 @@ public class Swagger2MarkupConverter extends AbstractSchema2MarkupConverter<Swag
 
         @Override
         public Swagger2MarkupConfig getConfig() {
-            return config;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Swagger2MarkupExtensionRegistry getExtensionRegistry() {
-            return extensionRegistry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MarkupDocBuilder createMarkupDocBuilder() {
-            MarkupLanguage markupLanguage = null;
-            if (config.getMarkupLanguage() != null) {
-                markupLanguage = MarkupLanguage.valueOf(config.getMarkupLanguage().name());
-            }
-            LineSeparator lineSeparator = null;
-            if (config.getLineSeparator() != null) {
-                lineSeparator = LineSeparator.valueOf(config.getLineSeparator().name());
-            }
-            return MarkupDocBuilders.documentBuilder(markupLanguage, lineSeparator,
-                    config.getAsciidocPegdownTimeoutMillis()).withAnchorPrefix(config.getAnchorPrefix());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

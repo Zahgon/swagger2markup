@@ -15,16 +15,13 @@
  */
 package io.github.swagger2markup.internal.component;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.SwaggerLabels;
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.github.swagger2markup.spi.MarkupComponent;
 import org.apache.commons.lang3.Validate;
-
 import java.util.List;
 import java.util.stream.Collectors;
-
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.literalText;
 
 public class ConsumesComponent extends MarkupComponent<ConsumesComponent.Parameters> {
@@ -33,25 +30,22 @@ public class ConsumesComponent extends MarkupComponent<ConsumesComponent.Paramet
         super(context);
     }
 
-    public static ConsumesComponent.Parameters parameters(List<String> consumes,
-                                                          int titleLevel) {
-        return new ConsumesComponent.Parameters(consumes, titleLevel);
+    public static ConsumesComponent.Parameters parameters(List<String> consumes, int titleLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        markupDocBuilder.sectionTitleLevel(params.titleLevel, labels.getLabel(SwaggerLabels.CONSUMES));
-        markupDocBuilder.unorderedList(params.consumes.stream()
-                .map(value -> literalText(markupDocBuilder, value)).collect(Collectors.toList()));
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final List<String> consumes;
+
         private final int titleLevel;
 
-        public Parameters(List<String> consumes,
-                          int titleLevel) {
+        public Parameters(List<String> consumes, int titleLevel) {
             this.consumes = Validate.notNull(consumes, "Consumes must not be null");
             this.titleLevel = titleLevel;
         }

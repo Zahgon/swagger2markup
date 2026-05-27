@@ -15,7 +15,6 @@
  */
 package io.github.swagger2markup.internal.component;
 
-
 import ch.netzwerg.paleo.StringColumn;
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.internal.adapter.ParameterAdapter;
@@ -29,11 +28,9 @@ import io.swagger.models.parameters.Parameter;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import static ch.netzwerg.paleo.ColumnIds.StringColumnId;
 import static io.github.swagger2markup.SwaggerLabels.*;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
@@ -41,97 +38,29 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 public class ParameterTableComponent extends MarkupComponent<ParameterTableComponent.Parameters> {
 
-
     private final DocumentResolver definitionDocumentResolver;
+
     private final TableComponent tableComponent;
 
-    ParameterTableComponent(Swagger2MarkupConverter.SwaggerContext context,
-                            DocumentResolver definitionDocumentResolver) {
+    ParameterTableComponent(Swagger2MarkupConverter.SwaggerContext context, DocumentResolver definitionDocumentResolver) {
         super(context);
         this.definitionDocumentResolver = Validate.notNull(definitionDocumentResolver, "DocumentResolver must not be null");
         this.tableComponent = new TableComponent(context);
-
     }
 
-    public static ParameterTableComponent.Parameters parameters(SwaggerPathOperation operation,
-                                                                List<ObjectType> inlineDefinitions,
-                                                                int titleLevel) {
-        return new ParameterTableComponent.Parameters(operation, inlineDefinitions, titleLevel);
+    public static ParameterTableComponent.Parameters parameters(SwaggerPathOperation operation, List<ObjectType> inlineDefinitions, int titleLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        SwaggerPathOperation operation = params.operation;
-        List<ObjectType> inlineDefinitions = params.inlineDefinitions;
-        List<Parameter> parameters = operation.getOperation().getParameters();
-        if (config.getParameterOrdering() != null) {
-            Comparator<io.github.swagger2markup.model.Parameter> parameterOrdering = config.getParameterOrdering();
-            parameters.sort((o1, o2) -> {
-                io.github.swagger2markup.model.Parameter p1 = new io.github.swagger2markup.model.Parameter(o1.getName(), o1.getIn());
-                io.github.swagger2markup.model.Parameter p2 = new io.github.swagger2markup.model.Parameter(o2.getName(), o2.getIn());
-                return parameterOrdering.compare(p1, p2);
-            });
-        }
-
-        // Filter parameters to display in parameters section
-        List<Parameter> filteredParameters = parameters.stream()
-                .filter(this::filterParameter).collect(Collectors.toList());
-
-        MarkupDocBuilder parametersBuilder = copyMarkupDocBuilder(markupDocBuilder);
-        applyPathsDocumentExtension(new PathsDocumentExtension.Context(PathsDocumentExtension.Position.OPERATION_PARAMETERS_BEGIN, parametersBuilder, operation));
-        if (CollectionUtils.isNotEmpty(filteredParameters)) {
-            StringColumn.Builder typeColumnBuilder = StringColumn.builder(StringColumnId.of(labels.getLabel(TYPE_COLUMN)))
-                    .putMetaData(TableComponent.WIDTH_RATIO, "2");
-            StringColumn.Builder nameColumnBuilder = StringColumn.builder(StringColumnId.of(labels.getLabel(NAME_COLUMN)))
-                    .putMetaData(TableComponent.WIDTH_RATIO, "3");
-            StringColumn.Builder descriptionColumnBuilder = StringColumn.builder(StringColumnId.of(labels.getLabel(DESCRIPTION_COLUMN)))
-                    .putMetaData(TableComponent.WIDTH_RATIO, "9")
-                    .putMetaData(TableComponent.HEADER_COLUMN, "true");
-            StringColumn.Builder schemaColumnBuilder = StringColumn.builder(StringColumnId.of(labels.getLabel(SCHEMA_COLUMN)))
-                    .putMetaData(TableComponent.WIDTH_RATIO, "4")
-                    .putMetaData(TableComponent.HEADER_COLUMN, "true");
-            StringColumn.Builder defaultColumnBuilder = StringColumn.builder(StringColumnId.of(labels.getLabel(DEFAULT_COLUMN)))
-                    .putMetaData(TableComponent.WIDTH_RATIO, "2")
-                    .putMetaData(TableComponent.HEADER_COLUMN, "true");
-
-            for (Parameter parameter : filteredParameters) {
-                ParameterAdapter parameterAdapter = new ParameterAdapter(context,
-                        operation, parameter, definitionDocumentResolver);
-
-                inlineDefinitions.addAll(parameterAdapter.getInlineDefinitions());
-
-                typeColumnBuilder.add(parameterAdapter.displayType(markupDocBuilder));
-                nameColumnBuilder.add(getParameterNameColumnContent(markupDocBuilder, parameterAdapter));
-                descriptionColumnBuilder.add(buildDescriptionForParameter(markupDocBuilder, parameterAdapter));
-                schemaColumnBuilder.add(parameterAdapter.displaySchema(markupDocBuilder));
-                defaultColumnBuilder.add(parameterAdapter.displayDefaultValue(markupDocBuilder));
-            }
-
-            parametersBuilder = tableComponent.apply(parametersBuilder, TableComponent.parameters(
-                    typeColumnBuilder.build(),
-                    nameColumnBuilder.build(),
-                    descriptionColumnBuilder.build(),
-                    schemaColumnBuilder.build(),
-                    defaultColumnBuilder.build()));
-        }
-        applyPathsDocumentExtension(new PathsDocumentExtension.Context(PathsDocumentExtension.Position.OPERATION_PARAMETERS_END, parametersBuilder, operation));
-        String parametersContent = parametersBuilder.toString();
-
-        applyPathsDocumentExtension(new PathsDocumentExtension.Context(PathsDocumentExtension.Position.OPERATION_PARAMETERS_BEFORE, markupDocBuilder, operation));
-        if (isNotBlank(parametersContent)) {
-            markupDocBuilder.sectionTitleLevel(params.titleLevel, labels.getLabel(PARAMETERS));
-            markupDocBuilder.text(parametersContent);
-        }
-        applyPathsDocumentExtension(new PathsDocumentExtension.Context(PathsDocumentExtension.Position.OPERATION_PARAMETERS_AFTER, markupDocBuilder, operation));
-
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String buildDescriptionForParameter(MarkupDocBuilder markupDocBuilder, ParameterAdapter parameterAdapter) {
         MarkupDocBuilder descriptionBuilder = copyMarkupDocBuilder(markupDocBuilder);
         String basicDescription = parameterAdapter.displayDescription(descriptionBuilder);
         descriptionBuilder.text(basicDescription);
-
         if (parameterAdapter.getMinItems().isPresent()) {
             descriptionBuilder.newLine(true).boldText(labels.getLabel(MIN_ITEMS)).text(COLON).text(String.valueOf(parameterAdapter.getMinItems().get()));
         }
@@ -143,7 +72,6 @@ public class ParameterTableComponent extends MarkupComponent<ParameterTableCompo
 
     private String getParameterNameColumnContent(MarkupDocBuilder markupDocBuilder, ParameterAdapter parameter) {
         MarkupDocBuilder parameterNameContent = copyMarkupDocBuilder(markupDocBuilder);
-
         parameterNameContent.boldTextLine(parameter.getName(), true);
         if (parameter.getRequired())
             parameterNameContent.italicText(labels.getLabel(FLAGS_REQUIRED).toLowerCase());
@@ -172,13 +100,14 @@ public class ParameterTableComponent extends MarkupComponent<ParameterTableCompo
     }
 
     public static class Parameters {
+
         private final SwaggerPathOperation operation;
+
         private final int titleLevel;
+
         private final List<ObjectType> inlineDefinitions;
 
-        public Parameters(SwaggerPathOperation operation,
-                          List<ObjectType> inlineDefinitions,
-                          int titleLevel) {
+        public Parameters(SwaggerPathOperation operation, List<ObjectType> inlineDefinitions, int titleLevel) {
             this.operation = Validate.notNull(operation, "PathOperation must not be null");
             this.inlineDefinitions = Validate.notNull(inlineDefinitions, "InlineDefinitions must not be null");
             this.titleLevel = titleLevel;

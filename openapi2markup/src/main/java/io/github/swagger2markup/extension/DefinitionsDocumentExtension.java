@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.extension;
 
 import io.swagger.models.Model;
 import org.apache.commons.lang3.Validate;
 import org.asciidoctor.ast.Document;
-
 import java.util.Optional;
 
 /**
@@ -27,10 +25,10 @@ import java.util.Optional;
  */
 public abstract class DefinitionsDocumentExtension extends AbstractExtension {
 
-
     public abstract void apply(Context context);
 
     public enum Position {
+
         DOCUMENT_BEFORE,
         DOCUMENT_BEGIN,
         DOCUMENT_END,
@@ -42,7 +40,9 @@ public abstract class DefinitionsDocumentExtension extends AbstractExtension {
     }
 
     public static class Context extends ContentContext {
+
         private Position position;
+
         /**
          * null if position == DOCUMENT_*
          */
@@ -80,15 +80,15 @@ public abstract class DefinitionsDocumentExtension extends AbstractExtension {
         }
 
         public Position getPosition() {
-            return position;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<String> getDefinitionName() {
-            return Optional.ofNullable(definitionName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<Model> getModel() {
-            return Optional.ofNullable(model);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

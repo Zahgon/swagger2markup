@@ -6,7 +6,6 @@ import org.apache.commons.configuration2.Configuration;
 import org.apache.commons.configuration2.ConfigurationConverter;
 import org.apache.commons.configuration2.MapConfiguration;
 import org.apache.commons.configuration2.PropertiesConfiguration;
-
 import java.util.Map;
 import java.util.Properties;
 
@@ -25,14 +24,11 @@ public class OpenAPI2MarkupConfigBuilder extends Schema2MarkupConfigBuilder<Open
     }
 
     private OpenAPI2MarkupConfigBuilder(Configuration configuration) {
-        super(OpenAPI2MarkupConfigBuilder.class,
-                new OpenSchema2MarkupConfig(),
-                new OpenAPI2MarkupProperties(getCompositeConfiguration(configuration)), configuration);
+        super(OpenAPI2MarkupConfigBuilder.class, new OpenSchema2MarkupConfig(), new OpenAPI2MarkupProperties(getCompositeConfiguration(configuration)), configuration);
     }
 
     @Override
     public OpenSchema2MarkupConfig build() {
-        buildNaturalOrdering();
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
@@ -24,6 +23,7 @@ import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 public class MapType extends Type {
 
     private Type keyType = new BasicType("string", null);
+
     private Type valueType;
 
     public MapType(String name, Type valueType) {
@@ -33,20 +33,18 @@ public class MapType extends Type {
 
     @Override
     public String displaySchema(MarkupDocBuilder docBuilder) {
-        String keyTypeDisplay = keyType.displaySchema(docBuilder);
-        // Display MapType with null valueType as object to fix https://github.com/swagger-api/swagger-parser/issues/346
-        return valueType == null ? "object" : String.format("< %s, %s > map", keyTypeDisplay, valueType.displaySchema(docBuilder));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getKeyType() {
-        return keyType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getValueType() {
-        return valueType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValueType(Type valueType) {
-        this.valueType = valueType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

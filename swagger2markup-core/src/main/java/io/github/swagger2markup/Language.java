@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup;
 
 import java.util.Locale;
@@ -22,6 +21,7 @@ import java.util.Locale;
  * @author Maksim Myshkin
  */
 public enum Language {
+
     EN(Locale.ENGLISH),
     RU(new Locale("ru")),
     FR(Locale.FRENCH),
@@ -40,6 +40,6 @@ public enum Language {
     }
 
     public Locale toLocale() {
-        return lang;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

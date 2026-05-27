@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 public class ObjectTypePolymorphism {
 
     public Nature nature = Nature.NONE;
+
     public String discriminator;
 
     public ObjectTypePolymorphism(Nature nature, String discriminator) {
@@ -27,25 +27,23 @@ public class ObjectTypePolymorphism {
     }
 
     public Nature getNature() {
-        return nature;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNature(Nature nature) {
-        this.nature = nature;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDiscriminator() {
-        return discriminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDiscriminator(String discriminator) {
-        this.discriminator = discriminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Nature {
-        NONE,
-        COMPOSITION,
-        INHERITANCE
-    }
 
+        NONE, COMPOSITION, INHERITANCE
+    }
 }

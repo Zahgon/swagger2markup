@@ -17,7 +17,6 @@ package io.github.swagger2markup.internal.resolver;
 
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.model.PathOperation;
-
 import static org.apache.commons.lang3.StringUtils.defaultString;
 
 /**
@@ -33,9 +32,6 @@ public class OperationDocumentResolverDefault extends OperationDocumentResolver 
     }
 
     public String apply(PathOperation operation) {
-        if (!config.isInterDocumentCrossReferencesEnabled() || context.getOutputPath() == null)
-            return null;
-        else
-            return defaultString(config.getInterDocumentCrossReferencesPrefix()) + operationDocumentNameResolver.apply(operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

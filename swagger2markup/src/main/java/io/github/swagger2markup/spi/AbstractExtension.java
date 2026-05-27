@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.spi;
 
 import static io.github.swagger2markup.Swagger2MarkupConverter.SwaggerContext;
@@ -31,8 +30,7 @@ abstract class AbstractExtension implements Extension {
      * @param globalContext Global context
      */
     public void setGlobalContext(SwaggerContext globalContext) {
-        this.globalContext = globalContext;
-        init(globalContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,6 +39,6 @@ abstract class AbstractExtension implements Extension {
      * @param globalContext Global context
      */
     public void init(SwaggerContext globalContext) {
-        /* must be left empty */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

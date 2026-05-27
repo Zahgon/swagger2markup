@@ -30,51 +30,38 @@ import org.apache.commons.configuration2.convert.DefaultListDelimiterHandler;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
-
 import static io.github.swagger2markup.Schema2MarkupProperties.*;
 
 public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBuilder, C extends Schema2MarkupConfigBuilder.DefaultSchema2MarkupConfig> {
 
-    public static final Ordering<PathOperation> OPERATION_METHOD_NATURAL_ORDERING = Ordering
-            .explicit("POST", "GET", "PUT",
-                    "DELETE", "PATCH", "HEAD", "OPTIONS")
-            .onResultOf(PathOperation::getHttpMethod);
-    public static final Ordering<PathOperation> OPERATION_PATH_NATURAL_ORDERING = Ordering
-            .natural()
-            .onResultOf(PathOperation::getPath);
-    public static final Ordering<Parameter> PARAMETER_IN_NATURAL_ORDERING = Ordering
-            .explicit("header", "path", "query", "formData", "body")
-            .onResultOf(Parameter::getIn);
-    public static final Ordering<Parameter> PARAMETER_NAME_NATURAL_ORDERING = Ordering
-            .natural()
-            .onResultOf(Parameter::getName);
+    public static final Ordering<PathOperation> OPERATION_METHOD_NATURAL_ORDERING = Ordering.explicit("POST", "GET", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS").onResultOf(PathOperation::getHttpMethod);
+
+    public static final Ordering<PathOperation> OPERATION_PATH_NATURAL_ORDERING = Ordering.natural().onResultOf(PathOperation::getPath);
+
+    public static final Ordering<Parameter> PARAMETER_IN_NATURAL_ORDERING = Ordering.explicit("header", "path", "query", "formData", "body").onResultOf(Parameter::getIn);
+
+    public static final Ordering<Parameter> PARAMETER_NAME_NATURAL_ORDERING = Ordering.natural().onResultOf(Parameter::getName);
 
     static final String PROPERTIES_DEFAULT = "io/github/swagger2markup/config/default.properties";
+
     protected C config;
 
     //reference to self as the subclass type
     private final T self;
 
-    public Schema2MarkupConfigBuilder(final Class<T> selfClass,
-                                      C config,
-                                      Schema2MarkupProperties schema2MarkupProperties,
-                                      Configuration configuration) {
+    public Schema2MarkupConfigBuilder(final Class<T> selfClass, C config, Schema2MarkupProperties schema2MarkupProperties, Configuration configuration) {
         this.self = selfClass.cast(this);
         this.config = config;
-
         config.listDelimiterEnabled = schema2MarkupProperties.getBoolean(LIST_DELIMITER_ENABLED, false);
         config.listDelimiter = schema2MarkupProperties.getString(LIST_DELIMITER, ",").charAt(0);
-
         if (config.listDelimiterEnabled && configuration instanceof AbstractConfiguration) {
             ((AbstractConfiguration) configuration).setListDelimiterHandler(new DefaultListDelimiterHandler(config.listDelimiter));
         }
-
         config.requestExamplesFormat = schema2MarkupProperties.getRequiredString(REQUEST_EXAMPLES_FORMAT);
         config.requestExamplesSourceFormat = schema2MarkupProperties.getRequiredString(REQUEST_EXAMPLES_SOURCE_FORMAT);
         config.requestExamplesHost = schema2MarkupProperties.getRequiredString(REQUEST_EXAMPLES_HOST);
@@ -113,13 +100,9 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
         if (lineSeparator.isPresent() && StringUtils.isNoneBlank(lineSeparator.get())) {
             config.lineSeparator = LineSeparator.valueOf(lineSeparator.get());
         }
-
         config.pageBreakLocations = schema2MarkupProperties.getPageBreakLocations(PAGE_BREAK_LOCATIONS);
-
         Optional<Pattern> headerPattern = schema2MarkupProperties.getHeaderPattern(HEADER_REGEX);
-
         config.headerPattern = headerPattern.orElse(null);
-
         Configuration swagger2markupConfiguration = schema2MarkupProperties.getConfiguration().subset(PROPERTIES_PREFIX);
         Configuration extensionsConfiguration = swagger2markupConfiguration.subset(EXTENSION_PREFIX);
         config.extensionsProperties = new Schema2MarkupProperties(extensionsConfiguration);
@@ -132,27 +115,11 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return the default properties
      */
     public static Configuration getDefaultConfiguration() {
-        Configurations configs = new Configurations();
-        try {
-            return configs.properties(PROPERTIES_DEFAULT);
-        } catch (ConfigurationException e) {
-            throw new RuntimeException(String.format("Can't load default properties '%s'", PROPERTIES_DEFAULT), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void buildNaturalOrdering() {
-        if (config.tagOrderBy == OrderBy.NATURAL)
-            config.tagOrdering = Ordering.natural();
-        if (config.operationOrderBy == OrderBy.NATURAL)
-            config.operationOrdering = OPERATION_PATH_NATURAL_ORDERING.compound(OPERATION_METHOD_NATURAL_ORDERING);
-        if (config.definitionOrderBy == OrderBy.NATURAL)
-            config.definitionOrdering = Ordering.natural();
-        if (config.parameterOrderBy == OrderBy.NATURAL)
-            config.parameterOrdering = PARAMETER_IN_NATURAL_ORDERING.compound(PARAMETER_NAME_NATURAL_ORDERING);
-        if (config.propertyOrderBy == OrderBy.NATURAL)
-            config.propertyOrdering = Ordering.natural();
-        if (config.responseOrderBy == OrderBy.NATURAL)
-            config.responseOrdering = Ordering.natural();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,9 +136,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withMarkupLanguage(MarkupLanguage markupLanguage) {
-        Validate.notNull(markupLanguage, "%s must not be null", "outputLanguage");
-        config.markupLanguage = markupLanguage;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,9 +146,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withSwaggerMarkupLanguage(MarkupLanguage markupLanguage) {
-        Validate.notNull(markupLanguage, "%s must not be null", "outputLanguage");
-        config.schemaMarkupLanguage = markupLanguage;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,8 +155,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withGeneratedExamples() {
-        config.generatedExamplesEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,10 +164,8 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withSeparatedDefinitions() {
-        config.separatedDefinitionsEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * In addition to the Paths file, also create separate operation files for each operation.
@@ -213,8 +173,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withSeparatedOperations() {
-        config.separatedOperationsEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,8 +182,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withListDelimiter() {
-        config.listDelimiterEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,12 +192,8 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withListDelimiter(Character delimiter) {
-        Validate.notNull(delimiter, "%s must not be null", "delimiter");
-        config.listDelimiter = delimiter;
-        config.listDelimiterEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Specifies if the paths should be grouped by tags or stay as-is.
@@ -248,9 +202,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withPathsGroupedBy(GroupBy pathsGroupedBy) {
-        Validate.notNull(pathsGroupedBy, "%s must not be null", "pathsGroupedBy");
-        config.pathsGroupedBy = pathsGroupedBy;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,9 +213,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @throws PatternSyntaxException when pattern cannot be compiled
      */
     public T withHeaderRegex(String headerRegex) {
-        Validate.notNull(headerRegex, "%s must not be null", headerRegex);
-        config.headerPattern = Pattern.compile(headerRegex);
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,9 +223,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withOutputLanguage(Language language) {
-        Validate.notNull(language, "%s must not be null", "language");
-        config.language = language;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,8 +232,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withoutInlineSchema() {
-        config.inlineSchemaEnabled = false;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,10 +244,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withTagOrdering(OrderBy orderBy) {
-        Validate.notNull(orderBy, "%s must not be null", "orderBy");
-        Validate.isTrue(orderBy != OrderBy.CUSTOM, "You must provide a custom comparator if orderBy == OrderBy.CUSTOM");
-        config.tagOrderBy = orderBy;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,10 +254,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withTagOrdering(Comparator<String> tagOrdering) {
-        Validate.notNull(tagOrdering, "%s must not be null", "tagOrdering");
-        config.tagOrderBy = OrderBy.CUSTOM;
-        config.tagOrdering = tagOrdering;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,10 +266,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withOperationOrdering(OrderBy orderBy) {
-        Validate.notNull(orderBy, "%s must not be null", "orderBy");
-        Validate.isTrue(orderBy != OrderBy.CUSTOM, "You must provide a custom comparator if orderBy == OrderBy.CUSTOM");
-        config.operationOrderBy = orderBy;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,10 +276,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withOperationOrdering(Comparator<PathOperation> operationOrdering) {
-        Validate.notNull(operationOrdering, "%s must not be null", "operationOrdering");
-        config.operationOrderBy = OrderBy.CUSTOM;
-        config.operationOrdering = operationOrdering;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,10 +288,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withDefinitionOrdering(OrderBy orderBy) {
-        Validate.notNull(orderBy, "%s must not be null", "orderBy");
-        Validate.isTrue(orderBy != OrderBy.CUSTOM, "You must provide a custom comparator if orderBy == OrderBy.CUSTOM");
-        config.definitionOrderBy = orderBy;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,10 +298,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withDefinitionOrdering(Comparator<String> definitionOrdering) {
-        Validate.notNull(definitionOrdering, "%s must not be null", "definitionOrdering");
-        config.definitionOrderBy = OrderBy.CUSTOM;
-        config.definitionOrdering = definitionOrdering;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,10 +310,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withParameterOrdering(OrderBy orderBy) {
-        Validate.notNull(orderBy, "%s must not be null", "orderBy");
-        Validate.isTrue(orderBy != OrderBy.CUSTOM, "You must provide a custom comparator if orderBy == OrderBy.CUSTOM");
-        config.parameterOrderBy = orderBy;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,11 +320,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withParameterOrdering(Comparator<Parameter> parameterOrdering) {
-        Validate.notNull(parameterOrdering, "%s must not be null", "parameterOrdering");
-
-        config.parameterOrderBy = OrderBy.CUSTOM;
-        config.parameterOrdering = parameterOrdering;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -410,10 +332,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withPropertyOrdering(OrderBy orderBy) {
-        Validate.notNull(orderBy, "%s must not be null", "orderBy");
-        Validate.isTrue(orderBy != OrderBy.CUSTOM, "You must provide a custom comparator if orderBy == OrderBy.CUSTOM");
-        config.propertyOrderBy = orderBy;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,11 +342,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withPropertyOrdering(Comparator<String> propertyOrdering) {
-        Validate.notNull(propertyOrdering, "%s must not be null", "propertyOrdering");
-
-        config.propertyOrderBy = OrderBy.CUSTOM;
-        config.propertyOrdering = propertyOrdering;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -439,10 +354,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withResponseOrdering(OrderBy orderBy) {
-        Validate.notNull(orderBy, "%s must not be null", "orderBy");
-        Validate.isTrue(orderBy != OrderBy.CUSTOM, "You must provide a custom comparator if orderBy == OrderBy.CUSTOM");
-        config.responseOrderBy = orderBy;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -452,11 +364,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withResponseOrdering(Comparator<String> responseOrdering) {
-        Validate.notNull(responseOrdering, "%s must not be null", "responseOrdering");
-
-        config.responseOrderBy = OrderBy.CUSTOM;
-        config.responseOrdering = responseOrdering;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -466,10 +374,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withInterDocumentCrossReferences(String prefix) {
-        Validate.notNull(prefix, "%s must not be null", "prefix");
-        config.interDocumentCrossReferencesEnabled = true;
-        config.interDocumentCrossReferencesPrefix = prefix;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,8 +383,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withInterDocumentCrossReferences() {
-        config.interDocumentCrossReferencesEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -488,8 +392,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withFlatBody() {
-        config.flatBodyEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -498,8 +401,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withoutPathSecuritySection() {
-        config.pathSecuritySectionEnabled = false;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,8 +410,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withBasePathPrefix() {
-        config.basePathPrefixEnabled = true;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,9 +420,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withAnchorPrefix(String anchorPrefix) {
-        Validate.notNull(anchorPrefix, "%s must not be null", "anchorPrefix");
-        config.anchorPrefix = anchorPrefix;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -531,9 +430,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withPageBreaks(List<PageBreakLocations> locations) {
-        Validate.notNull(locations, "%s must not be null", "locations");
-        config.pageBreakLocations = locations;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -543,9 +440,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withLineSeparator(LineSeparator lineSeparator) {
-        Validate.notNull(lineSeparator, "%s must no be null", "lineSeparator");
-        config.lineSeparator = lineSeparator;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -555,9 +450,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withRequestExamplesFormat(String requestExamplesFormat) {
-        Validate.notNull(requestExamplesFormat, "%s must not be null", requestExamplesFormat);
-        config.requestExamplesFormat = requestExamplesFormat;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -567,9 +460,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withRequestExamplesSourceFormat(String requestExamplesSourceFormat) {
-        Validate.notNull(requestExamplesSourceFormat, "%s must not be null", requestExamplesSourceFormat);
-        config.requestExamplesSourceFormat = requestExamplesSourceFormat;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -579,9 +470,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withRequestExamplesHost(String requestExamplesHost) {
-        Validate.notNull(requestExamplesHost, "%s must not ber null", requestExamplesHost);
-        config.requestExamplesHost = requestExamplesHost;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -591,9 +480,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withRequestExamplesSchema(String requestExamplesSchema) {
-        Validate.notNull(requestExamplesSchema, "%s must not be null", requestExamplesSchema);
-        config.requestExamplesSchema = requestExamplesSchema;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -604,8 +491,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @throws PatternSyntaxException when pattern cannot be compiled
      */
     public T withRequestExamplesHideBasePath(boolean requestExamplesHideBasePath) {
-        config.requestExamplesHideBasePath = requestExamplesHideBasePath;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -615,8 +501,7 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withRequestExamplesIncludeAllQueryParams(boolean requestExamplesIncludeAllQueryParams) {
-        config.requestExamplesIncludeAllQueryParams = requestExamplesIncludeAllQueryParams;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -628,69 +513,104 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
      * @return this builder
      */
     public T withRequestExamplesQueryArrayStyle(String requestExamplesQueryArrayStyle) {
-        Validate.notNull(requestExamplesQueryArrayStyle, "%s must not be null", requestExamplesQueryArrayStyle);
-        config.requestExamplesQueryArrayStyle = requestExamplesQueryArrayStyle;
-        return self;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static CompositeConfiguration getCompositeConfiguration(Configuration configuration) {
-        CompositeConfiguration compositeConfiguration = new CompositeConfiguration();
-        compositeConfiguration.addConfiguration(new SystemConfiguration());
-        compositeConfiguration.addConfiguration(configuration);
-        compositeConfiguration.addConfiguration(getDefaultConfiguration());
-        return compositeConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Default implementation of {@link Schema2MarkupConfig}
      */
     public static class DefaultSchema2MarkupConfig implements Schema2MarkupConfig {
+
         MarkupLanguage markupLanguage;
+
         MarkupLanguage schemaMarkupLanguage;
+
         boolean generatedExamplesEnabled;
 
         String requestExamplesFormat;
+
         String requestExamplesSourceFormat;
+
         String requestExamplesHost;
+
         String requestExamplesSchema;
+
         boolean requestExamplesHideBasePath;
+
         boolean requestExamplesIncludeAllQueryParams;
+
         String requestExamplesQueryArrayStyle;
 
         boolean hostnameEnabled;
+
         boolean basePathPrefixEnabled;
+
         boolean separatedDefinitionsEnabled;
+
         boolean separatedOperationsEnabled;
+
         GroupBy pathsGroupedBy;
+
         Language language;
+
         boolean inlineSchemaEnabled;
+
         OrderBy tagOrderBy;
+
         Comparator<String> tagOrdering;
+
         OrderBy operationOrderBy;
+
         Comparator<PathOperation> operationOrdering;
+
         OrderBy definitionOrderBy;
+
         Comparator<String> definitionOrdering;
+
         OrderBy parameterOrderBy;
+
         Comparator<Parameter> parameterOrdering;
+
         OrderBy propertyOrderBy;
+
         Comparator<String> propertyOrdering;
+
         OrderBy responseOrderBy;
+
         Comparator<String> responseOrdering;
+
         boolean interDocumentCrossReferencesEnabled;
+
         String interDocumentCrossReferencesPrefix;
+
         boolean flatBodyEnabled;
+
         boolean pathSecuritySectionEnabled;
+
         String anchorPrefix;
+
         LineSeparator lineSeparator;
 
         String overviewDocument;
+
         String pathsDocument;
+
         String definitionsDocument;
+
         String securityDocument;
+
         String separatedOperationsFolder;
+
         String separatedDefinitionsFolder;
+
         Character listDelimiter;
+
         boolean listDelimiterEnabled;
+
         int asciidocPegdownTimeoutMillis;
 
         List<PageBreakLocations> pageBreakLocations;
@@ -701,236 +621,237 @@ public abstract class Schema2MarkupConfigBuilder<T extends Schema2MarkupConfigBu
 
         @Override
         public MarkupLanguage getMarkupLanguage() {
-            return markupLanguage;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MarkupLanguage getSchemaMarkupLanguage() {
-            return schemaMarkupLanguage;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isGeneratedExamplesEnabled() {
-            return generatedExamplesEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isSeparatedDefinitionsEnabled() {
-            return separatedDefinitionsEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isSeparatedOperationsEnabled() {
-            return separatedOperationsEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public GroupBy getPathsGroupedBy() {
-            return pathsGroupedBy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Language getLanguage() {
-            return language;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isInlineSchemaEnabled() {
-            return inlineSchemaEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public OrderBy getTagOrderBy() {
-            return tagOrderBy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Pattern getHeaderPattern() {
-            return headerPattern;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Comparator<String> getTagOrdering() {
-            return tagOrdering;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public OrderBy getOperationOrderBy() {
-            return operationOrderBy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Comparator<PathOperation> getOperationOrdering() {
-            return operationOrdering;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public OrderBy getDefinitionOrderBy() {
-            return definitionOrderBy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Comparator<String> getDefinitionOrdering() {
-            return definitionOrdering;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public OrderBy getParameterOrderBy() {
-            return parameterOrderBy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Comparator<Parameter> getParameterOrdering() {
-            return parameterOrdering;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public OrderBy getPropertyOrderBy() {
-            return propertyOrderBy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Comparator<String> getPropertyOrdering() {
-            return propertyOrdering;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public OrderBy getResponseOrderBy() {
-            return responseOrderBy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Comparator<String> getResponseOrdering() {
-            return responseOrdering;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isInterDocumentCrossReferencesEnabled() {
-            return interDocumentCrossReferencesEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getInterDocumentCrossReferencesPrefix() {
-            return interDocumentCrossReferencesPrefix;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isFlatBodyEnabled() {
-            return flatBodyEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isPathSecuritySectionEnabled() {
-            return pathSecuritySectionEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getAnchorPrefix() {
-            return anchorPrefix;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getOverviewDocument() {
-            return overviewDocument;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getPathsDocument() {
-            return pathsDocument;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getDefinitionsDocument() {
-            return definitionsDocument;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getSecurityDocument() {
-            return securityDocument;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getSeparatedOperationsFolder() {
-            return separatedOperationsFolder;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getSeparatedDefinitionsFolder() {
-            return separatedDefinitionsFolder;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public LineSeparator getLineSeparator() {
-            return lineSeparator;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Character getListDelimiter() {
-            return listDelimiter;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isListDelimiterEnabled() {
-            return listDelimiterEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Schema2MarkupProperties getExtensionsProperties() {
-            return extensionsProperties;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isHostnameEnabled() {
-            return hostnameEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isBasePathPrefixEnabled() {
-            return basePathPrefixEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<PageBreakLocations> getPageBreakLocations() {
-            return pageBreakLocations;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getAsciidocPegdownTimeoutMillis() {
-            return asciidocPegdownTimeoutMillis;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getRequestExamplesFormat() {
-            return requestExamplesFormat;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getRequestExamplesSourceFormat() {
-            return requestExamplesSourceFormat;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean getRequestExamplesIncludeAllQueryParams() {
-            return requestExamplesIncludeAllQueryParams;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getRequestExamplesQueryArrayStyle() {
-            return requestExamplesQueryArrayStyle;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getRequestExamplesHost() {
-            return requestExamplesHost;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getRequestExamplesSchema() {
-            return requestExamplesSchema;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         @Override
         public boolean getRequestExamplesHideBasePath() {
-            return requestExamplesHideBasePath;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

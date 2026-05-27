@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.utils;
 
 import com.google.common.collect.LinkedHashMultimap;
@@ -21,7 +20,6 @@ import com.google.common.collect.Multimap;
 import io.github.swagger2markup.model.SwaggerPathOperation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -29,8 +27,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class RegexUtils {
-    private static Logger logger = LoggerFactory.getLogger(TagUtils.class);
 
+    private static Logger logger = LoggerFactory.getLogger(TagUtils.class);
 
     /**
      * Alphabetically sort the list of groups
@@ -39,12 +37,7 @@ public class RegexUtils {
      * @return String[] of sorted groups
      */
     public static String[] toSortedArray(Set<String> groups) {
-        //TODO: sort in another way than just alphabetically
-        String[] sortedArray = groups.toArray(new String[groups.size()]);
-
-        Arrays.sort(sortedArray);
-
-        return sortedArray;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,26 +49,6 @@ public class RegexUtils {
      * @return Operations grouped by regex
      */
     public static Multimap<String, SwaggerPathOperation> groupOperationsByRegex(List<SwaggerPathOperation> allOperations, Pattern headerPattern) {
-
-        Multimap<String, SwaggerPathOperation> operationsGroupedByRegex = LinkedHashMultimap.create();
-
-
-        for (SwaggerPathOperation operation : allOperations) {
-            String path = operation.getPath();
-            Matcher m = headerPattern.matcher(path);
-
-            if (m.matches() && m.group(1) != null) {
-                if (logger.isDebugEnabled()) {
-                    logger.debug("Added path operation '{}' to header '{}'", operation, m.group(1));
-                }
-                operationsGroupedByRegex.put(m.group(1), operation);
-            } else {
-                if(logger.isWarnEnabled()) {
-                    logger.warn("Operation '{}' does not match regex '{}' and will not be included in output", operation, headerPattern.toString());
-                }
-            }
-        }
-
-        return operationsGroupedByRegex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

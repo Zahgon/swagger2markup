@@ -15,9 +15,7 @@
  */
 package io.github.swagger2markup.internal.resolver;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
-
 import static io.github.swagger2markup.utils.IOUtils.normalizeName;
 import static org.apache.commons.lang3.StringUtils.defaultString;
 
@@ -32,11 +30,6 @@ public class DefinitionDocumentResolverFromDefinition extends DefinitionDocument
     }
 
     public String apply(String definitionName) {
-        String defaultResolver = super.apply(definitionName);
-
-        if (defaultResolver != null && config.isSeparatedDefinitionsEnabled())
-            return defaultString(config.getInterDocumentCrossReferencesPrefix()) + markupDocBuilder.addFileExtension(normalizeName(definitionName));
-        else
-            return defaultResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

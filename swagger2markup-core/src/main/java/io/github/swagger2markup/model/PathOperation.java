@@ -4,9 +4,13 @@ package io.github.swagger2markup.model;
  * PathOperation wrapper for Schema operation model
  */
 public class PathOperation {
+
     private String httpMethod;
+
     private String path;
+
     private String id;
+
     private String title;
 
     public PathOperation(String httpMethod, String path, String id, String title) {
@@ -17,18 +21,18 @@ public class PathOperation {
     }
 
     public String getHttpMethod() {
-        return httpMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

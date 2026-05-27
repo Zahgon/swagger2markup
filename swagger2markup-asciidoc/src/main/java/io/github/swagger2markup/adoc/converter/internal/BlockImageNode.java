@@ -13,38 +13,21 @@ public class BlockImageNode extends NodeAttributes {
     }
 
     public String getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void processPositionalAttributes() {
-        String attr1 = pop("1", "alt");
-        if (StringUtils.isNotBlank(attr1)) {
-            attrs.add(attr1);
-        }
-
-        String attr2 = pop("2", "width");
-        if (StringUtils.isNotBlank(attr2)) {
-            attrs.add(attr2);
-        }
-
-        String attr3 = pop("3", "height");
-        if (StringUtils.isNotBlank(attr3)) {
-            attrs.add(attr3);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void processAttributes() {
-        attributes.forEach((k, v) -> {
-            if (!k.equals("role") && null != v) {
-                attrs.add(k + "=" + v);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String processAsciiDocContent() {
-        return "image::" + target + '[' + String.join(",", attrs) + ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

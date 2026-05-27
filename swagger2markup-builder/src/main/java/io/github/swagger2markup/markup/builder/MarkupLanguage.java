@@ -16,7 +16,6 @@
  *
  *
  */
-
 package io.github.swagger2markup.markup.builder;
 
 import java.util.Arrays;
@@ -26,9 +25,8 @@ import java.util.List;
  * @author Robert Winkler
  */
 public enum MarkupLanguage {
-    ASCIIDOC(".adoc,.asciidoc"),
-    MARKDOWN(".md,.markdown"),
-    CONFLUENCE_MARKUP(".txt");
+
+    ASCIIDOC(".adoc,.asciidoc"), MARKDOWN(".md,.markdown"), CONFLUENCE_MARKUP(".txt");
 
     private final String fileNameExtensions;
 
@@ -40,6 +38,6 @@ public enum MarkupLanguage {
     }
 
     public List<String> getFileNameExtensions() {
-        return Arrays.asList(fileNameExtensions.split(","));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

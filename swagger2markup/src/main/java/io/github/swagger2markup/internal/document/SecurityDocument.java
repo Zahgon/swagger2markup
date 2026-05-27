@@ -22,9 +22,7 @@ import io.github.swagger2markup.spi.MarkupComponent;
 import io.github.swagger2markup.spi.SecurityDocumentExtension.Context;
 import io.swagger.models.auth.SecuritySchemeDefinition;
 import org.apache.commons.collections4.MapUtils;
-
 import java.util.Map;
-
 import static io.github.swagger2markup.SwaggerLabels.SECURITY;
 import static io.github.swagger2markup.internal.utils.MapUtils.toSortedMap;
 import static io.github.swagger2markup.spi.SecurityDocumentExtension.Position;
@@ -35,6 +33,7 @@ import static io.github.swagger2markup.spi.SecurityDocumentExtension.Position;
 public class SecurityDocument extends MarkupComponent<SecurityDocument.Parameters> {
 
     private static final String SECURITY_ANCHOR = "securityScheme";
+
     private final SecuritySchemeDefinitionComponent securitySchemeDefinitionComponent;
 
     public SecurityDocument(Swagger2MarkupConverter.SwaggerContext context) {
@@ -43,7 +42,7 @@ public class SecurityDocument extends MarkupComponent<SecurityDocument.Parameter
     }
 
     public static SecurityDocument.Parameters parameters(Map<String, SecuritySchemeDefinition> securitySchemeDefinitions) {
-        return new SecurityDocument.Parameters(securitySchemeDefinitions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,16 +52,7 @@ public class SecurityDocument extends MarkupComponent<SecurityDocument.Parameter
      */
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, SecurityDocument.Parameters params) {
-        Map<String, SecuritySchemeDefinition> definitions = params.securitySchemeDefinitions;
-        if (MapUtils.isNotEmpty(definitions)) {
-            applySecurityDocumentExtension(new Context(Position.DOCUMENT_BEFORE, markupDocBuilder));
-            buildSecurityTitle(markupDocBuilder, labels.getLabel(SECURITY));
-            applySecurityDocumentExtension(new Context(Position.DOCUMENT_BEGIN, markupDocBuilder));
-            buildSecuritySchemeDefinitionsSection(markupDocBuilder, definitions);
-            applySecurityDocumentExtension(new Context(Position.DOCUMENT_END, markupDocBuilder));
-            applySecurityDocumentExtension(new Context(Position.DOCUMENT_AFTER, markupDocBuilder));
-        }
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void buildSecurityTitle(MarkupDocBuilder markupDocBuilder, String title) {
@@ -70,11 +60,9 @@ public class SecurityDocument extends MarkupComponent<SecurityDocument.Parameter
     }
 
     private void buildSecuritySchemeDefinitionsSection(MarkupDocBuilder markupDocBuilder, Map<String, SecuritySchemeDefinition> securitySchemes) {
-        Map<String, SecuritySchemeDefinition> securitySchemeNames = toSortedMap(securitySchemes, null); // TODO : provide a dedicated ordering configuration for security schemes
-        securitySchemeNames.forEach((String securitySchemeName, SecuritySchemeDefinition securityScheme) ->
-                securitySchemeDefinitionComponent.apply(markupDocBuilder, SecuritySchemeDefinitionComponent.parameters(
-                        securitySchemeName, securityScheme, 2
-                )));
+        // TODO : provide a dedicated ordering configuration for security schemes
+        Map<String, SecuritySchemeDefinition> securitySchemeNames = toSortedMap(securitySchemes, null);
+        securitySchemeNames.forEach((String securitySchemeName, SecuritySchemeDefinition securityScheme) -> securitySchemeDefinitionComponent.apply(markupDocBuilder, SecuritySchemeDefinitionComponent.parameters(securitySchemeName, securityScheme, 2)));
     }
 
     /**
@@ -87,6 +75,7 @@ public class SecurityDocument extends MarkupComponent<SecurityDocument.Parameter
     }
 
     public static class Parameters {
+
         private final Map<String, SecuritySchemeDefinition> securitySchemeDefinitions;
 
         public Parameters(Map<String, SecuritySchemeDefinition> securitySchemeDefinitions) {

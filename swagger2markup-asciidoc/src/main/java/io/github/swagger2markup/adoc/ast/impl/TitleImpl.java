@@ -5,6 +5,7 @@ import org.asciidoctor.ast.Title;
 public class TitleImpl implements Title {
 
     private final String main;
+
     private final String subtitle;
 
     public TitleImpl(String main, String subtitle) {
@@ -14,21 +15,21 @@ public class TitleImpl implements Title {
 
     @Override
     public String getMain() {
-        return main;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSubtitle() {
-        return subtitle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCombined() {
-        return main + ": " + subtitle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSanitized() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,26 +11,26 @@ public class CursorImpl implements Cursor {
 
     @Override
     public int getLineNumber() {
-        return lineno;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPath() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDir() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFile() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Not implemented, yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

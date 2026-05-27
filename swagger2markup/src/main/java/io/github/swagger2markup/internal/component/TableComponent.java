@@ -27,10 +27,10 @@ import io.vavr.collection.IndexedSeq;
 import io.vavr.collection.List;
 import org.apache.commons.lang3.StringUtils;
 
-
 public class TableComponent extends MarkupComponent<TableComponent.Parameters> {
 
     public static final String WIDTH_RATIO = "widthRatio";
+
     public static final String HEADER_COLUMN = "headerColumn";
 
     public TableComponent(Swagger2MarkupConverter.SwaggerContext context) {
@@ -38,35 +38,20 @@ public class TableComponent extends MarkupComponent<TableComponent.Parameters> {
     }
 
     public static TableComponent.Parameters parameters(StringColumn... columns) {
-        return new TableComponent.Parameters(columns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isNotBlank(StringColumn column) {
-        return !column.getValues().filter(StringUtils::isNotBlank).isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        DataFrame dataFrame = params.dataFrame;
-        java.util.List<MarkupTableColumn> columnSpecs = dataFrame.getColumns().map(column -> {
-                    Integer widthRatio = Integer.valueOf(column.getMetaData().get(WIDTH_RATIO).getOrElse("0"));
-                    return new MarkupTableColumn(column.getId().getName())
-                            .withWidthRatio(widthRatio)
-                            .withHeaderColumn(Boolean.parseBoolean(column.getMetaData().get(HEADER_COLUMN).getOrElse("false")))
-                            .withMarkupSpecifiers(MarkupLanguage.ASCIIDOC, ".^" + widthRatio + "a");
-                }
-        ).toJavaList();
-
-        IndexedSeq<IndexedSeq<String>> columnValues = dataFrame.getColumns()
-                .map(column -> ((StringColumn) column).getValues());
-
-        java.util.List<java.util.List<String>> cells = Array.range(0, dataFrame.getRowCount())
-                .map(rowNumber -> columnValues.map(values -> values.get(rowNumber)).toJavaList()).toJavaList();
-
-        return markupDocBuilder.tableWithColumnSpecs(columnSpecs, cells);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final DataFrame dataFrame;
 
         public Parameters(StringColumn... columns) {

@@ -37,16 +37,7 @@ public final class MarkupDocBuilders {
      * @return a MarkupDocBuilder
      */
     public static MarkupDocBuilder documentBuilder(MarkupLanguage markupLanguage) {
-        switch (markupLanguage) {
-            case MARKDOWN:
-                return new MarkdownBuilder();
-            case ASCIIDOC:
-                return new AsciiDocBuilder();
-            case CONFLUENCE_MARKUP:
-                return new ConfluenceMarkupBuilder();
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported markup language %s", markupLanguage));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,27 +49,8 @@ public final class MarkupDocBuilders {
      * @return a MarkupDocBuilder
      */
     public static MarkupDocBuilder documentBuilder(MarkupLanguage markupLanguage, LineSeparator lineSeparator) {
-        switch (markupLanguage) {
-            case MARKDOWN:
-                if (lineSeparator == null)
-                    return new MarkdownBuilder();
-                else
-                    return new MarkdownBuilder(lineSeparator.toString());
-            case ASCIIDOC:
-                if (lineSeparator == null)
-                    return new AsciiDocBuilder();
-                else
-                    return new AsciiDocBuilder(lineSeparator.toString());
-            case CONFLUENCE_MARKUP:
-                if (lineSeparator == null)
-                    return new ConfluenceMarkupBuilder();
-                else
-                    return new ConfluenceMarkupBuilder(lineSeparator.toString());
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported markup language %s", markupLanguage));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Creates a MarkupDocBuilder which uses a custom line separator.
@@ -92,24 +64,6 @@ public final class MarkupDocBuilders {
      * @return a MarkupDocBuilder
      */
     public static MarkupDocBuilder documentBuilder(MarkupLanguage markupLanguage, LineSeparator lineSeparator, int asciidocPegdownTimeoutMillis) {
-        switch (markupLanguage) {
-            case MARKDOWN:
-                if (lineSeparator == null)
-                    return new MarkdownBuilder();
-                else
-                    return new MarkdownBuilder(lineSeparator.toString());
-            case ASCIIDOC:
-                if (lineSeparator == null)
-                    return new AsciiDocBuilder(asciidocPegdownTimeoutMillis);
-                else
-                    return new AsciiDocBuilder(lineSeparator.toString(), asciidocPegdownTimeoutMillis);
-            case CONFLUENCE_MARKUP:
-                if (lineSeparator == null)
-                    return new ConfluenceMarkupBuilder();
-                else
-                    return new ConfluenceMarkupBuilder(lineSeparator.toString());
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported markup language %s", markupLanguage));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

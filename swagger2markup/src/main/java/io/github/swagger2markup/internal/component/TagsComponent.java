@@ -15,18 +15,15 @@
  */
 package io.github.swagger2markup.internal.component;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.SwaggerLabels;
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.github.swagger2markup.spi.MarkupComponent;
 import io.swagger.models.Tag;
 import org.apache.commons.lang3.Validate;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 public class TagsComponent extends MarkupComponent<TagsComponent.Parameters> {
@@ -35,24 +32,13 @@ public class TagsComponent extends MarkupComponent<TagsComponent.Parameters> {
         super(context);
     }
 
-    public static TagsComponent.Parameters parameters(List<Tag> tags,
-                                                      int titleLevel) {
-        return new TagsComponent.Parameters(tags, titleLevel);
+    public static TagsComponent.Parameters parameters(List<Tag> tags, int titleLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        markupDocBuilder.sectionTitleLevel(params.titleLevel, labels.getLabel(SwaggerLabels.TAGS));
-
-        List<String> tagsList = params.tags.stream()
-                .map(this::mapToString).collect(Collectors.toList());
-
-        if (config.getTagOrdering() != null)
-            Collections.sort(tagsList, config.getTagOrdering());
-
-        markupDocBuilder.unorderedList(tagsList);
-
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String mapToString(Tag tag) {
@@ -68,10 +54,10 @@ public class TagsComponent extends MarkupComponent<TagsComponent.Parameters> {
     public static class Parameters {
 
         private final List<Tag> tags;
+
         private final int titleLevel;
 
-        public Parameters(List<Tag> tags,
-                          int titleLevel) {
+        public Parameters(List<Tag> tags, int titleLevel) {
             this.tags = Validate.notNull(tags, "Tags must not be null");
             this.titleLevel = titleLevel;
         }

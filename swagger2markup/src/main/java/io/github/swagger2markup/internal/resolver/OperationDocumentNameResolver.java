@@ -15,12 +15,9 @@
  */
 package io.github.swagger2markup.internal.resolver;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.model.PathOperation;
-
 import java.io.File;
-
 import static io.github.swagger2markup.utils.IOUtils.normalizeName;
 
 public class OperationDocumentNameResolver extends OperationDocumentResolver {
@@ -30,9 +27,6 @@ public class OperationDocumentNameResolver extends OperationDocumentResolver {
     }
 
     public String apply(PathOperation operation) {
-        if (config.isSeparatedOperationsEnabled())
-            return new File(config.getSeparatedOperationsFolder(), markupDocBuilder.addFileExtension(normalizeName(operation.getId()))).getPath();
-        else
-            return markupDocBuilder.addFileExtension(config.getPathsDocument());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

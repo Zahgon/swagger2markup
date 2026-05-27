@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.extension;
 
 import org.asciidoctor.ast.Document;
@@ -26,13 +25,12 @@ public abstract class OverviewDocumentExtension extends AbstractExtension {
     public abstract void apply(Context context);
 
     public enum Position {
-        DOCUMENT_BEFORE,
-        DOCUMENT_AFTER,
-        DOCUMENT_BEGIN,
-        DOCUMENT_END
+
+        DOCUMENT_BEFORE, DOCUMENT_AFTER, DOCUMENT_BEGIN, DOCUMENT_END
     }
 
     public static class Context extends ContentContext {
+
         private Position position;
 
         /**
@@ -45,8 +43,7 @@ public abstract class OverviewDocumentExtension extends AbstractExtension {
         }
 
         public Position getPosition() {
-            return position;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

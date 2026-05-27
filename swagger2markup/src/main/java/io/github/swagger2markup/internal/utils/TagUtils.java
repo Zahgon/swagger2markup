@@ -24,7 +24,6 @@ import io.swagger.models.Tag;
 import org.apache.commons.lang3.Validate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.*;
 
 public class TagUtils {
@@ -40,13 +39,7 @@ public class TagUtils {
      * @return the Map of tags. Either ordered or as-is, if the comparator is null.
      */
     public static Map<String, Tag> toSortedMap(List<Tag> tags, Comparator<String> comparator) {
-        Map<String, Tag> sortedMap;
-        if (comparator == null)
-            sortedMap = new LinkedHashMap<>();
-        else
-            sortedMap = new TreeMap<>(comparator);
-        tags.forEach(tag -> sortedMap.put(tag.getName(), tag));
-        return sortedMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,25 +51,6 @@ public class TagUtils {
      * @return Operations grouped by Tag
      */
     public static Multimap<String, SwaggerPathOperation> groupOperationsByTag(List<SwaggerPathOperation> allOperations, Comparator<PathOperation> operationOrdering) {
-
-        Multimap<String, SwaggerPathOperation> operationsGroupedByTag;
-        if (operationOrdering == null) {
-            operationsGroupedByTag = LinkedHashMultimap.create();
-        } else {
-            operationsGroupedByTag = MultimapBuilder.linkedHashKeys().treeSetValues(operationOrdering).build();
-        }
-        for (SwaggerPathOperation operation : allOperations) {
-            List<String> tags = operation.getOperation().getTags();
-
-            Validate.notEmpty(tags, "Can't GroupBy.TAGS. Operation '%s' has no tags", operation);
-            for (String tag : tags) {
-                if (logger.isDebugEnabled()) {
-                    logger.debug("Added path operation '{}' to tag '{}'", operation, tag);
-                }
-                operationsGroupedByTag.put(tag, operation);
-            }
-        }
-
-        return operationsGroupedByTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

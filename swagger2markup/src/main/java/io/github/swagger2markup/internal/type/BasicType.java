@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import org.apache.commons.lang3.Validate;
-
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 /**
@@ -30,6 +28,7 @@ public class BasicType extends Type {
      * Basic type
      */
     protected String type;
+
     protected String format;
 
     public BasicType(String type, String name) {
@@ -45,25 +44,22 @@ public class BasicType extends Type {
 
     @Override
     public String displaySchema(MarkupDocBuilder docBuilder) {
-        if (isNotBlank(this.format))
-            return String.format("%s (%s)", this.type, this.format);
-        else
-            return this.type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormat(String format) {
-        this.format = format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,13 +18,13 @@
  */
 package io.github.swagger2markup.markup.builder.internal.asciidoc;
 
-
 import io.github.swagger2markup.markup.builder.internal.Markup;
 
 /**
  * @author Robert Winkler
  */
 public enum AsciiDoc implements Markup {
+
     ATTRIBUTE(":"),
     TABLE("|==="),
     TABLE_COLUMN_DELIMITER("|"),
@@ -55,6 +55,6 @@ public enum AsciiDoc implements Markup {
      */
     @Override
     public String toString() {
-        return markup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

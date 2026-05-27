@@ -15,7 +15,6 @@
  */
 package io.github.swagger2markup.internal.component;
 
-
 import io.github.swagger2markup.Swagger2MarkupConverter;
 import io.github.swagger2markup.internal.resolver.DocumentResolver;
 import io.github.swagger2markup.internal.type.ObjectType;
@@ -29,9 +28,7 @@ import io.swagger.models.Model;
 import io.swagger.models.properties.Property;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
-
 import java.util.*;
-
 import static io.github.swagger2markup.SwaggerLabels.*;
 import static io.github.swagger2markup.internal.utils.InlineSchemaUtils.createInlineType;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
@@ -46,47 +43,34 @@ public class DefinitionComponent extends MarkupComponent<DefinitionComponent.Par
     private static final boolean ALWAYS_DISPLAY_DISCRIMINATOR = false;
 
     private final Map<String, Model> definitions;
+
     private final Map<ObjectTypePolymorphism.Nature, String> POLYMORPHISM_NATURE;
+
     private final DocumentResolver definitionsDocumentResolver;
+
     private PropertiesTableComponent propertiesTableComponent;
 
-    public DefinitionComponent(Swagger2MarkupConverter.SwaggerContext context,
-                               DocumentResolver definitionsDocumentResolver) {
+    public DefinitionComponent(Swagger2MarkupConverter.SwaggerContext context, DocumentResolver definitionsDocumentResolver) {
         super(context);
         this.definitions = context.getSchema().getDefinitions();
         this.definitionsDocumentResolver = definitionsDocumentResolver;
-        POLYMORPHISM_NATURE = new HashMap<ObjectTypePolymorphism.Nature, String>() {{
-            put(ObjectTypePolymorphism.Nature.COMPOSITION, labels.getLabel(POLYMORPHISM_NATURE_COMPOSITION));
-            put(ObjectTypePolymorphism.Nature.INHERITANCE, labels.getLabel(POLYMORPHISM_NATURE_INHERITANCE));
-        }};
+        POLYMORPHISM_NATURE = new HashMap<ObjectTypePolymorphism.Nature, String>() {
+
+            {
+                put(ObjectTypePolymorphism.Nature.COMPOSITION, labels.getLabel(POLYMORPHISM_NATURE_COMPOSITION));
+                put(ObjectTypePolymorphism.Nature.INHERITANCE, labels.getLabel(POLYMORPHISM_NATURE_INHERITANCE));
+            }
+        };
         propertiesTableComponent = new PropertiesTableComponent(context, definitionsDocumentResolver);
     }
 
-    public static DefinitionComponent.Parameters parameters(String definitionName,
-                                                            Model model,
-                                                            int titleLevel) {
-        return new DefinitionComponent.Parameters(definitionName, model, titleLevel);
+    public static DefinitionComponent.Parameters parameters(String definitionName, Model model, int titleLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        String definitionName = params.definitionName;
-        String definitionTitle = determineDefinitionTitle(params);
-
-        Model model = params.model;
-        applyDefinitionsDocumentExtension(new Context(Position.DEFINITION_BEFORE, markupDocBuilder, definitionName, model));
-        markupDocBuilder.sectionTitleWithAnchorLevel(params.titleLevel, definitionTitle, definitionName);
-        applyDefinitionsDocumentExtension(new Context(Position.DEFINITION_BEGIN, markupDocBuilder, definitionName, model));
-        String description = model.getDescription();
-        if (isNotBlank(description)) {
-            markupDocBuilder.paragraph(markupDescription(MarkupLanguage.valueOf(config.getSchemaMarkupLanguage().name()),
-                    markupDocBuilder, description));
-        }
-        inlineDefinitions(markupDocBuilder, typeSection(markupDocBuilder, definitionName, model), definitionName);
-        applyDefinitionsDocumentExtension(new Context(Position.DEFINITION_END, markupDocBuilder, definitionName, model));
-        applyDefinitionsDocumentExtension(new Context(Position.DEFINITION_AFTER, markupDocBuilder, definitionName, model));
-
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +80,7 @@ public class DefinitionComponent extends MarkupComponent<DefinitionComponent.Par
      * @return Definition title - value from title tag if present, definitionName otherwise
      */
     private String determineDefinitionTitle(Parameters params) {
-       if (params.model.getTitle() != null) {
+        if (params.model.getTitle() != null) {
             return params.model.getTitle();
         } else {
             return params.definitionName;
@@ -128,11 +112,9 @@ public class DefinitionComponent extends MarkupComponent<DefinitionComponent.Par
         if (CollectionUtils.isNotEmpty(definitions)) {
             for (ObjectType definition : definitions) {
                 addInlineDefinitionTitle(definition.getName(), definition.getUniqueName(), markupDocBuilder);
-
                 List<ObjectType> localDefinitions = new ArrayList<>();
                 propertiesTableComponent.apply(markupDocBuilder, new PropertiesTableComponent.Parameters(definition.getProperties(), uniquePrefix, localDefinitions));
-                for (ObjectType localDefinition : localDefinitions)
-                    inlineDefinitions(markupDocBuilder, Collections.singletonList(localDefinition), localDefinition.getUniqueName());
+                for (ObjectType localDefinition : localDefinitions) inlineDefinitions(markupDocBuilder, Collections.singletonList(localDefinition), localDefinition.getUniqueName());
             }
         }
     }
@@ -148,15 +130,13 @@ public class DefinitionComponent extends MarkupComponent<DefinitionComponent.Par
     private List<ObjectType> typeSection(MarkupDocBuilder markupDocBuilder, String definitionName, Model model) {
         List<ObjectType> inlineDefinitions = new ArrayList<>();
         Type modelType = ModelUtils.resolveRefType(ModelUtils.getType(model, definitions, definitionsDocumentResolver));
-
         if (!(modelType instanceof ObjectType) && config.isInlineSchemaEnabled()) {
             modelType = createInlineType(modelType, definitionName, definitionName + " " + "inline", inlineDefinitions);
         }
-
         if (modelType instanceof ObjectType) {
             ObjectType objectType = (ObjectType) modelType;
             MarkupDocBuilder typeInfos = copyMarkupDocBuilder(markupDocBuilder);
-            switch (objectType.getPolymorphism().getNature()) {
+            switch(objectType.getPolymorphism().getNature()) {
                 case COMPOSITION:
                     typeInfos.italicText(labels.getLabel(POLYMORPHISM_COLUMN)).textLine(COLON + POLYMORPHISM_NATURE.get(objectType.getPolymorphism().getNature()));
                     break;
@@ -171,26 +151,18 @@ public class DefinitionComponent extends MarkupComponent<DefinitionComponent.Par
                 default:
                     break;
             }
-
             String typeInfosString = typeInfos.toString();
             if (isNotBlank(typeInfosString))
                 markupDocBuilder.paragraph(typeInfosString, true);
-
             Map<String, Property> properties = ((ObjectType) modelType).getProperties();
             if (!properties.isEmpty()) {
-                propertiesTableComponent.apply(markupDocBuilder,
-                        PropertiesTableComponent.parameters(
-                                properties,
-                                definitionName,
-                                inlineDefinitions));
+                propertiesTableComponent.apply(markupDocBuilder, PropertiesTableComponent.parameters(properties, definitionName, inlineDefinitions));
             }
         } else if (modelType != null) {
             MarkupDocBuilder typeInfos = copyMarkupDocBuilder(markupDocBuilder);
             typeInfos.italicText(labels.getLabel(TYPE_COLUMN)).textLine(COLON + modelType.displaySchema(markupDocBuilder));
-
             markupDocBuilder.paragraph(typeInfos.toString());
         }
-
         return inlineDefinitions;
     }
 
@@ -204,18 +176,17 @@ public class DefinitionComponent extends MarkupComponent<DefinitionComponent.Par
     }
 
     public static class Parameters {
+
         private final String definitionName;
+
         private final Model model;
+
         private final int titleLevel;
 
-        public Parameters(String definitionName,
-                          Model model,
-                          int titleLevel) {
+        public Parameters(String definitionName, Model model, int titleLevel) {
             this.definitionName = Validate.notBlank(definitionName, "DefinitionName must not be empty");
             this.model = Validate.notNull(model, "Model must not be null");
             this.titleLevel = titleLevel;
         }
     }
-
-
 }

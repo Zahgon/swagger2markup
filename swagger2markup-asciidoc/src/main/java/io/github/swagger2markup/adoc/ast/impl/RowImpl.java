@@ -2,7 +2,6 @@ package io.github.swagger2markup.adoc.ast.impl;
 
 import org.asciidoctor.ast.Cell;
 import org.asciidoctor.ast.Row;
-
 import java.util.List;
 
 public class RowImpl implements Row {
@@ -15,7 +14,6 @@ public class RowImpl implements Row {
 
     @Override
     public List<Cell> getCells() {
-        return cells;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

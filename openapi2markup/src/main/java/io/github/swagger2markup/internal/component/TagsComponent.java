@@ -25,12 +25,9 @@ import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.lang3.StringUtils;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.Section;
-
 import java.util.Collections;
 import java.util.List;
-
 import static io.github.swagger2markup.config.OpenAPILabels.SECTION_TITLE_TAGS;
-
 
 public class TagsComponent extends MarkupComponent<Document, TagsComponent.Parameters, Document> {
 
@@ -42,37 +39,16 @@ public class TagsComponent extends MarkupComponent<Document, TagsComponent.Param
     }
 
     public static TagsComponent.Parameters parameters(List<Tag> tags) {
-        return new TagsComponent.Parameters(tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Document apply(Document document, List<Tag> tags) {
-        return apply(document, parameters(tags));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document apply(Document document, TagsComponent.Parameters parameters) {
-        List<Tag> openAPITags = parameters.tags;
-        if (null == openAPITags || openAPITags.isEmpty()) return document;
-
-        Section tagsSection = new SectionImpl(document);
-        tagsSection.setTitle(labels.getLabel(SECTION_TITLE_TAGS));
-
-        DescriptionListImpl tagsList = new DescriptionListImpl(tagsSection);
-        openAPITags.forEach(tag -> {
-            DescriptionListEntryImpl tagEntry = new DescriptionListEntryImpl(tagsList, Collections.singletonList(new ListItemImpl(tagsList, tag.getName())));
-            String description = tag.getDescription();
-            if(StringUtils.isNotBlank(description)){
-                ListItemImpl tagDesc = new ListItemImpl(tagEntry, "");
-                tagDesc.setSource(description);
-                externalDocumentationComponent.apply(tagDesc, tag.getExternalDocs());
-                tagEntry.setDescription(tagDesc);
-            }
-            tagsList.addEntry(tagEntry);
-        });
-
-        tagsSection.append(tagsList);
-        document.append(tagsSection);
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {

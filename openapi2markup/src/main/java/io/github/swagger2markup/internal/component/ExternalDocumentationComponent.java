@@ -23,7 +23,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.asciidoctor.ast.Block;
 import org.asciidoctor.ast.StructuralNode;
 
-
 public class ExternalDocumentationComponent extends MarkupComponent<StructuralNode, ExternalDocumentationComponent.Parameters, StructuralNode> {
 
     public ExternalDocumentationComponent(OpenAPI2MarkupConverter.OpenAPIContext context) {
@@ -31,30 +30,20 @@ public class ExternalDocumentationComponent extends MarkupComponent<StructuralNo
     }
 
     public static Parameters parameters(ExternalDocumentation externalDocs) {
-        return new Parameters(externalDocs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode node, ExternalDocumentation externalDocs) {
-        return apply(node, parameters(externalDocs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode node, Parameters params) {
-        ExternalDocumentation externalDocs = params.externalDocs;
-        if (externalDocs == null) return node;
-
-        String url = externalDocs.getUrl();
-        if (StringUtils.isNotBlank(url)) {
-            Block paragraph = new ParagraphBlockImpl(node);
-            String desc = externalDocs.getDescription();
-            paragraph.setSource(url + (StringUtils.isNotBlank(desc) ? "[" + desc + "]" : ""));
-            node.append(paragraph);
-        }
-
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final ExternalDocumentation externalDocs;
 
         public Parameters(ExternalDocumentation externalDocs) {

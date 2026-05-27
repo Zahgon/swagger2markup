@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.internal.type;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
@@ -24,6 +23,7 @@ import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 public abstract class Type {
 
     protected String name;
+
     private String uniqueName;
 
     public Type(String name, String uniqueName) {
@@ -36,19 +36,19 @@ public abstract class Type {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUniqueName() {
-        return uniqueName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUniqueName(String uniqueName) {
-        this.uniqueName = uniqueName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract String displaySchema(MarkupDocBuilder docBuilder);

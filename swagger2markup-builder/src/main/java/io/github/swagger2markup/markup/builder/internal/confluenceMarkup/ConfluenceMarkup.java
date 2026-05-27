@@ -18,13 +18,13 @@
  */
 package io.github.swagger2markup.markup.builder.internal.confluenceMarkup;
 
-
 import io.github.swagger2markup.markup.builder.internal.Markup;
 
 /**
  * @author Robert Winkler
  */
 public enum ConfluenceMarkup implements Markup {
+
     TABLE_COLUMN_DELIMITER("|"),
     LITERAL("{noformat}"),
     BOLD("*"),
@@ -49,6 +49,6 @@ public enum ConfluenceMarkup implements Markup {
      */
     @Override
     public String toString() {
-        return markup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,13 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.extension.builder;
 
 import io.github.swagger2markup.extension.*;
-
 import java.util.List;
-
 import static java.util.ServiceLoader.load;
 import static org.apache.commons.collections4.IteratorUtils.toList;
 
@@ -33,41 +30,31 @@ public class OpenAPI2MarkupExtensionRegistryBuilder {
         List<DefinitionsDocumentExtension> definitionsDocumentExtensions = toList(load(DefinitionsDocumentExtension.class).iterator());
         List<PathsDocumentExtension> pathsDocumentExtensions = toList(load(PathsDocumentExtension.class).iterator());
         List<SecurityDocumentExtension> securityDocumentExtensions = toList(load(SecurityDocumentExtension.class).iterator());
-        context = new Context(
-                openAPIModelExtensions,
-                overviewDocumentExtensions,
-                definitionsDocumentExtensions,
-                pathsDocumentExtensions,
-                securityDocumentExtensions);
+        context = new Context(openAPIModelExtensions, overviewDocumentExtensions, definitionsDocumentExtensions, pathsDocumentExtensions, securityDocumentExtensions);
     }
 
     public OpenAPI2MarkupExtensionRegistry build() {
-        return new DefaultOpenAPI2MarkupExtensionRegistry(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OpenAPI2MarkupExtensionRegistryBuilder withSwaggerModelExtension(OpenAPIModelExtension extension) {
-        context.openAPIModelExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OpenAPI2MarkupExtensionRegistryBuilder withOverviewDocumentExtension(OverviewDocumentExtension extension) {
-        context.overviewDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OpenAPI2MarkupExtensionRegistryBuilder withDefinitionsDocumentExtension(DefinitionsDocumentExtension extension) {
-        context.definitionsDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OpenAPI2MarkupExtensionRegistryBuilder withPathsDocumentExtension(PathsDocumentExtension extension) {
-        context.pathsDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OpenAPI2MarkupExtensionRegistryBuilder withSecurityDocumentExtension(SecurityDocumentExtension extension) {
-        context.securityDocumentExtensions.add(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class DefaultOpenAPI2MarkupExtensionRegistry implements OpenAPI2MarkupExtensionRegistry {
@@ -80,43 +67,43 @@ public class OpenAPI2MarkupExtensionRegistryBuilder {
 
         @Override
         public List<OpenAPIModelExtension> getSwaggerModelExtensions() {
-            return context.openAPIModelExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<OverviewDocumentExtension> getOverviewDocumentExtensions() {
-            return context.overviewDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<DefinitionsDocumentExtension> getDefinitionsDocumentExtensions() {
-            return context.definitionsDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<SecurityDocumentExtension> getSecurityDocumentExtensions() {
-            return context.securityDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<PathsDocumentExtension> getPathsDocumentExtensions() {
-            return context.pathsDocumentExtensions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class Context {
+
         final List<OpenAPIModelExtension> openAPIModelExtensions;
+
         final List<OverviewDocumentExtension> overviewDocumentExtensions;
+
         final List<DefinitionsDocumentExtension> definitionsDocumentExtensions;
+
         final List<PathsDocumentExtension> pathsDocumentExtensions;
+
         final List<SecurityDocumentExtension> securityDocumentExtensions;
 
-        Context(List<OpenAPIModelExtension> openAPIModelExtensions,
-                List<OverviewDocumentExtension> overviewDocumentExtensions,
-                List<DefinitionsDocumentExtension> definitionsDocumentExtensions,
-                List<PathsDocumentExtension> pathsDocumentExtensions,
-                List<SecurityDocumentExtension> securityDocumentExtensions) {
+        Context(List<OpenAPIModelExtension> openAPIModelExtensions, List<OverviewDocumentExtension> overviewDocumentExtensions, List<DefinitionsDocumentExtension> definitionsDocumentExtensions, List<PathsDocumentExtension> pathsDocumentExtensions, List<SecurityDocumentExtension> securityDocumentExtensions) {
             this.openAPIModelExtensions = openAPIModelExtensions;
             this.overviewDocumentExtensions = overviewDocumentExtensions;
             this.definitionsDocumentExtensions = definitionsDocumentExtensions;

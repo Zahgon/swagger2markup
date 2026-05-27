@@ -13,20 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.swagger2markup.spi;
 
 import io.github.swagger2markup.markup.builder.MarkupDocBuilder;
 import io.swagger.models.Model;
 import org.apache.commons.lang3.Validate;
-
 import java.util.Optional;
 
 /**
  * DefinitionsDocumentExtension extension point can be used to extend the definitions document content.
  */
 public abstract class DefinitionsDocumentExtension extends AbstractExtension {
-
 
     public abstract void apply(Context context);
 
@@ -37,31 +34,11 @@ public abstract class DefinitionsDocumentExtension extends AbstractExtension {
      * @return title level offset
      */
     protected int levelOffset(Context context) throws RuntimeException {
-        //TODO: Unused method, make sure this is never used and then remove it.
-        int levelOffset;
-        switch (context.position) {
-            case DOCUMENT_BEFORE:
-            case DOCUMENT_AFTER:
-                levelOffset = 0;
-                break;
-            case DOCUMENT_BEGIN:
-            case DOCUMENT_END:
-            case DEFINITION_BEFORE:
-            case DEFINITION_AFTER:
-                levelOffset = 1;
-                break;
-            case DEFINITION_BEGIN:
-            case DEFINITION_END:
-                levelOffset = 2;
-                break;
-            default:
-                throw new RuntimeException(String.format("Unknown position '%s'", context.position));
-        }
-
-        return levelOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Position {
+
         DOCUMENT_BEFORE,
         DOCUMENT_BEGIN,
         DOCUMENT_END,
@@ -73,7 +50,9 @@ public abstract class DefinitionsDocumentExtension extends AbstractExtension {
     }
 
     public static class Context extends ContentContext {
+
         private Position position;
+
         /**
          * null if position == DOCUMENT_*
          */
@@ -111,15 +90,15 @@ public abstract class DefinitionsDocumentExtension extends AbstractExtension {
         }
 
         public Position getPosition() {
-            return position;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<String> getDefinitionName() {
-            return Optional.ofNullable(definitionName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<Model> getModel() {
-            return Optional.ofNullable(model);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

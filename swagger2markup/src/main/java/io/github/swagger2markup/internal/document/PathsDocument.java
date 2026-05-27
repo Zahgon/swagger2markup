@@ -41,13 +41,11 @@ import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 import org.apache.commons.text.WordUtils;
-
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
-
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.crossReference;
 import static io.github.swagger2markup.utils.IOUtils.normalizeName;
@@ -58,25 +56,24 @@ import static io.github.swagger2markup.utils.IOUtils.normalizeName;
 public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
 
     private static final String PATHS_ANCHOR = "paths";
+
     private final PathOperationComponent pathOperationComponent;
+
     private final OperationDocumentNameResolver operationDocumentNameResolver;
+
     private final OperationDocumentResolverDefault operationDocumentResolverDefault;
 
     public PathsDocument(SwaggerContext context) {
         super(context);
-        this.pathOperationComponent = new PathOperationComponent(context,
-                new DefinitionDocumentResolverFromOperation(context),
-                new SecurityDocumentResolver(context));
+        this.pathOperationComponent = new PathOperationComponent(context, new DefinitionDocumentResolverFromOperation(context), new SecurityDocumentResolver(context));
         this.operationDocumentNameResolver = new OperationDocumentNameResolver(context);
         this.operationDocumentResolverDefault = new OperationDocumentResolverDefault(context);
-
         if (logger.isDebugEnabled()) {
             if (config.isGeneratedExamplesEnabled()) {
                 logger.debug("Generate examples is enabled.");
             } else {
                 logger.debug("Generate examples is disabled.");
             }
-
             if (config.isSeparatedOperationsEnabled()) {
                 logger.debug("Create separated operation files is enabled.");
             } else {
@@ -86,7 +83,7 @@ public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
     }
 
     public static PathsDocument.Parameters parameters(Map<String, Path> paths) {
-        return new PathsDocument.Parameters(paths);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,16 +93,7 @@ public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
      */
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, PathsDocument.Parameters params) {
-        Map<String, Path> paths = params.paths;
-        if (MapUtils.isNotEmpty(paths)) {
-            applyPathsDocumentExtension(new Context(Position.DOCUMENT_BEFORE, markupDocBuilder));
-            buildPathsTitle(markupDocBuilder);
-            applyPathsDocumentExtension(new Context(Position.DOCUMENT_BEGIN, markupDocBuilder));
-            buildsPathsSection(markupDocBuilder, paths);
-            applyPathsDocumentExtension(new Context(Position.DOCUMENT_END, markupDocBuilder));
-            applyPathsDocumentExtension(new Context(Position.DOCUMENT_AFTER, markupDocBuilder));
-        }
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,9 +110,7 @@ public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
                 Validate.notEmpty(context.getSchema().getTags(), "Tags must not be empty, when operations are grouped by tags");
                 // Group operations by tag
                 Multimap<String, SwaggerPathOperation> operationsGroupedByTag = TagUtils.groupOperationsByTag(pathOperations, config.getOperationOrdering());
-
                 Map<String, Tag> tagsMap = TagUtils.toSortedMap(context.getSchema().getTags(), config.getTagOrdering());
-
                 tagsMap.forEach((String tagName, Tag tag) -> {
                     markupDocBuilder.sectionTitleWithAnchorLevel2(WordUtils.capitalize(tagName), tagName + "_resource");
                     String description = tag.getDescription();
@@ -132,16 +118,13 @@ public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
                         markupDocBuilder.paragraph(description);
                     }
                     operationsGroupedByTag.get(tagName).forEach(operation -> buildOperation(markupDocBuilder, operation, config));
-
                 });
             } else if (config.getPathsGroupedBy() == GroupBy.REGEX) {
                 Validate.notNull(config.getHeaderPattern(), "Header regex pattern must not be empty when operations are grouped using regex");
-
                 Pattern headerPattern = config.getHeaderPattern();
                 Multimap<String, SwaggerPathOperation> operationsGroupedByRegex = RegexUtils.groupOperationsByRegex(pathOperations, headerPattern);
                 Set<String> keys = operationsGroupedByRegex.keySet();
                 String[] sortedHeaders = RegexUtils.toSortedArray(keys);
-
                 for (String header : sortedHeaders) {
                     markupDocBuilder.sectionTitleWithAnchorLevel2(WordUtils.capitalize(header), header + "_resource");
                     operationsGroupedByRegex.get(header).forEach(operation -> buildOperation(markupDocBuilder, operation, config));
@@ -215,11 +198,9 @@ public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
                 logger.debug("Separate operation file produced : '{}'", operationFile);
             }
             buildOperationRef(markupDocBuilder, operation);
-
         } else {
             applyPathOperationComponent(markupDocBuilder, operation);
         }
-
         if (logger.isDebugEnabled()) {
             logger.debug("Operation processed : '{}' (normalized id = '{}')", operation, normalizeName(operation.getId()));
         }
@@ -244,8 +225,7 @@ public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
      * @param operation        the Swagger Operation
      */
     private void buildOperationRef(MarkupDocBuilder markupDocBuilder, PathOperation operation) {
-        buildOperationTitle(markupDocBuilder, crossReference(markupDocBuilder, operationDocumentResolverDefault.apply(operation),
-                operation.getId(), operation.getTitle()), "ref-" + operation.getId());
+        buildOperationTitle(markupDocBuilder, crossReference(markupDocBuilder, operationDocumentResolverDefault.apply(operation), operation.getId(), operation.getTitle()), "ref-" + operation.getId());
     }
 
     /**
@@ -263,6 +243,7 @@ public class PathsDocument extends MarkupComponent<PathsDocument.Parameters> {
     }
 
     public static class Parameters {
+
         private final Map<String, Path> paths;
 
         public Parameters(Map<String, Path> paths) {

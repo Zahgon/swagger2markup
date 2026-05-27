@@ -3,6 +3,7 @@ package io.github.swagger2markup.model;
 import io.swagger.models.Operation;
 
 public class SwaggerPathOperation extends PathOperation {
+
     private Operation operation;
 
     public SwaggerPathOperation(String httpMethod, String path, String id, String title, Operation operation) {
@@ -11,11 +12,11 @@ public class SwaggerPathOperation extends PathOperation {
     }
 
     public Operation getOperation() {
-        return operation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

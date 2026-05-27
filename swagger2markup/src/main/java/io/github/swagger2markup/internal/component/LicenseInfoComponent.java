@@ -21,7 +21,6 @@ import io.github.swagger2markup.spi.MarkupComponent;
 import io.swagger.models.Info;
 import io.swagger.models.License;
 import org.apache.commons.lang3.Validate;
-
 import static io.github.swagger2markup.SwaggerLabels.*;
 import static io.github.swagger2markup.internal.utils.MarkupDocBuilderUtils.copyMarkupDocBuilder;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
@@ -32,42 +31,22 @@ public class LicenseInfoComponent extends MarkupComponent<LicenseInfoComponent.P
         super(context);
     }
 
-    public static LicenseInfoComponent.Parameters parameters(Info info,
-                                                             int titleLevel) {
-        return new LicenseInfoComponent.Parameters(info, titleLevel);
+    public static LicenseInfoComponent.Parameters parameters(Info info, int titleLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MarkupDocBuilder apply(MarkupDocBuilder markupDocBuilder, Parameters params) {
-        Info info = params.info;
-        License license = info.getLicense();
-        String termOfService = info.getTermsOfService();
-        if ((license != null && (isNotBlank(license.getName()) || isNotBlank(license.getUrl()))) || isNotBlank(termOfService)) {
-            markupDocBuilder.sectionTitleLevel(params.titleLevel, labels.getLabel(LICENSE_INFORMATION));
-            MarkupDocBuilder paragraph = copyMarkupDocBuilder(markupDocBuilder);
-            if (license != null) {
-                if (isNotBlank(license.getName())) {
-                    paragraph.italicText(labels.getLabel(LICENSE)).textLine(COLON + license.getName());
-                }
-                if (isNotBlank(license.getUrl())) {
-                    paragraph.italicText(labels.getLabel(LICENSE_URL)).textLine(COLON + license.getUrl());
-                }
-            }
-
-            paragraph.italicText(labels.getLabel(TERMS_OF_SERVICE)).textLine(COLON + termOfService);
-
-            markupDocBuilder.paragraph(paragraph.toString(), true);
-        }
-
-        return markupDocBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final int titleLevel;
+
         private final Info info;
 
-        public Parameters(Info info,
-                          int titleLevel) {
+        public Parameters(Info info, int titleLevel) {
             this.info = Validate.notNull(info, "Info must not be null");
             this.titleLevel = titleLevel;
         }

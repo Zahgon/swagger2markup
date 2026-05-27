@@ -20,11 +20,9 @@ import io.github.swagger2markup.extension.Schema2MarkupExtensionRegistry;
 import org.apache.commons.lang3.Validate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
 
 /**
  * Abstract implementation of Schema2Markup converter
@@ -32,7 +30,9 @@ import java.nio.file.Path;
  * @author Balaji V
  */
 public abstract class AbstractSchema2MarkupConverter<T> {
+
     protected Logger logger = LoggerFactory.getLogger(getClass());
+
     private final Context<T> context;
 
     public AbstractSchema2MarkupConverter(Context<T> context) {
@@ -45,7 +45,7 @@ public abstract class AbstractSchema2MarkupConverter<T> {
      * @return the global Context
      */
     public Context<T> getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,12 +56,7 @@ public abstract class AbstractSchema2MarkupConverter<T> {
      * @param outputPath the output path
      */
     public void toPath(Path outputPath) {
-        Validate.notNull(outputPath, "outputPath must not be null");
-        if (Files.isDirectory(outputPath)) {
-            toFolder(outputPath);
-        } else {
-            toFile(outputPath);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,18 +89,20 @@ public abstract class AbstractSchema2MarkupConverter<T> {
     public abstract String toString();
 
     public abstract static class Context<T> {
+
         private final Schema2MarkupConfig config;
+
         private final T schema;
+
         private final URI swaggerLocation;
+
         private final Schema2MarkupExtensionRegistry extensionRegistry;
+
         private final Labels labels;
+
         private Path outputPath;
 
-        public Context(Schema2MarkupConfig config,
-                       Schema2MarkupExtensionRegistry extensionRegistry,
-                       T schema,
-                       URI swaggerLocation,
-                       Labels labels) {
+        public Context(Schema2MarkupConfig config, Schema2MarkupExtensionRegistry extensionRegistry, T schema, URI swaggerLocation, Labels labels) {
             this.config = config;
             this.extensionRegistry = extensionRegistry;
             this.schema = schema;
@@ -114,32 +111,31 @@ public abstract class AbstractSchema2MarkupConverter<T> {
         }
 
         public Schema2MarkupConfig getConfig() {
-            return config;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T getSchema() {
-            return schema;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public URI getSwaggerLocation() {
-            return swaggerLocation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Schema2MarkupExtensionRegistry getExtensionRegistry() {
-            return extensionRegistry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Labels getLabels() {
-            return labels;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Path getOutputPath() {
-            return outputPath;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setOutputPath(Path outputPath) {
-            this.outputPath = outputPath;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

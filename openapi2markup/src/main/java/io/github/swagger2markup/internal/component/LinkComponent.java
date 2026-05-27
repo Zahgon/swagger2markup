@@ -22,9 +22,7 @@ import io.github.swagger2markup.extension.MarkupComponent;
 import io.swagger.v3.oas.models.links.Link;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.StructuralNode;
-
 import java.util.Map;
-
 import static io.github.swagger2markup.adoc.converter.internal.Delimiters.LINE_SEPARATOR;
 import static io.github.swagger2markup.config.OpenAPILabels.*;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.italicUnconstrained;
@@ -36,43 +34,20 @@ public class LinkComponent extends MarkupComponent<StructuralNode, LinkComponent
     }
 
     public static LinkComponent.Parameters parameters(Map<String, Link> links) {
-        return new LinkComponent.Parameters(links);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Document apply(StructuralNode parent, Map<String, Link> links) {
-        return apply(parent, parameters(links));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document apply(StructuralNode parent, LinkComponent.Parameters parameters) {
-        DocumentImpl linksDocument = new DocumentImpl(parent);
-        ParagraphBlockImpl linkParagraph = new ParagraphBlockImpl(linksDocument);
-
-        Map<String, Link> links = parameters.links;
-        if (null == links || links.isEmpty()) {
-            linkParagraph.setSource(labels.getLabel(LABEL_NO_LINKS));
-        } else {
-            StringBuilder sb = new StringBuilder();
-            links.forEach((name, link) -> {
-                sb.append(name).append(" +").append(LINE_SEPARATOR);
-                sb.append(italicUnconstrained(labels.getLabel(LABEL_OPERATION))).append(' ')
-                        .append(italicUnconstrained(link.getOperationId())).append(" +").append(LINE_SEPARATOR);
-                Map<String, String> linkParameters = link.getParameters();
-                if (null != linkParameters && !linkParameters.isEmpty()) {
-                    sb.append(italicUnconstrained(labels.getLabel(LABEL_PARAMETERS))).append(" {").append(" +").append(LINE_SEPARATOR);
-                    linkParameters.forEach((param, value) ->
-                            sb.append('"').append(param).append("\": \"").append(value).append('"').append(" +").append(LINE_SEPARATOR)
-                    );
-                    sb.append('}').append(" +").append(LINE_SEPARATOR);
-                }
-            });
-            linkParagraph.setSource(sb.toString());
-        }
-        linksDocument.append(linkParagraph);
-        return linksDocument;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Parameters {
+
         private final Map<String, Link> links;
 
         public Parameters(Map<String, Link> links) {

@@ -22,19 +22,19 @@ import io.swagger.v3.oas.models.responses.ApiResponse;
 import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.StructuralNode;
 import org.asciidoctor.ast.Table;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
 import static io.github.swagger2markup.config.OpenAPILabels.*;
 import static io.github.swagger2markup.internal.helper.OpenApiHelpers.generateInnerDoc;
 
 public class ResponseComponent extends MarkupComponent<StructuralNode, ResponseComponent.Parameters, StructuralNode> {
 
     private final HeadersComponent headersComponent;
+
     private final LinkComponent linkComponent;
+
     private final MediaContentComponent mediaContentComponent;
 
     public ResponseComponent(OpenAPI2MarkupConverter.OpenAPIContext context) {
@@ -45,37 +45,16 @@ public class ResponseComponent extends MarkupComponent<StructuralNode, ResponseC
     }
 
     public static Parameters parameters(Map<String, ApiResponse> apiResponses) {
-        return new Parameters(apiResponses);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructuralNode apply(StructuralNode serverSection, Map<String, ApiResponse> apiResponses) {
-        return apply(serverSection, parameters(apiResponses));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StructuralNode apply(StructuralNode serverSection, Parameters params) {
-        Map<String, ApiResponse> apiResponses = params.apiResponses;
-
-        if (null == apiResponses || apiResponses.isEmpty()) return serverSection;
-
-        TableImpl pathResponsesTable = new TableImpl(serverSection, new HashMap<>(), new ArrayList<>());
-        pathResponsesTable.setOption("header");
-        pathResponsesTable.setAttribute("caption", "", true);
-        pathResponsesTable.setAttribute("cols", ".^2a,.^14a,.^4a", true);
-        pathResponsesTable.setTitle(labels.getLabel(TABLE_TITLE_RESPONSES));
-        pathResponsesTable.setHeaderRow(
-                labels.getLabel(TABLE_HEADER_HTTP_CODE),
-                labels.getLabel(TABLE_HEADER_DESCRIPTION),
-                labels.getLabel(TABLE_HEADER_LINKS));
-
-        apiResponses.forEach((httpCode, apiResponse) ->
-                pathResponsesTable.addRow(
-                        generateInnerDoc(pathResponsesTable, httpCode),
-                        getResponseDescriptionColumnDocument(pathResponsesTable, apiResponse),
-                        linkComponent.apply(pathResponsesTable, apiResponse.getLinks())
-                ));
-        serverSection.append(pathResponsesTable);
-        return serverSection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Document getResponseDescriptionColumnDocument(Table table, ApiResponse apiResponse) {
@@ -86,10 +65,10 @@ public class ResponseComponent extends MarkupComponent<StructuralNode, ResponseC
     }
 
     public static class Parameters {
+
         private final Map<String, ApiResponse> apiResponses;
 
         public Parameters(Map<String, ApiResponse> apiResponses) {
-
             this.apiResponses = apiResponses;
         }
     }

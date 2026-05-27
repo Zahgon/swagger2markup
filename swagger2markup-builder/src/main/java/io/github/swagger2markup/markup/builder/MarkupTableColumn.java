@@ -4,9 +4,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class MarkupTableColumn {
+
     public String header;
+
     public boolean headerColumn = false;
+
     public Integer widthRatio = 0;
+
     public Map<MarkupLanguage, String> markupSpecifiers = new HashMap<>();
 
     /**
@@ -44,8 +48,7 @@ public class MarkupTableColumn {
      * @return this builder
      */
     public MarkupTableColumn withHeader(String header) {
-        this.header = header;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,8 +59,7 @@ public class MarkupTableColumn {
      * @return this builder
      */
     public MarkupTableColumn withHeaderColumn(boolean headerColumn) {
-        this.headerColumn = headerColumn;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,8 +70,7 @@ public class MarkupTableColumn {
      * @return this builder
      */
     public MarkupTableColumn withWidthRatio(Integer widthRatio) {
-        this.widthRatio = widthRatio;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +82,6 @@ public class MarkupTableColumn {
      * @return this builder
      */
     public MarkupTableColumn withMarkupSpecifiers(MarkupLanguage language, String specifiers) {
-        this.markupSpecifiers.put(language, specifiers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
